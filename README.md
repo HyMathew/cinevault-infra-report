@@ -1,57 +1,85 @@
 # CineVault — infrastructure et documentation
 
-Le [portail documentaire candidat](https://hymathew.github.io/cinevault-infra-report/)
-est publié depuis un artefact qualifié. Le
-[reçu de construction servi](https://hymathew.github.io/cinevault-infra-report/build-receipt.json)
-identifie la révision effectivement hébergée. Chaque publication vérifie
-l'artefact avant transfert. La
-[première preuve HTTPS et navigateur](evidence/public/portal-hosted-20261114/README.md)
-reste disponible.
+Ce dépôt regroupe l’architecture, les manifests Compose et Docker Swarm, les procédures d’exploitation et la documentation de **CineVault** (remise GitHub du **10 décembre 2026**). Les deux dépôts applicatifs sont publics : [API Flask/JSON](https://github.com/HyMathew/cinevault-api) et [présentation Flask/Jinja](https://github.com/HyMathew/cinevault-web).
 
-Cette branche prépare **CineVault Enterprise 2.1**, en poursuivant le travail2.0
-déjà engagé. Le déploiement et le rapport
-ci-dessous constituent la référence **v1.0.0 préservée** ; leur audit historique
-n'est pas une validation finale du candidat2.1. La nouvelle version n'est pas
-encore publiée ni déployée sur le service stable.
+Le [portail documentaire candidat](https://hymathew.github.io/cinevault-infra-report/) est publié depuis un artefact qualifié. Le [reçu de construction servi](https://hymathew.github.io/cinevault-infra-report/build-receipt.json) identifie la révision effectivement hébergée. Chaque publication vérifie l’artefact avant transfert. La [première preuve HTTPS et navigateur](evidence/public/portal-hosted-20261114/README.md) reste disponible.
 
-L'évolution MongoDB est décrite dans l'[ADR](docs/adr/0001-json-mongodb.md),
-l'[étude moteur exécutée](docs/quality/MONGODB_ENGINE_STUDY.md) et le
-[plan d'intégration](docs/quality/MONGODB_IMPLEMENTATION_PLAN.md). Les
-[services communs exécutés sur MongoDB](docs/quality/MONGODB_SERVICE_CONTRACTS.md)
-et le [gate navigateur avec les deux services réels](docs/quality/BROWSER_PAIR_GATE.md)
-possèdent des reçus liés à leurs commits. Les parcours HTTP/navigateur qualifiés
-utilisent JSON ; ils ne prouvent pas l'activation de tous les endpoints Mongo,
-une migration ou une restauration finale. La
-[matrice ASVS5](docs/security/ASVS_MATRIX.md) et ses
-[écarts vérifiés](docs/security/ASVS_FINDINGS.md) séparent qualification source,
-preuves d'exécution et travail restant, sans conformité globale annoncée.
+## État des environnements et périmètres séparés
 
-La [reprise web des créations incertaines](docs/quality/LENDING_RECOVERY_CHECKS.md)
-et l'[étude de sauvegarde restaurée](docs/quality/MONGODB_BACKUP_STUDY.md)
-distinguent les parcours simulés, les essais natifs et leurs limites. Les études
-de [staging et exploitation](docs/quality/STAGING_AND_OPERATIONS_STUDY.md) et du
-[portail documentaire](docs/quality/DOCUMENTATION_PORTAL_STUDY.md) précisent les
-choix candidats ; elles ne sont pas présentées comme des services déjà déployés.
+- **Référence v1.0.0 préservée et observation actuelle RemoteLabz** : le 9 novembre 2026 à 16 h 04, heure de Paris, les images issues des CI GitHub réussies ont été déployées par digest sur trois VM : API `6a86f2e`, web `f3d10cb`. Les images ont été téléchargées sans identifiant sur les trois VM ; la stack utilise leurs références immuables. Vingt-cinq contrôles de mise à jour ont réussi, avec préservation des données, comptes, secrets et sessions ([synthèse datée des validations et de leurs limites](docs/validation-current.md)). Le relevé SSH du 30 novembre 2026 à 22 h 04, heure de Paris, confirme trois nœuds prêts (`Ready`), le manager en disponibilité `Drain` et la stack stable Enterprise v1 avec deux services à `1/1`. **Ces images historiques sont distinctes du candidat Enterprise 2.1 / Signature à qualifier** ; leur déploiement et leur audit historique constituent la référence **v1.0.0 préservée** et ne valent pas validation finale du candidat 2.1.
+- **Candidat Enterprise 2.1 / Signature en qualification** : cette branche prépare **CineVault Enterprise 2.1** (en poursuivant le travail 2.0 déjà engagé) et Signature. La nouvelle version n’est pas encore publiée ni déployée sur le service stable : l’audit Grype des deux images applicatives candidates reste bloqué par des avis OpenSSL classés High, et le staging MongoDB intégré avec images signées reste à exécuter sur RemoteLabz ([qualification du candidat Enterprise 2.1](docs/quality/ENTERPRISE_21_QUALIFICATION.md)).
+- **Démonstration publique Vercel** : une démonstration publique séparée sur Vercel est en préparation. Elle est indépendante des manifests Compose/Swarm de ce dépôt et isolée du laboratoire RemoteLabz, de ses volumes et de ses secrets.
 
-La [sauvegarde portable chiffrée](docs/operations/MONGODB_BACKUP.md) possède désormais
-une [qualification native distincte](docs/quality/MONGODB_PORTABLE_BACKUP.md) :
-archive hors VM, source supprimée, restauration neuve de 393 documents et 40 index,
-redémarrage et 31 appels de services partagés vérifiés. Ces preuves ne constituent
-pas l'activation HTTP Mongo ni la qualification du schéma final s'il évolue.
+## Profils de déploiement et manifests
 
-La [qualification du candidat Enterprise 2.1](docs/quality/ENTERPRISE_21_QUALIFICATION.md)
-regroupe les nouveaux contrôles HTTP et Chromium, la preuve de quarantaine,
-les archives vérifiées du portail et les conditions de livraison encore ouvertes.
-Le critère de livraison reste la reprise du projet par un développeur extérieur,
-sans Codex ni information privée du poste d'origine.
+La référence détaillée de la topologie, du stockage, des réseaux, des secrets (sans valeurs), de TLS, des journaux, de la reconstruction, des tests et de la restauration est regroupée dans [docs/deployment-profiles.md](docs/deployment-profiles.md).
 
-Ce dépôt regroupe l'architecture, les configurations et la documentation de CineVault Enterprise. Le 9 novembre 2026 à 16 h 04, heure de Paris, les images issues des CI GitHub réussies ont été déployées par digest sur trois VM : API `6a86f2e`, web `f3d10cb`. Vingt-cinq contrôles de mise à jour ont réussi, avec préservation des données, comptes, secrets et sessions. Voir la [synthèse datée des validations et de leurs limites](docs/validation-current.md). Le rapport scientifique de19pages est compilé et inspecté ; son PDF est identique sur Windows et Ubuntu. L’audit indépendant final est effectué, avec réserves explicites.
+| Profil | Manifest(s) | Persistance | Exposition | Statut de preuve |
+| --- | --- | --- | --- | --- |
+| Local pédagogique Compose | [compose.yaml](compose.yaml) | JSON legacy (`/data/films.json`) | `127.0.0.1:8080 -> 5000` (API non publiée) | Constaté localement (Docker Desktop et Compose isolé VM1) |
+| Local Enterprise Compose | [compose.yaml](compose.yaml) + [compose.enterprise.yaml](compose.enterprise.yaml) | JSON v2 (`STORAGE_BACKEND=json`, `/data/enterprise.json`) | `127.0.0.1:8080 -> 5000` (API non publiée) | Constaté localement (Docker Desktop) |
+| Swarm pédagogique historique | [stack.yaml](stack.yaml) | JSON legacy (`/data/films.json`) | `8080 -> 5000` mode `host` (API non publiée) | Statique (socle pédagogique conservé) |
+| Swarm Enterprise v1 (JSON v2) | [stack.enterprise.yaml](stack.enterprise.yaml) | JSON v2 (`/data/enterprise.json`, volume externe) | `8080 -> 5000` mode `host` + tunnel SSH opérateur | Constaté sur RemoteLabz v1.0.0 (9 nov.) ; observé à `1/1` |
+| Swarm staging MongoDB privé | [stack.mongodb-staging.yaml](stack.mongodb-staging.yaml) | MongoDB (`STORAGE_BACKEND=mongodb`, `cinevault_stage`, TLS + SCRAM) | 0 port publié | Statique + rendus et composants isolés ; staging intégré signé non démontré |
+| Swarm staging MongoDB + HTTPS privé | [stack.mongodb-staging.yaml](stack.mongodb-staging.yaml) + [stack.mongodb-staging.https.yaml](stack.mongodb-staging.https.yaml) | MongoDB + proxy Caddy TLS 1.3 (`cinevault-stage.test:8443`) | 0 port Swarm publié | Statique + rendus et composants isolés ; staging intégré signé non démontré |
 
-Les deux projets applicatifs sont publics : [API Flask/JSON](https://github.com/HyMathew/cinevault-api) et [présentation Flask/Jinja](https://github.com/HyMathew/cinevault-web). Leurs CI exécutent les tests sur Windows et Ubuntu, les contrôles qualité, la construction et le scan des images avant publication dans GHCR. Les images ont été téléchargées sans identifiant sur les trois VM ; la stack utilise leurs références immuables.
+`compose.yaml` et `stack.yaml` conservent le socle pédagogique ; `compose.enterprise.yaml` complète le développement local, `stack.enterprise.yaml` décrit le déploiement collaboratif v1 et `stack.mongodb-staging.yaml` (avec sa surcouche `stack.mongodb-staging.https.yaml`) décrit le staging MongoDB isolé. Ces manifests ne contiennent aucun secret ni adresse physique supposée.
 
+## Socle académique RT0705 et démarrage local
+
+Les obligations du sujet RT0705 restent suivies séparément des extensions Enterprise ([traçabilité RT0705](docs/requirements/TRACEABILITY.md), [preuves VS Code, volume partagé et exercices A/B/C](docs/pedagogical-validation.md)). Le rapport scientifique original de 19 pages est compilé et inspecté ; son PDF est identique sur Windows et Ubuntu. L’audit indépendant final est effectué, avec réserves explicites ([audit indépendant des 24 critères et réserves](docs/audit-final.md)).
+
+Pour le démarrage local pédagogique en Compose, placer `cinevault-api` et `cinevault-web` à côté de ce dépôt et définir `SECRET_KEY` (valeur aléatoire d’au moins 32 octets, hors dépôt) dans l’environnement du processus ; voir la procédure complète et le profil Enterprise JSON v2 dans [docs/deploiement.md](docs/deploiement.md) :
+
+```sh
+docker compose -f compose.yaml config --quiet
+docker compose -f compose.yaml up --build --wait --wait-timeout 90
+docker compose -f compose.yaml ps
+docker compose -f compose.yaml logs --tail 100
+```
+
+Les CI des deux dépôts applicatifs exécutent les tests sur Windows et Ubuntu, les contrôles qualité, la construction et le scan des images avant publication dans GHCR (pour la référence v1.0.0 et les branches qualifiées). La présence de commandes ou de workflows dans ce dépôt ne vaut pas exécution CI de la présente révision documentaire.
+
+## Évolution MongoDB, sécurité et qualification
+
+L’évolution MongoDB est décrite dans l’[ADR](docs/adr/0001-json-mongodb.md), l’[étude moteur exécutée](docs/quality/MONGODB_ENGINE_STUDY.md) et le [plan d’intégration](docs/quality/MONGODB_IMPLEMENTATION_PLAN.md). Les [services communs exécutés sur MongoDB](docs/quality/MONGODB_SERVICE_CONTRACTS.md) et le [gate navigateur avec les deux services réels](docs/quality/BROWSER_PAIR_GATE.md) possèdent des reçus liés à leurs commits. Les parcours HTTP/navigateur qualifiés utilisent JSON ; ils ne prouvent pas l’activation de tous les endpoints Mongo, une migration ou une restauration finale. La [matrice ASVS 5](docs/security/ASVS_MATRIX.md) et ses [écarts vérifiés](docs/security/ASVS_FINDINGS.md) séparent qualification source, preuves d’exécution et travail restant, sans conformité globale annoncée.
+
+La [reprise web des créations incertaines](docs/quality/LENDING_RECOVERY_CHECKS.md) et l’[étude de sauvegarde restaurée](docs/quality/MONGODB_BACKUP_STUDY.md) distinguent les parcours simulés, les essais natifs et leurs limites. Les études de [staging et exploitation](docs/quality/STAGING_AND_OPERATIONS_STUDY.md) et du [portail documentaire](docs/quality/DOCUMENTATION_PORTAL_STUDY.md) précisent les choix candidats ; elles ne sont pas présentées comme des services déjà déployés.
+
+La [sauvegarde portable chiffrée](docs/operations/MONGODB_BACKUP.md) possède une [qualification native distincte](docs/quality/MONGODB_PORTABLE_BACKUP.md) : archive hors VM, source supprimée, restauration neuve de 393 documents et 40 index, redémarrage et 31 appels de services partagés vérifiés. Ces preuves ne constituent pas l’activation HTTP Mongo ni la qualification du schéma final s’il évolue.
+
+La [qualification du candidat Enterprise 2.1](docs/quality/ENTERPRISE_21_QUALIFICATION.md) regroupe les nouveaux contrôles HTTP et Chromium, la preuve de quarantaine, les archives vérifiées du portail et les conditions de livraison encore ouvertes. Le critère de livraison reste la reprise du projet par un développeur extérieur, sans Codex ni information privée du poste d’origine.
+
+## Distinction des états de preuve et limites ouvertes
+
+- **Statique** : déclarations des six manifests Compose/Swarm, recettes Docker MongoDB/Caddy, modèles d’architecture, schémas, procédures documentées et workflows déclarés.
+- **Constaté (daté et borné)** : référence v1.0.0 sur trois VM RemoteLabz (9 novembre, 25 contrôles) ; observation actuelle RemoteLabz (trois nœuds `Ready`, manager `Drain`, deux services à `1/1`) ; profils Compose local pédagogique et Enterprise JSON sur clones propres ; essais de composants MongoDB TLS, proxy Caddy, HSTS et `service rollback` ; sauvegardes/restaurations natives `age` + MongoDB ; portail documentaire publié et vérifié ; corpus JSON, gates navigateur/HTTP et rapports compilés aux dates de leurs reçus.
+- **Non démontré / ouvert** : réussite du scan OpenSSL, publication GHCR et attestation des images applicatives 2.1 ; déploiement intégré complet du staging MongoDB + HTTPS avec les images signées sur RemoteLabz ; supervision périodique sur ce staging intégré ; redémarrage autonome depuis le disque des VM2/3 ; terminaison HTTPS publique sur les VM ; haute disponibilité, réplication multi-hôte et restauration après panne physique de disque ; démonstration publique Vercel en préparation. Le dossier des preuves privées distingue opérations réellement exécutées et procédures.
+
+## Index de la documentation
+
+### Profils, déploiement et exploitation
+
+- [Profils de déploiement Compose, Swarm et staging](docs/deployment-profiles.md)
+- [Développement local et déploiement](docs/deploiement.md)
+- [Swarm Enterprise réellement exécuté et limites](docs/deploiement-swarm-enterprise.md)
+- [Staging MongoDB et variante HTTPS privée](docs/staging-mongodb.md)
+- [Vérification et reprise](docs/validation-reprise.md)
+- [Journaux corrélés et exploitation](docs/observability.md)
+- [Mesures API sur JSON et MongoDB](docs/performance.md)
+- [Preuves défensives avant mise en service Signature](docs/quality/SIGNATURE_DEFENSIVE_QUALIFICATION.md)
+
+### Architecture, contrats et socle RT0705
+
+- [Traçabilité du socle académique RT0705](docs/requirements/TRACEABILITY.md)
 - [Preuves VS Code, volume partagé et exercices A/B/C](docs/pedagogical-validation.md)
 - [Architecture, flux et modèle de données](docs/architecture.md)
 - [Dictionnaire des données, messages JSON et limites de validation](docs/data-dictionary.md)
+- [Inventaire des pages, traitements et scripts frontend](docs/frontend-inventory.md)
+- [Contrat HTTP et opérations effectives](docs/api.md)
+
+### Qualification Signature, rapports et preuves
+
 - [Guide de soutenance RT0705 Signature](docs/soutenance-signature.md)
 - [Recherche UX et références de design Signature](docs/design/REFERENCE_RESEARCH.md)
 - [Qualification de la disponibilité au catalogue](docs/quality/SIGNATURE_CATALOGUE_AVAILABILITY.md)
@@ -59,15 +87,6 @@ Les deux projets applicatifs sont publics : [API Flask/JSON](https://github.com/
 - [Qualification de la fiche film et de ses suggestions](docs/quality/SIGNATURE_FILM_DETAIL.md)
 - [Qualification de l’administration des comptes](docs/quality/SIGNATURE_ACCOUNT_DIRECTORY.md)
 - [Rapport scientifique Signature et sources Typst](report/signature/README.md)
-- [Inventaire des pages, traitements et scripts frontend](docs/frontend-inventory.md)
-- [Contrat HTTP et opérations effectives](docs/api.md)
-- [Développement local et déploiement](docs/deploiement.md)
-- [Swarm Enterprise réellement exécuté et limites](docs/deploiement-swarm-enterprise.md)
-- [Vérification et reprise](docs/validation-reprise.md)
-- [Journaux corrélés et exploitation](docs/observability.md)
-- [Mesures API sur JSON et MongoDB](docs/performance.md)
 - [Rapport scientifique PDF](report/RT0705_CineVault_Mathieu_Kuhnapfel.pdf) et [sources éditables et reconstruction](report/README.md)
 - [Index des preuves publiques et privées](evidence/README.md)
-- [Audit indépendant des24critères et réserves](docs/audit-final.md)
-
-`compose.yaml` et `stack.yaml` conservent le socle pédagogique ; `compose.enterprise.yaml` complète le développement local et `stack.enterprise.yaml` décrit le déploiement collaboratif. Ils ne contiennent aucun secret ni adresse physique supposée. Le dossier des preuves privées distingue opérations réellement exécutées et procédures. Le redémarrage autonome VM2/3, une terminaison HTTPS publique et la haute disponibilité ne sont pas validés.
+- [Audit indépendant des 24 critères et réserves](docs/audit-final.md)
