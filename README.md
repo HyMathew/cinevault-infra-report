@@ -2,7 +2,7 @@
 
 Ce dépôt regroupe l’architecture, les manifests Compose et Docker Swarm, les procédures d’exploitation et la documentation de **CineVault** (remise GitHub du **10 décembre 2026**). Les deux dépôts applicatifs sont publics : [API Flask/JSON](https://github.com/HyMathew/cinevault-api) et [présentation Flask/Jinja](https://github.com/HyMathew/cinevault-web).
 
-Le [guide d’évaluation RT0705](docs/evaluation-rt0705.md) donne accès aux exercices A, B et C, au démarrage local et aux preuves d’exécution sur RemoteLabz.
+Le [guide d’évaluation RT0705](docs/evaluation-rt0705.md) donne accès aux exercices A, B et C, au démarrage local et aux preuves d’exécution sur RemoteLabz. Le [guide Magnum Opus](docs/magnum-opus.md) oriente par rôle vers les parcours Web du candidat, le chemin court RT0705 et les limites techniques ouvertes.
 
 Le [portail documentaire candidat](https://hymathew.github.io/cinevault-infra-report/) est publié depuis un artefact qualifié. Le [reçu de construction servi](https://hymathew.github.io/cinevault-infra-report/build-receipt.json) identifie la révision effectivement hébergée. Chaque publication vérifie l’artefact avant transfert. La [première preuve HTTPS et navigateur](evidence/public/portal-hosted-20261114/README.md) reste disponible.
 

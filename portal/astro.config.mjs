@@ -25,6 +25,7 @@ export default defineConfig({
       { label: 'Commencer', items: [
         { label: 'État du projet', slug: '' },
         { label: 'Évaluation RT0705', slug: 'guides/evaluation-rt0705' },
+        { label: 'Guide Magnum Opus', slug: 'guides/magnum-opus' },
         { label: 'Parcours et règles produit', slug: 'guides/product' },
         { label: 'Conception', slug: 'guides/design' },
       ] },
