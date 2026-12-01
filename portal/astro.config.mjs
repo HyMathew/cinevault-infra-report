@@ -17,12 +17,17 @@ export default defineConfig({
   publicDir: './.generated/public',
   integrations: [starlight({
     title: 'CineVault · Documentation',
-    description: 'Architecture, guides et preuves de qualification de CineVault. Version Enterprise2.1 en préparation ; référence v1 préservée.',
+    description: 'Guide RT0705, architecture et preuves de qualification de CineVault.',
     locales: { root: { label: 'Français', lang: 'fr' } },
     customCss: ['./styles/tokens.css'],
     social: [{ icon: 'github', label: 'Sources du projet', href: 'https://github.com/HyMathew/cinevault-infra-report' }],
     sidebar: [
-      { label: 'Commencer', items: [{ label: 'État du projet', slug: '' }, { label: 'Parcours et règles produit', slug: 'guides/product' }, { label: 'Conception', slug: 'guides/design' }] },
+      { label: 'Commencer', items: [
+        { label: 'État du projet', slug: '' },
+        { label: 'Évaluation RT0705', slug: 'guides/evaluation-rt0705' },
+        { label: 'Parcours et règles produit', slug: 'guides/product' },
+        { label: 'Conception', slug: 'guides/design' },
+      ] },
       { label: 'Guides et qualification', items: [{ autogenerate: { directory: 'guides', collapsed: true } }] },
       { label: 'Preuves historiques', items: [{ autogenerate: { directory: 'records/evidence', collapsed: true } }] },
       { label: 'Rapport versionné', items: [{ autogenerate: { directory: 'records/report', collapsed: true } }] },

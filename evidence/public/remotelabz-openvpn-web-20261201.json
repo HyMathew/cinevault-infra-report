@@ -1,0 +1,56 @@
+{
+  "observed_at_utc": "2026-12-01T07:14:09.424992+00:00",
+  "scope": "Anonymous workstation HTTP probe of the two known RemoteLabz worker Web ports",
+  "vpn_route": [
+    {
+      "vm": 1,
+      "via_openvpn": true
+    },
+    {
+      "vm": 2,
+      "via_openvpn": true
+    }
+  ],
+  "requests_by_worker": [
+    {
+      "vm": 1,
+      "requests": [
+        {
+          "path": "/health",
+          "status": 200,
+          "is_health_ok": true,
+          "cinevault_page": false,
+          "redirect": false
+        },
+        {
+          "path": "/",
+          "status": 200,
+          "is_health_ok": false,
+          "cinevault_page": true,
+          "redirect": false
+        },
+        {
+          "path": "/films",
+          "status": 200,
+          "is_health_ok": false,
+          "cinevault_page": true,
+          "redirect": false
+        }
+      ]
+    },
+    {
+      "vm": 2,
+      "requests": [
+        {
+          "path": "/health",
+          "error_type": "ConnectionError"
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Host connectivity only",
+    "No staff identity or staff router evaluated",
+    "No application keys, writes or administrative endpoint involved"
+  ]
+}

@@ -1,6 +1,6 @@
 # Évaluation RT0705 — guide d’entrée CineVault
 
-Ce guide rassemble les dépôts, les parcours vérifiables et les preuves datées de **CineVault** pour la remise GitHub du **10 décembre 2026**. Le [portail documentaire candidat](https://hymathew.github.io/cinevault-infra-report/) publie ces sources Markdown, avec [reçu de construction servi](https://hymathew.github.io/cinevault-infra-report/build-receipt.json), sans exposer de donnée ni de secret du laboratoire.
+Retrouvez les trois dépôts, les exercices A, B et C et les preuves d’exécution de **CineVault** pour la remise du **10 décembre 2026**. Le [reçu du portail documentaire](https://hymathew.github.io/cinevault-infra-report/build-receipt.json) indique la révision effectivement hébergée.
 
 ## Trois dépôts publics et rôle de chacun
 
@@ -12,13 +12,9 @@ Ce guide rassemble les dépôts, les parcours vérifiables et les preuves datée
 
 ## Accès de démonstration RemoteLabz (conditionnel)
 
-Si le poste évaluateur dispose d’un accès actif au laboratoire RemoteLabz via l’OpenVPN institutionnel et que son routage atteint le worker Web du cluster, la stack stable Enterprise v1 ([stack.enterprise.yaml](../stack.enterprise.yaml)) publie l’interface Web en HTTP sur le port `8080` (`mode: host`, `COOKIE_SECURE=false`, sans terminaison HTTPS publique).
+La stack stable Enterprise v1 publie l’interface Web en HTTP sur le port `8080` du nœud qui héberge le service. Depuis un poste raccordé au laboratoire par OpenVPN, `/health`, l’accueil et le catalogue ont répondu HTTP 200 sur VM1 le 1er décembre. Le port du second worker n’a pas répondu. L’API et le stockage restent sur le réseau interne. [Manifest Swarm](../stack.enterprise.yaml) · [Sonde de consultation via OpenVPN](../evidence/public/remotelabz-openvpn-web-20261201.json)
 
-Aucune hypothèse n’est faite sur le poste évaluateur ni sur l’état distant :
-
-- **Routage non présumé** : la joignabilité du laboratoire dépend de la session réseau de l’évaluateur ; si le laboratoire n’est pas joignable, la démonstration locale Compose ci-dessous permet de vérifier de manière autonome les deux profils JSON sur `127.0.0.1:8080`.
-- **Aucun compte précréé supposé** : aucun identifiant ni mot de passe par défaut n’est fourni. La consultation du catalogue et des fiches est publique ; en mode Enterprise, un compte membre s’ouvre depuis `/inscription`, tandis qu’un compte gestionnaire ou administrateur exige une création explicite.
-- **Aucun déploiement candidat supposé** : le service observé sur RemoteLabz demeure la référence historique v1.0.0, distincte du candidat Enterprise 2.1 / Signature encore en qualification.
+L’accès depuis le poste évaluateur dépend de ses droits et de son routage OpenVPN. La consultation du catalogue et des fiches fonctionne anonymement. Les parcours authentifiés se rejouent avec des comptes de démonstration sur une instance isolée. La procédure Compose ci-dessous permet de vérifier les deux profils JSON depuis la boucle locale si le laboratoire est injoignable.
 
 ## Preuve Swarm v1 et conditions distinctes pour le candidat
 
@@ -30,7 +26,7 @@ Aucune hypothèse n’est faite sur le poste évaluateur ni sur l’état distan
 
 ### Conditions distinctes pour le candidat Enterprise 2.1 / Signature
 
-- **Séparation de preuve** : le déploiement historique v1.0.0 ne vaut pas validation finale du candidat 2.1, qui n’est pas déployé sur le service stable. Les validations locales et CI du candidat couvrent clones propres, corpus académique, navigateur multi-moteurs et composants isolés MongoDB/Caddy ([qualification 2.1](quality/ENTERPRISE_21_QUALIFICATION.md), [profils de déploiement](deployment-profiles.md)).
+- Le laboratoire sert la référence historique v1.0.0. Les preuves datées des clones propres, du corpus académique, du navigateur et des composants MongoDB/Caddy portent sur les révisions citées dans ces dossiers. [Qualification 2.1](quality/ENTERPRISE_21_QUALIFICATION.md) · [Profils de déploiement](deployment-profiles.md)
 - **Prérequis ouverts avant staging intégré** : levée des cinq CVE OpenSSL classées High dans l’audit Grype des deux images applicatives candidates, publication GHCR par digest et attestation Sigstore.
 - **Exécution encore à mener sur RemoteLabz** : fixation du budget disque définitif après chargement des images signées sur les trois VM, déploiement intégré de [stack.mongodb-staging.yaml](../stack.mongodb-staging.yaml) et de sa variante HTTPS privée ([stack.mongodb-staging.https.yaml](../stack.mongodb-staging.https.yaml)), puis rejeu complet des contrôles runtime et de la supervision.
 
@@ -56,7 +52,7 @@ docker compose -p cinevault-local-v2 -f compose.yaml -f compose.enterprise.yaml 
 docker compose -p cinevault-local-v2 -f compose.yaml -f compose.enterprise.yaml up --wait --wait-timeout 90
 ```
 
-Les deux profils ont été rejoués le 26 novembre 2026 sous Docker Desktop depuis des clones publics propres, avec persistance vérifiée après recréation des conteneurs ([reçu Compose du 26 novembre](../evidence/public/compose-clean-clone-20261126.json)).
+Les deux profils ont été rejoués le 26 novembre 2026 sous Docker Desktop depuis des clones publics propres. Le reçu donne les révisions exactes et la vérification de persistance après recréation des conteneurs. [Reçu Compose du 26 novembre](../evidence/public/compose-clean-clone-20261126.json)
 
 ## Gestes de découverte, collection et inventaire
 
