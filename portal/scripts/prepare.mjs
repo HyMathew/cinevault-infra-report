@@ -44,7 +44,11 @@ export function guideSidebarItems(routes = [], exclude = []) {
     .concat([...present].filter(dir => !labels.has(dir)).sort().map(dir => [dir, dir]));
   return [
     ...(root.length ? [{ label: 'Guides de référence', collapsed: true, items: root }] : []),
-    ...groups.map(([dir, label]) => ({ label, collapsed: true, autogenerate: { directory: 'guides/' + dir, collapsed: true } })),
+    ...groups.map(([directory, label]) => ({
+      label,
+      collapsed: true,
+      items: [{ autogenerate: { directory: `guides/${directory}`, collapsed: true } }],
+    })),
   ];
 }
 
