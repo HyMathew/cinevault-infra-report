@@ -1,12 +1,18 @@
+import { existsSync, readFileSync } from 'node:fs';
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import { satteri } from '@astrojs/markdown-satteri';
-import { normalizeBase } from './scripts/prepare.mjs';
+import { guideSidebarItems, normalizeBase } from './scripts/prepare.mjs';
 
 const site = new URL(process.env.DOCS_SITE ?? 'https://hymathew.github.io');
 if (site.protocol !== 'https:' || site.username || site.password || site.search || site.hash || site.pathname !== '/') {
   throw new Error('DOCS_SITE must be an HTTPS origin without credentials or path');
 }
+const manifestUrl = new URL('./.generated/public/source-manifest.json', import.meta.url);
+const routes = existsSync(manifestUrl)
+  ? JSON.parse(readFileSync(manifestUrl, 'utf8')).pages.map(page => page.route)
+  : [];
+const entryGuides = ['guides/evaluation-rt0705', 'guides/magnum-opus', 'guides/product', 'guides/design'];
 
 export default defineConfig({
   site: site.origin,
@@ -29,7 +35,7 @@ export default defineConfig({
         { label: 'Parcours et règles produit', slug: 'guides/product' },
         { label: 'Conception', slug: 'guides/design' },
       ] },
-      { label: 'Guides et qualification', items: [{ autogenerate: { directory: 'guides', collapsed: true } }] },
+      { label: 'Guides et qualification', items: guideSidebarItems(routes, entryGuides) },
       { label: 'Preuves historiques', items: [{ autogenerate: { directory: 'records/evidence', collapsed: true } }] },
       { label: 'Rapport versionné', items: [{ autogenerate: { directory: 'records/report', collapsed: true } }] },
     ],

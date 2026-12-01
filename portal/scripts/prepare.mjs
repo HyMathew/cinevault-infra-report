@@ -27,6 +27,27 @@ export function normalizeBase(base = '/') {
   return base === '/' ? '' : base.replace(/\/$/, '');
 }
 
+const GUIDE_GROUPS = [
+  ['adr', 'Décisions d’architecture (ADR)'], ['design', 'Système de design et références'],
+  ['operations', 'Exploitation et sauvegardes'], ['requirements', 'Exigences et traçabilité'],
+  ['security', 'Sécurité et matrice ASVS'], ['quality', 'Qualification et études'],
+];
+export function guideSidebarItems(routes = [], exclude = []) {
+  const hidden = new Set(exclude);
+  const root = routes
+    .filter(route => /^guides\/[^/]+$/.test(route) && !hidden.has(route))
+    .sort((a, b) => a.localeCompare(b, 'en'))
+    .map(slug => ({ slug }));
+  const present = new Set(routes.map(r => /^guides\/([^/]+)\//.exec(r)?.[1]).filter(Boolean));
+  const labels = new Map(GUIDE_GROUPS);
+  const groups = (routes.length ? GUIDE_GROUPS.filter(([d]) => present.has(d)) : GUIDE_GROUPS)
+    .concat([...present].filter(dir => !labels.has(dir)).sort().map(dir => [dir, dir]));
+  return [
+    ...(root.length ? [{ label: 'Guides de référence', collapsed: true, items: root }] : []),
+    ...groups.map(([dir, label]) => ({ label, collapsed: true, autogenerate: { directory: 'guides/' + dir, collapsed: true } })),
+  ];
+}
+
 const textOf = node => node.value ?? node.alt ?? (node.children ?? []).map(textOf).join('');
 const urlPath = value => value.split('/').map(encodeURIComponent).join('/');
 
