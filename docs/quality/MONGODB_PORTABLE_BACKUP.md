@@ -14,6 +14,17 @@ et de coordination. Les opérations sur les archives historiques, le
 poste Ubuntu et le déploiement Swarm gardent leur qualification propre.
 [Reçu de la restauration chiffrée](../../evidence/public/mongodb-schema41-portable-restore-20261202.json)
 
+### Outils Linux en conteneur Ubuntu
+
+Le même schéma a été restauré avec les binaires Linux verrouillés dans un
+conteneur Ubuntu 24.04.5 x64. Le conteneur exécute la sauvegarde, la
+vérification `age` et la restauration dans une cible vide après retrait de
+la source. L’empreinte des données, validateurs et index se retrouve avant
+les contrôles métier. L’orchestration et les contrôles métier tournent
+sur Windows. La CI Ubuntu native et les archives émises par des outils
+historiques gardent leur qualification propre.
+[Reçu de l’opérateur en conteneur](../../evidence/public/mongodb-schema41-ubuntu-container-20261202.json)
+
 ## Qualification historique du 14 novembre
 
 Le 14 novembre 2026, les commandes publiques du [backup portable](../operations/MONGODB_BACKUP.md) ont sauvegardé une base MongoDB synthétique sur VM2, conservé son archive chiffrée sur un PC Windows, puis restauré cette archive sur un nouveau moteur isolé de VM3 **après suppression du conteneur et des deux volumes source**. La restauration ne reçoit aucun seed de fixture. Le [reçu public vérifiable](../../evidence/public/mongodb-portable-backup-core-20261114.json) rassemble les résultats et les empreintes des preuves privées assainies ; il ne contient ni clé, ni URI, ni valeur de document.

@@ -1,0 +1,56 @@
+{
+  "scope": "Ubuntu 24.04 container operator; Windows orchestration and Flask test client",
+  "verified_at_utc": "2026-12-02T21:27:43.066067+00:00",
+  "api_commit": "76045b4840a5d4137b404d541d9ea12dc29c7780",
+  "infra_operator_source": "57a3a2bf764420be3d71e7a5e94030cc6e7d03e4",
+  "operator_git_tree": "c5576bc27ca8d357a6fc8dbfd3308c0106c4a420",
+  "ubuntu_image": "mcr.microsoft.com/playwright/python@sha256:7d030ac0638b279ecc72493f8b6706fecef80a893679a23b02f912905c4915c0",
+  "runtime": {
+    "os": "Ubuntu 24.04.5 LTS",
+    "architecture": "x86_64",
+    "python": "3.12.3",
+    "uid": 10001,
+    "binary_sha256": {
+      "age": "eb7dd1b518f0a307c99cd97782623c5321da049154b04acd2d98d21aa7bc9b2c",
+      "age-keygen": "0a0009db842259d6717f7eeb30acb6b90d2a2eb924c6acd0a0db0ca1f1537899",
+      "mongodump": "1419a58c4b886945b26ac36f5efa6a229545b08045127c69a9d06c562a5aac1c",
+      "mongorestore": "b75dc49f6918694b6837455a597dbc1579cb051d075ad538dc788899e308f9ee"
+    },
+    "binary_versions": {
+      "age": "v1.3.2",
+      "age-keygen": "v1.3.2",
+      "mongodump": "mongodump version: 100.20.1-cinevault.1",
+      "mongorestore": "mongorestore version: 100.20.1-cinevault.1"
+    },
+    "packages": {
+      "pymongo": "4.20.0",
+      "dnspython": "2.9.2"
+    }
+  },
+  "archive_authenticated": true,
+  "archive_sha256": "869ccaf0e551459cf21ea23428766ec1f29823e10a1c028a891dd5a8b8160cc5",
+  "target_initially_empty": true,
+  "matched_inventory": true,
+  "materialized_indexes": 41,
+  "declared_indexes": 29,
+  "documents": 13,
+  "collections": 12,
+  "business_checks": {
+    "session_reused": true,
+    "same_edition_and_copy": true,
+    "private_favorite_read": true,
+    "anonymous_favorite_denied": true,
+    "collections_changed_after_probe": [
+      "coordination",
+      "sessions"
+    ]
+  },
+  "temporary_data_removed": true,
+  "source_receipt_sha256": "5b2a3707347251d1a172faace3c65fbc0b8ca9c7a5b545bdbabde239f4931cc9",
+  "runner_sha256": "3baa118683e76742db560d0350d5983356571544150ba4e6e89969628a13c15d",
+  "open": [
+    "native Ubuntu CI",
+    "archives emitted by historical tools",
+    "Swarm deployment"
+  ]
+}

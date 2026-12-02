@@ -1,0 +1,73 @@
+{
+  "status": "LOCAL_VERIFIED_EXACT_APPLICATION_PAIR",
+  "release_gate_cleared": false,
+  "app_commits": {
+    "api": "76045b4840a5d4137b404d541d9ea12dc29c7780",
+    "web": "049fae6e4e6abd28ee31356c4466ba50216c3a49"
+  },
+  "infra_tls_source_commit": "57a3a2bf764420be3d71e7a5e94030cc6e7d03e4",
+  "images": {
+    "api": "sha256:6f0df8549344a9009715ab16c74d9511f689d693c30612dfd5a764de1b1f9d67",
+    "web": "sha256:0a4bc1ada8cc59bdec44228378ac695271a45f851fd39e29d8854810a4ef7767",
+    "https": "sha256:29c725fa179ce3ee7431de3a84fec7b2e3847d3ce5a1e5b1b0df824fe33c1a66",
+    "mongo": "sha256:115af2741a501443a92218afb0bceef892c6e42aa84c5230de25bee6c57f3559"
+  },
+  "grype": {
+    "version": "0.121.2",
+    "db_built": "2026-12-02T06:27:14Z",
+    "counts": {
+      "web": {
+        "Medium": 9,
+        "Low": 2,
+        "Negligible": 1
+      },
+      "api": {
+        "Medium": 9,
+        "Low": 2,
+        "Negligible": 1
+      }
+    }
+  },
+  "academic": {
+    "A": true,
+    "B": true,
+    "C": true
+  },
+  "enterprise_tls": {
+    "protocol": "TLSv1.3",
+    "published_ports": 0,
+    "indexes": 41
+  },
+  "qr": {
+    "manager": 200,
+    "member": 403,
+    "no_loan_created": true
+  },
+  "atlas_return": {
+    "profiles": 8,
+    "profiles_without_javascript": 2,
+    "tab_presses_after_return": 0,
+    "visible_focus": true
+  },
+  "vault_cases": {
+    "profiles": 12,
+    "first_control_visible_on_short_display": true,
+    "forced_color_selected_underlined": true
+  },
+  "source_receipt_sha256": {
+    "scan": "42c49647b4c9f155d8fa3b89d961409a4ff02be07c340f3f8e0799f71fec2c0f",
+    "academic": "b9ee09f232556598f93d4f4c862419e9d14847add879be0acddc955c30d56282",
+    "tls": "15ebdfbaca2c62466811d41e8b248996ab76b5a41f64a8cca087a29b9bf43c95",
+    "scanner": "ba71d16f084ffd6f241bfb81e7a6b62f61f4d73e2d63018e8ff5dc41d55f2e61",
+    "atlas_vault": "8c2fbe3b18c42c576dac5755dfecb76c68f64394efa1b656e00f9333fcfcffa2",
+    "web_suite": "1670fe4a2e4cbf1dc19756960d14fea57c7e2e0935714a2fdd1d982790ae56d1",
+    "vault_report": "e168256a1ea1ac2dcf5f9617e83f52005442483247792e8857af6cf517649c7f",
+    "atlas_report": "d2ed05a7ce2c25ee80ce9e155b21c21afd2743774758b1387214dfbf0d3aea0c"
+  },
+  "open": [
+    "CI and registry provenance",
+    "RemoteLabz Swarm and evaluator access",
+    "independent audit completion",
+    "personal artistic acceptance"
+  ]
+}

@@ -4,6 +4,8 @@ Ce guide permet de rejouer les parcours du candidat local et de retrouver leurs 
 
 ## Références datées et provenance historique
 
+Le Web `049fae6` rend au film son focus clavier au retour dans l’Atlas. Dans le boîtier, l’aperçu compact libère la place des commandes à 320 × 390 px, et le soulignement distingue la face active en couleurs forcées. Les images du Web et de l’API `76045b4` passent en local les exercices RT0705 A/B/C, MongoDB sous TLS 1.3, le contrôle du QR et le seuil Grype High/Critical. [Reçu du couple](../evidence/public/delivery-atlas-vault-local-20261202.json)
+
 Le Web `1850223` rend visible le champ de recherche dès l’ouverture du dialogue et conserve son focus au redimensionnement dans Chromium, Firefox et WebKit. Les images exactes de ce Web et de l’API `76045b4` passent l’exercice RT0705 A/B/C, le parcours MongoDB sous TLS 1.3 et le contrôle de l’étiquette QR. La qualification s’exécute en local. [Reçu du couple](../evidence/public/delivery-quick-search-local-20261202.json)
 
 Le jalon local précédent associe le Web `a49913f` et l’API `735e440`. Les images reproduites passent le seuil Grype High/Critical, les exercices A/B/C et le parcours MongoDB sous TLS 1.3. [Reçu du couple exact](../evidence/public/screening-edition-approval-local-20261202.json)
