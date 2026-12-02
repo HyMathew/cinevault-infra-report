@@ -8,6 +8,8 @@ Le jalon local précédent associe le Web `a49913f` et l’API `735e440`. Les im
 
 Le jalon local `ff67e06` et `76045b4` réunit le dossier public atomique, le repli caméra et le mouvement d’édition. Il dispose de deux constructions OCI indépendantes, du scan Grype High/Critical, du rejeu RT0705 A/B/C et d’un parcours MongoDB sous TLS 1.3. [Preuves du couple](../evidence/public/delivery-convergence-local-20261202.json)
 
+Le Web `d9be1c7` embarque le générateur QR dans le verrou Docker et améliore la navigation clavier de l’annuaire. Sur les images locales exactes, l’étiquette s’imprime et la copie se retrouve par saisie manuelle. Le SVG est réservé aux rôles de gestion. Le rejeu RT0705 A/B/C et MongoDB sous TLS 1.3 passe sur le même couple. [Qualification locale du scanner et des images](../evidence/public/delivery-qr-local-20261202.json)
+
 ### Jalon de convergence locale du 2 décembre 2026 (`release_gate_cleared: false`)
 
 Les preuves locales de convergence sont rattachées au couple corrigé de la première convergence et consigné dans [screening-convergence-local-20261202.json](../evidence/public/screening-convergence-local-20261202.json) :

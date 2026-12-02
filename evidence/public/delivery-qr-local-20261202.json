@@ -1,0 +1,69 @@
+{
+  "status": "LOCAL_VERIFIED_EXACT_APPLICATION_PAIR",
+  "release_gate_cleared": false,
+  "app_commits": {
+    "web": "d9be1c75c801a0ce46b0dd326c42eeac116e52b1",
+    "api": "76045b4840a5d4137b404d541d9ea12dc29c7780"
+  },
+  "infra_tls_source_commit": "6762601f0372ed4da4da4a64003a4c0c7b7d420c",
+  "images": {
+    "api": "sha256:6f0df8549344a9009715ab16c74d9511f689d693c30612dfd5a764de1b1f9d67",
+    "web": "sha256:cfda0e70b02dfbf1f0e5414c29772e4fc382ed708004e0b88730096d5bd27f87",
+    "https": "sha256:29c725fa179ce3ee7431de3a84fec7b2e3847d3ce5a1e5b1b0df824fe33c1a66",
+    "mongo": "sha256:115af2741a501443a92218afb0bceef892c6e42aa84c5230de25bee6c57f3559"
+  },
+  "offline_grype": {
+    "version": "0.121.2",
+    "db_built": "2026-12-02T06:27:14Z",
+    "counts": {
+      "web": {
+        "Medium": 9,
+        "Low": 2,
+        "Negligible": 1
+      },
+      "api": {
+        "Medium": 9,
+        "Low": 2,
+        "Negligible": 1
+      }
+    },
+    "web_no_cache_reproduced": true
+  },
+  "academic": {
+    "A": true,
+    "B": true,
+    "C": true
+  },
+  "json_persisted_after_api_recreation": true,
+  "enterprise_tls": {
+    "protocol": "TLSv1.3",
+    "published_ports": 0
+  },
+  "scanner": {
+    "manager_svg_status": 200,
+    "member_svg_status": 403,
+    "manual_identification": true,
+    "cache_control": "no-store",
+    "javascript_disabled": true
+  },
+  "scanner_did_not_create_loan": true,
+  "studio_directory": {
+    "synthetic_accounts": 122,
+    "observed_source": "a4df186e8ba01901b8712ab763fdf1620f8097bc",
+    "browser_profiles": 6
+  },
+  "source_receipt_sha256": {
+    "scan": "f6c50634ef0405eae757a7e01e9ccd83f17030289ba28754ec6109f5b88935ad",
+    "academic": "27ee4d377828087dfb656a959fcbca84b78ae379ba2a93c992023280340f41e2",
+    "tls": "2df42425178d5b3ad84fdd1b71bcd126a13c6d5f1a0d8e0c1ba8eaf954e882d9",
+    "scanner": "c564303331a4b2b7a0f5ad1236b1763b96bb24b53ded4fe88297d2eea41dbb3b",
+    "directory": "c35a6c17504c15ffcb271e988490d21f828831998898823846aa428ef782ba75",
+    "web_suite": "4d95a3e80e88e5801f7769a6c6921632647dab894ed869c178b80a350ee56e69"
+  },
+  "open_gates": [
+    "CI and registry provenance",
+    "RemoteLabz candidate deployment and evaluator path",
+    "independent audit completion",
+    "personal artistic acceptance"
+  ]
+}
