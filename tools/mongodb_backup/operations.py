@@ -120,7 +120,7 @@ def backup(args, age, work):
     require(
         source_principal != freeze_principal, "source_freezer_principals_must_differ"
     )
-    dump = executable(args.mongodump, TOOLS_VERSION, mongo=True)
+    dump = executable(args.mongodump, TOOLS_VERSION, role="mongodump", mongo=True)
     recipients = write_private(
         work / "recipients.txt",
         key_lines(read_private(args.recipients_file), identity=False),
@@ -202,7 +202,9 @@ def read_operation(args, age, work):
 
             database_name(args.database)
             external_identity(args.target_config, args.input)
-            restore = executable(args.mongorestore, TOOLS_VERSION, mongo=True)
+            restore = executable(
+                args.mongorestore, TOOLS_VERSION, role="mongorestore", mongo=True
+            )
             config, _, _, config_file = private_config(
                 args.target_config, work, "target.json"
             )
@@ -306,7 +308,7 @@ def execute(args):
     if args.command == "retention-plan":
         return retention_plan(args)
     require(1 <= args.timeout <= 3600, "timeout_bound_1_to_3600_seconds")
-    age = executable(args.age, AGE_VERSION)
+    age = executable(args.age, AGE_VERSION, role="age")
     with workspace(args.work_dir) as work:
         return (
             backup(args, age, work)

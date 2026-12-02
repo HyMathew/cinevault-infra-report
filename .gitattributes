@@ -6,3 +6,5 @@
 docs/examples/academic-json/** -text whitespace=cr-at-eol
 docs/diagrams/** -text whitespace=cr-at-eol
 evidence/** -text whitespace=cr-at-eol
+# Keep the pinned mongo-tools dependency patch byte-exact (LF, no BOM) for SHA-256 verification.
+tools/mongodb_backup/mongo-tools-100.20.1-security.patch -text -diff

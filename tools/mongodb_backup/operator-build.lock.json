@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "variant": "100.20.1-cinevault.1",
+  "distribution": "operator-source-build",
+  "official_mongodb_binary": false,
+  "upstream_source": {
+    "repository": "https://github.com/mongodb/mongo-tools",
+    "tag": "100.20.1",
+    "annotated_tag_sha": "4720c1144fc36b0959a30c2dc8a22eb88435f11e",
+    "commit": "99fd6bc7140e31e0287a9b4ef7e03194d834c7f0",
+    "license": "Apache-2.0"
+  },
+  "patch": {
+    "file": "mongo-tools-100.20.1-security.patch",
+    "sha256": "066bc5a177e1996f340f660350b0a0c35c1f45c6f811239c4507e415a9ab0da0",
+    "qualification_commit": "5005e3f987bf5c56c8e1c4a2c9adf653f7f96b7f",
+    "updated_modules": {
+      "golang.org/x/crypto": "v0.59.0",
+      "golang.org/x/net": "v0.63.0",
+      "golang.org/x/sync": "v0.25.0",
+      "golang.org/x/sys": "v0.50.0",
+      "golang.org/x/term": "v0.48.0",
+      "golang.org/x/text": "v0.44.0"
+    }
+  },
+  "toolchain": {
+    "go_version": "go1.27.4",
+    "gotoolchain": "local",
+    "cgo_enabled": "0",
+    "goarch": "amd64",
+    "goamd64": "v1",
+    "goproxy": "https://proxy.golang.org",
+    "gosumdb": "sum.golang.org"
+  },
+  "build": {
+    "version_str": "100.20.1-cinevault.1",
+    "git_commit": "5005e3f987bf5c56c8e1c4a2c9adf653f7f96b7f",
+    "common_flags": [
+      "-mod=readonly",
+      "-trimpath",
+      "-buildvcs=false",
+      "-p",
+      "4"
+    ],
+    "targets": {
+      "windows": {
+        "goos": "windows",
+        "goarch": "amd64",
+        "buildmode": "exe",
+        "ldflags": "-X main.VersionStr=100.20.1-cinevault.1 -X main.GitCommit=5005e3f987bf5c56c8e1c4a2c9adf653f7f96b7f -s -w",
+        "binaries": {
+          "mongodump.exe": {
+            "role": "mongodump",
+            "package": "./mongodump/main",
+            "sha256": "44b5c502e1519ecdde8e007d2995b4e7f35489daca88de93089e01d21d176909"
+          },
+          "mongorestore.exe": {
+            "role": "mongorestore",
+            "package": "./mongorestore/main",
+            "sha256": "2498f452c57b874d75b521b4b8c777fb2ea51e35c847ff4dc1941e7690749ca6"
+          }
+        }
+      },
+      "linux": {
+        "goos": "linux",
+        "goarch": "amd64",
+        "buildmode": "pie",
+        "ldflags": "-X main.VersionStr=100.20.1-cinevault.1 -X main.GitCommit=5005e3f987bf5c56c8e1c4a2c9adf653f7f96b7f",
+        "binaries": {
+          "mongodump": {
+            "role": "mongodump",
+            "package": "./mongodump/main",
+            "sha256": "1419a58c4b886945b26ac36f5efa6a229545b08045127c69a9d06c562a5aac1c"
+          },
+          "mongorestore": {
+            "role": "mongorestore",
+            "package": "./mongorestore/main",
+            "sha256": "b75dc49f6918694b6837455a597dbc1579cb051d075ad538dc788899e308f9ee"
+          }
+        }
+      }
+    }
+  },
+  "notices": {
+    "required_source_files": [
+      "LICENSE.md",
+      "THIRD-PARTY-NOTICES"
+    ]
+  },
+  "historical_manifest_versions": [
+    "100.20.0"
+  ],
+  "vulnerability_scan_context": {
+    "scanner": "govulncheck v1.10.0",
+    "historical_100_20_0_findings": [
+      "GO-2026-6859",
+      "GO-2026-5932",
+      "GO-2026-6860",
+      "GO-2026-6866"
+    ],
+    "variant_reported_findings": 0,
+    "scope_note": "Zero findings reported on the four local qualification binaries; not a universal guarantee. Independent rebuild and native restore qualification remain separate gates."
+  }
+}

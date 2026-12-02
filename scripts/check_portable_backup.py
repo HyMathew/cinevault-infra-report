@@ -1,4 +1,4 @@
-"""Qualify portable backup contracts with real, hash-pinned public executables.
+"""Qualify portable backup contracts with hash-pinned age and rebuilt MongoDB tools.
 
 This does not run MongoDB or qualify a native restore. Workspaces/tools stay
 outside artifacts; only receipts, test logs, license text and metadata are saved.
@@ -24,6 +24,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 LOCK = ROOT / "tools/mongodb_backup/requirements.lock"
 UPSTREAM = ROOT / "tools/mongodb_backup/upstream.lock.json"
+OPERATOR_LOCK = ROOT / "tools/mongodb_backup/operator-build.lock.json"
 MAX_LOG_BYTES = 8 * 1024 * 1024
 LOG_LIMIT_MARKER = b"\n[qualification log byte limit exceeded]\n"
 EXPECTED_CONTRACT_TESTS = 48
@@ -145,55 +146,30 @@ def test_contract(result, test_ids):
 
 
 def binary_metadata(tools):
-    labels = (
-        {"age-windows", "mongo-windows"}
-        if os.name == "nt"
-        else {"age-linux", "mongo-ubuntu2404"}
-    )
-    entries = [
-        entry
-        for entry in json.loads(UPSTREAM.read_text())["archives"]
-        if entry["label"] in labels
-    ]
-    assert len(entries) == 2
+    from tools.mongodb_backup.build_mongo_tools import load_operator_lock
+    from tools.mongodb_backup.streams import _pinned_tool_spec, executable
+
+    target = "windows" if os.name == "nt" else "linux"
+    operator = load_operator_lock()
+    age = next(entry for entry in json.loads(UPSTREAM.read_text(encoding="utf-8"))["archives"]
+               if entry["label"] == f"age-{target}")
     binaries = []
-    for spec in entries:
-        directory = tools / ("age" if spec["label"].startswith("age-") else "mongodb")
-        for name, pin in spec["binaries"].items():
-            path = directory / name
-            assert (
-                path.is_file()
-                and not path.is_symlink()
-                and path.stat().st_size < 128 * 1024 * 1024
-            )
-            assert digest(path) == pin["sha256"]
-            output = subprocess.run(
-                [str(path), "--version"],
-                capture_output=True,
-                text=True,
-                timeout=15,
-                check=False,
-            )
-            assert output.returncode == 0
-            version = (output.stdout + output.stderr).strip()
-            if name.startswith("age"):
-                assert version == "v1.3.2"
-            else:
-                assert re.search(
-                    r"^"
-                    + re.escape(name.removesuffix(".exe"))
-                    + r" version: 100\.20\.0$",
-                    version,
-                    re.MULTILINE,
-                )
-            binaries.append(
-                {
-                    "name": name,
-                    "sha256": pin["sha256"],
-                    "bytes": path.stat().st_size,
-                    "version_output": version,
-                }
-            )
+    for name, pin in age["binaries"].items():
+        path = tools / "age" / name
+        assert path.is_file() and not path.is_symlink() and digest(path) == pin["sha256"]
+        result = subprocess.run([str(path), "--version"], capture_output=True,
+                                text=True, timeout=15, check=True)
+        version = (result.stdout + result.stderr).strip()
+        assert version == "v1.3.2"
+        binaries.append({"name": name, "sha256": pin["sha256"], "bytes": path.stat().st_size,
+                         "version_output": version, "origin": "upstream-official-release"})
+    for role in ("mongodump", "mongorestore"):
+        pin = _pinned_tool_spec(role, target)
+        path = executable(tools / "mongodb" / pin["filename"], operator["variant"],
+                          role=role, mongo=True)
+        binaries.append({"name": path.name, "sha256": pin["sha256"], "bytes": path.stat().st_size,
+                         "version_output": f"{role} version: {operator['variant']}",
+                         "origin": operator["distribution"]})
     assert len(binaries) == 4
     return binaries
 
@@ -297,6 +273,7 @@ def worker(args):
         "dnspython": dns.__version__,
         "requirements_lock_sha256": digest(LOCK),
         "upstream_lock_sha256": digest(UPSTREAM),
+        "operator_lock_sha256": digest(OPERATOR_LOCK),
     }
     stage = "source_and_binary_preflight"
     try:
@@ -383,19 +360,23 @@ def main(argv=None):
     parser.add_argument("--report-dir", type=Path, required=True)
     parser.add_argument("--worker", action="store_true", help=argparse.SUPPRESS)
     parser.add_argument("--tools-directory", type=Path, help=argparse.SUPPRESS)
+    parser.add_argument("--mongo-source", type=Path, help="Clean pinned upstream checkout")
     args = parser.parse_args(argv)
     if args.worker:
         assert args.tools_directory is not None
         return worker(args)
+    if args.mongo_source is None:
+        parser.error("--mongo-source is required unless using the internal worker")
     report = args.report_dir.resolve()
     assert report.is_relative_to(ROOT.resolve()) and report != ROOT.resolve()
     report.mkdir(parents=True, exist_ok=False)
     receipt = {
         "passed": False,
         "started_at_utc": datetime.now(UTC).isoformat(),
-        "scope": "Public pinned installer and offline crypto contracts; no server/deployment",
+        "scope": "Locked operator tool rebuild, pinned age installer, offline crypto contracts",
         "requirements_lock_sha256": digest(LOCK),
         "upstream_lock_sha256": digest(UPSTREAM),
+        "operator_lock_sha256": digest(OPERATOR_LOCK),
     }
     stage = "private_environment"
     started = time.monotonic()
@@ -453,7 +434,14 @@ def main(argv=None):
             "TMPDIR": str(private / "tmp"),
             "PYTHONDONTWRITEBYTECODE": "1",
         }
-        stage = "public_pinned_release_installer"
+        stage = "operator_tools_reproduced"
+        run_logged(
+            [python, "-B", "-W", "error", "-m", "tools.mongodb_backup.build_mongo_tools",
+             "--source-dir", args.mongo_source.resolve(),
+             "--output-dir", private / "mongo-build", "--work-dir", private / "work"],
+            report / "operator-build.txt", timeout=660, env=env,
+        )
+        stage = "pinned_tool_installer"
         run_logged(
             [
                 python,
@@ -462,6 +450,7 @@ def main(argv=None):
                 "error",
                 "-m",
                 "tools.mongodb_backup.install_tools",
+                "--mongo-tools-dir", private / "mongo-build" / ("windows" if os.name == "nt" else "linux"),
                 "--destination",
                 private / "tools",
                 "--work-dir",

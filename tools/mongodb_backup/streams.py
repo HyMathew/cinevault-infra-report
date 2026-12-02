@@ -3,6 +3,7 @@
 import hashlib
 import json
 import os
+import platform
 import stat
 import struct
 import subprocess
@@ -12,13 +13,20 @@ from contextlib import contextmanager, suppress
 from datetime import datetime
 from pathlib import Path
 
+from .build_mongo_tools import OPERATOR_LOCK, load_operator_lock
 from .security import database_name, require, strict_json, unlinked_path
 
 MAGIC = b"CVMB1\n"
 MAX_HEADER = 1024 * 1024
+MAX_TOOL_BYTES = 128 * 1024 * 1024
 CHUNK = 65536
-TOOLS_VERSION = "100.20.0"
+TOOLS_VERSION = "100.20.1-cinevault.1"
+HISTORICAL_TOOLS_VERSIONS = frozenset({"100.20.0"})
+SUPPORTED_MANIFEST_TOOLS_VERSIONS = (
+    frozenset({TOOLS_VERSION}) | HISTORICAL_TOOLS_VERSIONS
+)
 AGE_VERSION = "v1.3.2"
+UPSTREAM_LOCK = Path(__file__).with_name("upstream.lock.json")
 MONGO_RESTORE_TARGETS = {
     "8.0.34": frozenset({"8.0.34", "8.0.38"}),
     "8.0.38": frozenset({"8.0.38"}),
@@ -56,7 +64,8 @@ def validate_manifest(value):
     require(
         type(value["format"]) is int
         and value["format"] == 1
-        and value["tools_version"] == TOOLS_VERSION,
+        and isinstance(value["tools_version"], str)
+        and value["tools_version"] in SUPPORTED_MANIFEST_TOOLS_VERSIONS,
         "unsupported_manifest_version",
     )
     database_name(value["source_database"])
@@ -184,21 +193,164 @@ class Child:
                     stream.close()
 
 
-def executable(path, version, *, mongo=False):
+def _host_system():
+    require(
+        platform.machine().lower() in {"amd64", "x86_64"}
+        and platform.system() in {"Windows", "Linux"},
+        "unsupported_tool_platform",
+    )
+    return "windows" if platform.system() == "Windows" else "linux"
+
+
+def _load_upstream_lock(lock_path=None):
+    path = unlinked_path(UPSTREAM_LOCK if lock_path is None else lock_path)
+    require(path.exists() and stat.S_ISREG(path.stat().st_mode), "upstream_lock_missing")
+    return strict_json(path.read_text(encoding="utf-8"))
+
+
+def _historical_mongo_digests(upstream_lock_path=None):
+    lock = _load_upstream_lock(upstream_lock_path)
+    digests = set()
+    for entry in lock.get("archives", []):
+        if isinstance(entry.get("label"), str) and entry["label"].startswith("mongo-"):
+            for spec in entry.get("binaries", {}).values():
+                if isinstance(spec, dict) and isinstance(spec.get("sha256"), str):
+                    digests.add(spec["sha256"])
+    return frozenset(digests)
+
+
+def _pinned_tool_spec(
+    role, system, *, operator_lock_path=None, upstream_lock_path=None
+):
+    require(role in {"age", "mongodump", "mongorestore"}, "unsupported_tool_role")
+    require(system in {"windows", "linux"}, "unsupported_tool_platform")
+    if role == "age":
+        lock = _load_upstream_lock(upstream_lock_path)
+        label = "age-" + system
+        matches = [
+            entry for entry in lock.get("archives", []) if entry.get("label") == label
+        ]
+        require(len(matches) == 1, "upstream_lock_incomplete")
+        filename = "age.exe" if system == "windows" else "age"
+        binary = matches[0].get("binaries", {}).get(filename)
+        require(
+            isinstance(binary, dict)
+            and isinstance(binary.get("sha256"), str)
+            and "v" + str(lock.get("age")) == AGE_VERSION,
+            "upstream_lock_incomplete",
+        )
+        return {
+            "role": "age",
+            "filename": filename,
+            "version": AGE_VERSION,
+            "sha256": binary["sha256"],
+            "git_commit": None,
+            "go_version": None,
+        }
+    lock = load_operator_lock(
+        OPERATOR_LOCK if operator_lock_path is None else operator_lock_path
+    )
+    require(lock["variant"] == TOOLS_VERSION, "operator_lock_invalid")
+    filename = f"{role}.exe" if system == "windows" else role
+    binary = lock["build"]["targets"][system]["binaries"].get(filename)
+    require(
+        isinstance(binary, dict) and binary.get("role") == role,
+        "operator_lock_invalid",
+    )
+    return {
+        "role": role,
+        "filename": filename,
+        "version": lock["variant"],
+        "sha256": binary["sha256"],
+        "git_commit": lock["build"]["git_commit"],
+        "go_version": lock["toolchain"]["go_version"],
+    }
+
+
+def _digest_unlinked_executable(path):
+    expected = path.stat()
+    require(stat.S_ISREG(expected.st_mode), "tool_missing")
+    flags = os.O_RDONLY | getattr(os, "O_BINARY", 0) | getattr(os, "O_NOFOLLOW", 0)
+    digest = hashlib.sha256()
+    size = 0
+    with os.fdopen(os.open(path, flags), "rb") as stream:
+        opened = os.fstat(stream.fileno())
+        current = unlinked_path(path).stat()
+        require(
+            stat.S_ISREG(opened.st_mode)
+            and (opened.st_dev, opened.st_ino)
+            == (expected.st_dev, expected.st_ino)
+            == (current.st_dev, current.st_ino),
+            "tool_file_changed",
+        )
+        while data := stream.read(CHUNK):
+            size += len(data)
+            require(size <= MAX_TOOL_BYTES, "tool_size_invalid")
+            digest.update(data)
+    require(size > 0, "tool_size_invalid")
+    return digest.hexdigest()
+
+
+def executable(path, version, *, role=None, mongo=False, system=None):
+    if role is None:
+        require(not mongo, "tool_role_required")
+        resolved_role = "age"
+    else:
+        require(role in {"age", "mongodump", "mongorestore"}, "unsupported_tool_role")
+        resolved_role = role
+        if mongo:
+            require(
+                resolved_role in {"mongodump", "mongorestore"}, "tool_role_mismatch"
+            )
+    target_system = _host_system() if system is None else system
+    spec = _pinned_tool_spec(resolved_role, target_system)
+    require(
+        isinstance(version, str) and version == spec["version"],
+        "tool_version_not_pinned",
+    )
     require(
         path is not None and Path(path).is_absolute(), "absolute_tool_path_required"
     )
     path = unlinked_path(path)
-    require(path.is_file(), "tool_missing")
+    require(path.exists() and stat.S_ISREG(path.stat().st_mode), "tool_missing")
+    require(path.name == spec["filename"], "tool_filename_mismatch")
+    actual_digest = _digest_unlinked_executable(path)
+    if resolved_role in {"mongodump", "mongorestore"}:
+        require(
+            actual_digest not in _historical_mongo_digests(),
+            "historical_vulnerable_tool_refused",
+        )
+    require(actual_digest == spec["sha256"], "tool_digest_mismatch")
+
     result = subprocess.run(
-        [str(path), "--version"], capture_output=True, timeout=10, check=False
+        [str(path), "--version"],
+        capture_output=True,
+        timeout=10,
+        check=False,
+        creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
     )
     require(result.returncode == 0, "tool_version_failed")
     text = result.stdout.decode("utf-8", errors="strict").strip()
-    require(
-        (text.splitlines()[0].split()[-1] == version) if mongo else text == version,
-        "tool_version_not_pinned",
-    )
+    if resolved_role == "age":
+        require(text == spec["version"], "tool_version_not_pinned")
+    else:
+        lines = [line.strip() for line in text.splitlines() if line.strip()]
+        require(
+            bool(lines) and lines[0] == f"{resolved_role} version: {spec['version']}",
+            "tool_version_not_pinned",
+        )
+        for line in lines[1:]:
+            lower = line.lower()
+            if lower.startswith("git version:"):
+                require(
+                    line.split(":", 1)[1].strip() == spec["git_commit"],
+                    "tool_version_not_pinned",
+                )
+            elif lower.startswith("go version:"):
+                require(
+                    line.split(":", 1)[1].strip() == spec["go_version"],
+                    "tool_version_not_pinned",
+                )
     return path
 
 

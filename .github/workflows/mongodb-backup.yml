@@ -19,7 +19,7 @@ jobs:
             python: '3.13'
           - os: ubuntu-24.04
             python: '3.12'
-    timeout-minutes: 15
+    timeout-minutes: 23
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -27,11 +27,24 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: ${{ matrix.python }}
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: '1.27.4'
+          check-latest: false
+          cache: false
+      - name: Acquire the pinned upstream source
+        shell: pwsh
+        run: |
+          git clone --config core.longpaths=true --branch 100.20.1 --depth 1 https://github.com/mongodb/mongo-tools.git "$env:RUNNER_TEMP/cv-mongo-src"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
       - name: Check qualification output and timeout guards
         run: python -B -W error -m unittest discover -s tests -p test_portable_backup_ci.py -v
-      - name: Install pinned public tools and execute all crypto contracts
+      - name: Check operator build, installer and compatibility contracts
+        run: python -B -W error -m unittest discover -s tests -p test_mongodb_backup_tools.py -v
+      - name: Reproduce pinned tools and execute all crypto contracts
         id: qualification
-        run: python -B -W error scripts/check_portable_backup.py --report-dir reports/portable-backup
+        shell: pwsh
+        run: python -B -W error scripts/check_portable_backup.py --report-dir reports/portable-backup --mongo-source "$env:RUNNER_TEMP/cv-mongo-src"
         env:
           PIP_DISABLE_PIP_VERSION_CHECK: '1'
           PIP_NO_INPUT: '1'
