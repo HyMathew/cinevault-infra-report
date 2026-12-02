@@ -27,7 +27,7 @@ historiques gardent leur qualification propre.
 
 ### Reproductibilité inter-hôtes
 
-Le premier verrou Linux correspondait au build Windows → Linux, mais la CI Ubuntu a révélé une différence d’identifiant Go ELF. La suppression de cet identifiant par `-buildid=` est limitée à la cible Linux. Deux compilations indépendantes produisent désormais chacun des deux binaires octet-identiques. Le reçu ci-dessus du conteneur reste historique ; le nouveau verrou exige une nouvelle preuve de restauration et de scan. [Comparaison binaire](../../evidence/public/mongodb-operator-linux-reproducibility-20261202.json).
+Le premier verrou Linux correspondait au build Windows → Linux, mais la CI Ubuntu a révélé une différence d’identifiant Go ELF. La suppression de cet identifiant par `-buildid=` est limitée à la cible Linux. Deux compilations indépendantes produisent désormais chacun des deux binaires octet-identiques. Le reçu ci-dessus reste historique. La CI native Ubuntu et Windows a ensuite réussi au commit `8803d57` ; les deux scans binaires Linux canoniques ne rapportent aucun finding. La restauration avec les nouveaux binaires a retrouvé 13 documents, 12 collections et 41 index sur une instance vide après retrait de la source, pour l’API `e2c22dd`. [Preuve du tuple](../../evidence/public/university-delivery-qualification-20261202.json). [Comparaison binaire](../../evidence/public/mongodb-operator-linux-reproducibility-20261202.json).
 
 ## Qualification historique du 14 novembre
 

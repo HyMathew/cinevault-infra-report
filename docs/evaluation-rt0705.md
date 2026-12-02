@@ -27,7 +27,7 @@ L’accès depuis le poste évaluateur dépend de ses droits et de son routage O
 ### Conditions distinctes pour le candidat Enterprise 2.1 / Signature
 
 - Le laboratoire sert la référence historique v1.0.0. Les preuves datées des clones propres, du corpus académique, du navigateur et des composants MongoDB/Caddy portent sur les révisions citées dans ces dossiers. [Qualification 2.1](quality/ENTERPRISE_21_QUALIFICATION.md) · [Profils de déploiement](deployment-profiles.md)
-- **Prérequis ouverts avant staging intégré** : levée des cinq CVE OpenSSL classées High dans l’audit Grype des deux images applicatives candidates, publication GHCR par digest et attestation Sigstore.
+- **Candidat universitaire qualifié en staging isolé (2 décembre)** : Web `049fae6` et API `e2c22dd` publiés par digest et attestés par Sigstore ; RT0705 A/B/C réussi sur leurs images. Le [reçu public](../evidence/public/university-delivery-qualification-20261202.json) lie les preuves au tuple infra `8803d57`, y compris MongoDB + HTTPS sur les trois VM, nettoyage confirmé. Le service durable candidat n'est pas déployé par cet essai. OpenVPN et revue artistique restent à vérifier séparément.
 - **Exécution encore à mener sur RemoteLabz** : fixation du budget disque définitif après chargement des images signées sur les trois VM, déploiement intégré de [stack.mongodb-staging.yaml](../stack.mongodb-staging.yaml) et de sa variante HTTPS privée ([stack.mongodb-staging.https.yaml](../stack.mongodb-staging.https.yaml)), puis rejeu complet des contrôles runtime et de la supervision.
 
 ## Démonstration locale reproductible

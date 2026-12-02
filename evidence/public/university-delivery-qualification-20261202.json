@@ -1,0 +1,221 @@
+{
+  "scope": "University delivery candidate qualification; not full Magnum Opus acceptance",
+  "commits": {
+    "web": "049fae6e4e6abd28ee31356c4466ba50216c3a49",
+    "api": "e2c22dd24148ac38a3646e64b9fc35ee8b958ad2",
+    "infra": "8803d575b4b9a91327b6f54871ea4acd5444c50d"
+  },
+  "candidate_branch": "quality/cinevault-v2",
+  "observed_utc": "2026-12-02T22:58:10.521509+00:00",
+  "images": {
+    "web": {
+      "registry_reference": "ghcr.io/hymathew/cinevault-web@sha256:314381ccbb8ac9b5b9c471c50f9adfa23d2b454e757794412ce0e5f0a2a649f9",
+      "registry_subject_digest": "sha256:314381ccbb8ac9b5b9c471c50f9adfa23d2b454e757794412ce0e5f0a2a649f9",
+      "registry_config_digest": "sha256:59ee7e4fcc1d013cc53e3a0c0e43b76d31e703e2daa1e9f7db4e04f260a4ba79",
+      "registry_platform_manifest_digest": "sha256:314381ccbb8ac9b5b9c471c50f9adfa23d2b454e757794412ce0e5f0a2a649f9",
+      "provenance": {
+        "signature_verified": true,
+        "source_commit": "049fae6e4e6abd28ee31356c4466ba50216c3a49",
+        "source_ref": "refs/heads/quality/cinevault-v2",
+        "workflow": "HyMathew/cinevault-web/.github/workflows/tests.yml",
+        "workflow_attempt": 1,
+        "workflow_run": 46983819053
+      },
+      "anonymous_manifest_access": true,
+      "scan": {
+        "passed": true,
+        "severity_counts": {
+          "Medium": 9,
+          "Low": 2,
+          "Negligible": 1
+        },
+        "scanner_version": "0.121.2",
+        "runtime_user": "10001:10001",
+        "health_passed": true
+      }
+    },
+    "api": {
+      "registry_reference": "ghcr.io/hymathew/cinevault-api@sha256:aae184379def29923301c5f1a831f88821be80c0d9863e28d99366e8c2c756cb",
+      "registry_subject_digest": "sha256:aae184379def29923301c5f1a831f88821be80c0d9863e28d99366e8c2c756cb",
+      "registry_config_digest": "sha256:2a19d06cec383298e54ae0788b345d135ddfe6728d11ca8e9303625ef660f5cc",
+      "registry_platform_manifest_digest": "sha256:aae184379def29923301c5f1a831f88821be80c0d9863e28d99366e8c2c756cb",
+      "provenance": {
+        "signature_verified": true,
+        "source_commit": "e2c22dd24148ac38a3646e64b9fc35ee8b958ad2",
+        "source_ref": "refs/heads/quality/cinevault-v2",
+        "workflow": "HyMathew/cinevault-api/.github/workflows/tests.yml",
+        "workflow_attempt": 1,
+        "workflow_run": 46986227928
+      },
+      "anonymous_manifest_access": true,
+      "scan": {
+        "passed": true,
+        "severity_counts": {
+          "Medium": 9,
+          "Low": 2,
+          "Negligible": 1
+        },
+        "scanner_version": "0.121.2",
+        "runtime_user": "10001:10001",
+        "health_passed": true
+      }
+    }
+  },
+  "ci": {
+    "web_publish": 46983819053,
+    "api_publish": 46986227928,
+    "infra_docs": 46986946069,
+    "infra_portal": 46986946066,
+    "infra_pair": 46986946059,
+    "infra_browser": 46986946165,
+    "infra_backup": 46986946205,
+    "all_success": true
+  },
+  "academic_exact_signed_images": {
+    "passed": true,
+    "exercises": {
+      "A": true,
+      "B": true,
+      "C": true
+    },
+    "api_recreated": true,
+    "receipt_sha256": "836a0be0e409f0e9661147e3e2c8a317176cc3339e265732e201c018b1512347"
+  },
+  "source_bundle_restore": {
+    "passed": true,
+    "receipt_sha256": "f5000acb10437d75fc397852573aea095c8b0920a1012e771c931216e77122b3",
+    "manifest_sha256": "2033630d08e812b6ed9d0f5d70a6a314e44a8c9385d6edd90db1b030c8058cf9"
+  },
+  "ubuntu_age_restore": {
+    "passed": true,
+    "infra_commit": "8803d575b4b9a91327b6f54871ea4acd5444c50d",
+    "api_commit": "e2c22dd24148ac38a3646e64b9fc35ee8b958ad2",
+    "operator_git_tree": "0b3a7440d10aaf587c67dd9369af5c77ac5dc779",
+    "source_removed_before_restore": true,
+    "target_initially_empty": true,
+    "restored_inventory_matches": true,
+    "documents": 13,
+    "collections": 12,
+    "declared_indexes": 29,
+    "materialized_indexes": 41,
+    "owned_volume_removed": true,
+    "temporary_data_removed": true,
+    "business_checks": {
+      "session_reused": true,
+      "same_edition_and_copy": true,
+      "private_favorite_read": true,
+      "anonymous_favorite_denied": true,
+      "collections_changed_after_probe": [
+        "coordination",
+        "sessions"
+      ]
+    },
+    "receipt_sha256": "89bdc33bfd5c1b6c72bb1ecdefc68b999d982b3840488943f3314f6814abd513"
+  },
+  "offline_source_preflight": {
+    "passed": true,
+    "deployment_authorized": false,
+    "data_restore_proven": false,
+    "receipt_sha256": "042cbbdab5f9ed1b8bef5fbcc65ee7bc7ddf88b85b73d1522d280dff0940e3ff"
+  },
+  "portal_artifact": {
+    "source_commit": "8803d575b4b9a91327b6f54871ea4acd5444c50d",
+    "run": 46986946066,
+    "archives": [
+      {
+        "id": 15661987316,
+        "name": "documentation-portal-ubuntu-24.04-attempt-1",
+        "sha256": "sha256:bfe516386228246b8e151e5d3fbe9d7fb96481d2162477cae45e6d85ae385978",
+        "files": 578,
+        "checks": {
+          "passed": true,
+          "htmlPages": 74,
+          "checkedLinks": 8893,
+          "errors": []
+        },
+        "browser_checks": 255
+      },
+      {
+        "id": 15662356668,
+        "name": "documentation-portal-windows-latest-attempt-1",
+        "sha256": "sha256:4d4b46ba48247d12034424d1ee40e44f811b2f9696988a55fd74354a8052eb5b",
+        "files": 579,
+        "checks": {
+          "passed": true,
+          "htmlPages": 74,
+          "checkedLinks": 8893,
+          "errors": []
+        },
+        "browser_checks": null
+      }
+    ],
+    "published": false
+  },
+  "remote_staging": {
+    "status": "VERIFIED_TEMPORARY_ISOLATED_SYNTHETIC_STAGING",
+    "passed": true,
+    "receipt_sha256": "ea2e1c628a4d78a8b10e399bc422cbfe704d3bee5de10e0152aa2de531104eab",
+    "started_utc": "2026-12-02T22:54:28.242820+00:00",
+    "finished_utc": "2026-12-02T22:57:29.809276+00:00",
+    "manifest_sha256": "5c12422d5a29e4c7f30cc9c53558aa260d59f4cb9c657df10c26ade786f22f60",
+    "worker_image_ids": {
+      "api": "sha256:aae184379def29923301c5f1a831f88821be80c0d9863e28d99366e8c2c756cb",
+      "https": "sha256:29c725fa179ce3ee7431de3a84fec7b2e3847d3ce5a1e5b1b0df824fe33c1a66",
+      "mongo": "sha256:115af2741a501443a92218afb0bceef892c6e42aa84c5230de25bee6c57f3559",
+      "web": "sha256:314381ccbb8ac9b5b9c471c50f9adfa23d2b454e757794412ce0e5f0a2a649f9"
+    },
+    "https": {
+      "anonymous_profile_denied": true,
+      "authenticated_profile_visible": true,
+      "catalogue_contains_migrated_movie": true,
+      "invalid_server_name_rejected": true,
+      "login_redirected_to_profile": true,
+      "passed": true,
+      "secure_session_and_auth_cookies": true,
+      "strict_transport_security": "max-age=300",
+      "tls_protocol": "TLSv1.3"
+    },
+    "private_http": {
+      "api_health": 200,
+      "catalogue_api": 200,
+      "catalogue_web": 200,
+      "migrated_film_visible": true,
+      "mongo_dns_isolated_from_web": true,
+      "passed": true,
+      "web_health": 200
+    },
+    "provision": {
+      "application_management_denied": true,
+      "collections": 12,
+      "different_profiles": true,
+      "indexes": 41,
+      "passed": true,
+      "replay": true,
+      "source_unchanged": true
+    },
+    "application_writers_stopped": true,
+    "post_cutover_http_write": true,
+    "reverse_json_export": {
+      "historical_snapshot_refused": true,
+      "original_and_backup_unchanged": true,
+      "passed": true,
+      "replay": true
+    },
+    "recovered_json_api": {
+      "anonymous_access_denied": true,
+      "catalogue_and_favorite_preserved": true,
+      "original_account_authenticated": true,
+      "passed": true
+    },
+    "disk_min_free_mib": 4096,
+    "cleanup_confirmed": true,
+    "stable_services_untouched_and_healthy": true,
+    "persistent_candidate_service": "NOT_DEPLOYED_BY_THIS_TRIAL",
+    "evaluator_access": "NOT_ESTABLISHED_FOR_CANDIDATE"
+  },
+  "full_magnum_opus": {
+    "status": "IN_PROGRESS",
+    "artistic_validation": false,
+    "independent_complete_audit": false
+  }
+}
