@@ -27,8 +27,8 @@ EXPECTED_BINARY_HASHES = {
         "mongorestore.exe": "2498f452c57b874d75b521b4b8c777fb2ea51e35c847ff4dc1941e7690749ca6",
     },
     "linux": {
-        "mongodump": "1419a58c4b886945b26ac36f5efa6a229545b08045127c69a9d06c562a5aac1c",
-        "mongorestore": "b75dc49f6918694b6837455a597dbc1579cb051d075ad538dc788899e308f9ee",
+        "mongodump": "317c37c5d77b29bb1edc4789187068eebbd0ed098c54598cb70596edd38b8e3c",
+        "mongorestore": "29c7d2b0db648d92ef3577f97c5320387f4decd0a2fcd3f334920e203b7b8a72",
     },
 }
 
@@ -359,7 +359,7 @@ class BuilderContractTests(unittest.TestCase):
                 "-p",
                 "4",
                 "-buildmode=pie",
-                "-ldflags=-X main.VersionStr=100.20.1-cinevault.1 -X main.GitCommit=5005e3f987bf5c56c8e1c4a2c9adf653f7f96b7f",
+                "-ldflags=-X main.VersionStr=100.20.1-cinevault.1 -X main.GitCommit=5005e3f987bf5c56c8e1c4a2c9adf653f7f96b7f -buildid=",
                 "-o",
                 str(Path("/out/mongorestore")),
                 "./mongorestore/main",

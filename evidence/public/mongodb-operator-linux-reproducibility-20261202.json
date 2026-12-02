@@ -1,0 +1,19 @@
+{
+  "scope": "Linux ELF cross-host reproducibility; Ubuntu 24.04.5 native vs Windows cross-build with pinned Go 1.27.4",
+  "canonical_linker_flag": "-buildid=",
+  "go_linux_tar_sha256": "7226736c2339719cda28fbf3a54d71aa63bcefe376e98cef00034268dab24840",
+  "binaries": {
+    "mongodump": {
+      "native_sha256": "317c37c5d77b29bb1edc4789187068eebbd0ed098c54598cb70596edd38b8e3c",
+      "cross_sha256": "317c37c5d77b29bb1edc4789187068eebbd0ed098c54598cb70596edd38b8e3c",
+      "bytes": 22031015,
+      "previous_locked_sha256": "1419a58c4b886945b26ac36f5efa6a229545b08045127c69a9d06c562a5aac1c"
+    },
+    "mongorestore": {
+      "native_sha256": "29c7d2b0db648d92ef3577f97c5320387f4decd0a2fcd3f334920e203b7b8a72",
+      "cross_sha256": "29c7d2b0db648d92ef3577f97c5320387f4decd0a2fcd3f334920e203b7b8a72",
+      "bytes": 22419317,
+      "previous_locked_sha256": "b75dc49f6918694b6837455a597dbc1579cb051d075ad538dc788899e308f9ee"
+    }
+  }
+}

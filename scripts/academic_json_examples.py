@@ -682,20 +682,53 @@ def build(api_root):
             status=201,
         )
         assert replay == copy_b
-        call(
+        movie_update = {**movie_input, "title": movie_b["title"]}
+        copy_update = dict(copy_input)
+        if "PhysicalEdition" in evidence.spec["components"]["schemas"]:
+            edition = {
+                "id": str(uuid.uuid4()),
+                "label": "Édition FICTIVE",
+                "support": "dvd",
+                "publisher": "Atelier FICTIF",
+                "publication_year": 2002,
+            }
+            movie_update["editions"] = [edition]
+            copy_update["edition_id"] = edition["id"]
+        changed_movie = call(
             "movie-update",
             "PUT",
             "/api/v1/movies/" + movie_b["id"],
             headers={**admin, "If-Match": movie_b["_etag"]},
-            body={**movie_input, "title": movie_b["title"]},
+            body=movie_update,
         )
-        call(
+        changed_copy = call(
             "copy-update",
             "PUT",
             "/api/v1/copies/" + copy_b["id"],
             headers={**admin, "If-Match": copy_b["_etag"]},
-            body=copy_input,
+            body=copy_update,
         )
+        if "editions" in movie_update:
+            assert changed_movie["editions"] == [edition]
+            assert changed_copy["edition_id"] == edition["id"]
+            evidence.component("PhysicalEdition", changed_movie["editions"][0])
+            evidence.component("CopyReplace", copy_update)
+            inventory = call(
+                "inventory-movie-detail",
+                "GET",
+                "/api/v1/inventory/movies/" + movie_b["id"],
+                headers=admin,
+            )
+            assert inventory["movie"]["id"] == movie_b["id"]
+            lookup = call(
+                "inventory-copy-identification",
+                "GET",
+                "/api/v1/inventory/lookup?code=" + copy_b["id"],
+                headers=admin,
+            )
+            assert lookup["kind"] == "copy"
+            assert lookup["copy"]["id"] == copy_b["id"]
+            assert lookup["edition"]["id"] == edition["id"]
         call("movie-list", "GET", "/api/v1/movies", component="MovieList")
         call("movie-get", "GET", "/api/v1/movies/" + movie_a["id"])
         call("copy-get", "GET", "/api/v1/copies/" + copy_a["id"])
@@ -747,6 +780,28 @@ def build(api_root):
             headers=alice,
             component="CollectionList",
         )
+
+        if "/api/v1/collections/shelves" in evidence.spec["paths"]:
+            shelf_name = {"name": "Séance FICTIVE"}
+            call(
+                "collection-shelf-create",
+                "POST",
+                "/api/v1/collections/shelves",
+                headers=alice,
+                body=shelf_name,
+                status=201,
+                component="CollectionShelfName",
+            )
+            shelves = call(
+                "collection-shelf-list",
+                "GET",
+                "/api/v1/collections/shelves",
+                headers=alice,
+                component="CollectionShelves",
+            )
+            shelf = next(item for item in shelves["custom"] if item["name"] == shelf_name["name"])
+            assert shelf["count"] == 0 and shelf["film_ids"] == []
+            evidence.component("CollectionShelf", shelf)
 
         loan = call(
             "loan-pending",
@@ -969,7 +1024,9 @@ def build(api_root):
             headers=alice,
             component="Statistics",
         )
-        call("statistics-all", "GET", "/api/v1/statistics?scope=all", headers=admin)
+        statistics_all = call("statistics-all", "GET", "/api/v1/statistics?scope=all", headers=admin)
+        if "StudioSupportStock" in evidence.spec["components"]["schemas"]:
+            evidence.component("StudioSupportStock", statistics_all["operations"]["stock_by_support"]["dvd"])
         recommendations = call(
             "recommendations",
             "GET",
@@ -1326,6 +1383,10 @@ def validate_artifacts(api_root, artifacts):
                 for record in document["idempotency_records"]
                 if record["operation"] == operation
             )
+    if "edition" in store_schema["$defs"]:
+        defs["edition"] = next(
+            edition for film in document["movies"] for edition in film.get("editions", [])
+        )
     assert set(defs) == set(store_schema["$defs"])
     for name, value in defs.items():
         schema_validate(store_schema, {"$ref": "#/$defs/" + name}, value)
@@ -1422,7 +1483,7 @@ def validate_artifacts(api_root, artifacts):
                         + status
                         + "/content/application~1json/schema"
                         in schema_locations
-                    )
+                    ), f"Missing example response: {method.upper()} {path} {status}"
     for location in schema_locations:
         assert isinstance(resolve(spec, location), dict)
     declared_operations = {

@@ -25,6 +25,10 @@ sur Windows. La CI Ubuntu native et les archives émises par des outils
 historiques gardent leur qualification propre.
 [Reçu de l’opérateur en conteneur](../../evidence/public/mongodb-schema41-ubuntu-container-20261202.json)
 
+### Reproductibilité inter-hôtes
+
+Le premier verrou Linux correspondait au build Windows → Linux, mais la CI Ubuntu a révélé une différence d’identifiant Go ELF. La suppression de cet identifiant par `-buildid=` est limitée à la cible Linux. Deux compilations indépendantes produisent désormais chacun des deux binaires octet-identiques. Le reçu ci-dessus du conteneur reste historique ; le nouveau verrou exige une nouvelle preuve de restauration et de scan. [Comparaison binaire](../../evidence/public/mongodb-operator-linux-reproducibility-20261202.json).
+
 ## Qualification historique du 14 novembre
 
 Le 14 novembre 2026, les commandes publiques du [backup portable](../operations/MONGODB_BACKUP.md) ont sauvegardé une base MongoDB synthétique sur VM2, conservé son archive chiffrée sur un PC Windows, puis restauré cette archive sur un nouveau moteur isolé de VM3 **après suppression du conteneur et des deux volumes source**. La restauration ne reçoit aucun seed de fixture. Le [reçu public vérifiable](../../evidence/public/mongodb-portable-backup-core-20261114.json) rassemble les résultats et les empreintes des preuves privées assainies ; il ne contient ni clé, ni URI, ni valeur de document.
