@@ -293,7 +293,7 @@ class TestMongoRuntimeRecipe(unittest.TestCase):
             "tools/mongodb_backup",
             "100.20.0",
             "docker buildx build --network none --provenance=false --sbom=false --platform linux/amd64",
-            "qualification du couple final",
+            "rejeu local du couple Magnum Opus",
         )
         for snippet in required_snippets:
             with self.subTest(snippet=snippet):

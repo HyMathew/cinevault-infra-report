@@ -557,11 +557,10 @@ bien qu'ils soient absents du runtime final.
 La sauvegarde et la restauration portables restent distinctes de l'image
 serveur : elles s'exécutent hors VM depuis un poste opérateur via
 [tools/mongodb_backup](../tools/mongodb_backup/__main__.py) avec ses binaires
-verrouillés dans [upstream.lock.json](../tools/mongodb_backup/upstream.lock.json)
-(`mongodb-database-tools` `100.20.0`, `age` `1.3.2`), sans dépendre de
-`/usr/bin/mongodump` ni de `/usr/bin/mongorestore` dans le conteneur MongoDB.
-Ce contrat opérateur et ses versions verrouillées ne sont pas modifiés
-([guide de sauvegarde](operations/MONGODB_BACKUP.md)).
+verrouillés séparément. `age` 1.3.2 conserve son verrou officiel. La variante opérateur
+`100.20.1-cinevault.1` est reconstruite et contrôlée par empreinte. Les manifestes
+historiques `100.20.0` restent lisibles. Le [guide de sauvegarde](operations/MONGODB_BACKUP.md)
+détaille les contrôles d’exécution.
 
 ```sh
 docker buildx build --network none --provenance=false --sbom=false --platform linux/amd64 \
@@ -585,7 +584,7 @@ zéro constat High ou Critical avec la base du 24 novembre 2026 à 06 h 22 UTC
 et le contrat natif avait réussi sur le même manifeste, avec les privilèges
 applicatifs limités. Le contrôle de prédéploiement associe l'image chargée au
 digest de manifeste ou de configuration attendu, selon le stockage d'images du
-moteur Docker. Pour la recette durcie ci-dessus, deux constructions indépendantes sans cache au même epoch ont reproduit exactement le manifeste `sha256:115af2741a501443a92218afb0bceef892c6e42aa84c5230de25bee6c57f3559`. Syft 1.57.2 et Grype 0.121.2 (base du 2 décembre 06:27 UTC) n'ont relevé aucun High/Critical dans le runtime fusionné ; 216 Medium, 7 Low et 4 Negligible restent recensés. Les 13 tests natifs API 95b49de sur ce manifeste ont réussi sans skip, y compris l'initialisation du replica set et la persistance authentifiée. [Reçu local](../evidence/public/mongodb-staging-runtime-local-20261202.json). La qualification du couple final avec TLS et la provenance CI restent ouvertes.
+moteur Docker. Pour la recette durcie ci-dessus, deux constructions indépendantes sans cache au même epoch ont reproduit exactement le manifeste `sha256:115af2741a501443a92218afb0bceef892c6e42aa84c5230de25bee6c57f3559`. Syft 1.57.2 et Grype 0.121.2 (base du 2 décembre 06:27 UTC) n'ont relevé aucun High/Critical dans le runtime fusionné ; 216 Medium, 7 Low et 4 Negligible restent recensés. Les 13 tests natifs API 95b49de sur ce manifeste ont réussi sans skip, y compris l'initialisation du replica set et la persistance authentifiée. [Reçu local](../evidence/public/mongodb-staging-runtime-local-20261202.json). Le [rejeu local du couple Magnum Opus](../evidence/public/converged-images-local-20261202.json) a également vérifié la migration, les privilèges de l’API et l’accès authentifié sous TLS 1.3. La provenance CI et le déploiement restent ouverts.
 [Reçu historique de l'image MongoDB](../evidence/public/mongodb-staging-image-20261125.json).
 
 ## Valider la variante HTTPS privée

@@ -1,0 +1,140 @@
+{
+  "status": "LOCAL_EXACT_PAIR_QUALIFIED",
+  "candidate": {
+    "web": "4d7496c05838906793d0632f597873ed93ca4b6b",
+    "api": "95b49ded7e815fbb093fded0e5c4b8b47b9069a5",
+    "tls_infra": "f8f10427d29b1124eeb74806862a8b142cf17368"
+  },
+  "source_evidence_sha256": {
+    "oci_scan": "5b1b2811189ecbe7507b03706b06a4d3ed4cea60d45e813d0cb51e744a73eafd",
+    "rt0705": "1ef728fcfa7df5bf0625c256e5156d7ab1007073f012d15c4b123aef5875a092",
+    "mongo_tls": "3a170a54de9cf6736cc5ea6cd2590d4be3c6127ebd388e5ae7c8ba2065790746",
+    "operator_native": "f246da5fbe169aef5ca7cc2a4f57153af660a6ef79075336c98c3865317c4ba2",
+    "operator_build": "972fb1937cc80792772ec5593a9419897228e59073c22d43409b1a0ba92cf8bf"
+  },
+  "runtime_images": {
+    "api": "sha256:bd116d101cac3f21f514bf7c622a01b8a32b555ebbff69462094f6d84fcbc0c2",
+    "web": "sha256:285184bcd9fa6e1618459f9e9bdfdc42dcf4e35ec097c3a4254cb9a1350dc1ad",
+    "https": "sha256:29c725fa179ce3ee7431de3a84fec7b2e3847d3ce5a1e5b1b0df824fe33c1a66",
+    "mongo": "sha256:115af2741a501443a92218afb0bceef892c6e42aa84c5230de25bee6c57f3559"
+  },
+  "grype": {
+    "database_built_utc": "2026-12-02T06:27:14Z",
+    "roles": {
+      "web": {
+        "oci_config_digest": "sha256:f4b1a23c0837df9116cb007dd7241d9a3df1906d061ee5fa87f4b26c51cf37c8",
+        "syft": "1.57.2",
+        "grype": "0.121.2",
+        "scope": "linux/amd64 mounted runtime",
+        "findings_by_severity": {
+          "Medium": 9,
+          "Low": 2,
+          "Negligible": 1
+        },
+        "high_or_critical_ids": []
+      },
+      "api": {
+        "oci_config_digest": "sha256:50c90cb7a01a4d8868805834a67e023f28959cdd8a84d9c87925aedab981bdd8",
+        "syft": "1.57.2",
+        "grype": "0.121.2",
+        "scope": "linux/amd64 mounted runtime",
+        "findings_by_severity": {
+          "Medium": 9,
+          "Low": 2,
+          "Negligible": 1
+        },
+        "high_or_critical_ids": []
+      }
+    }
+  },
+  "rt0705": {
+    "A": {
+      "passed": true
+    },
+    "B": {
+      "passed": true
+    },
+    "C": {
+      "passed": true
+    }
+  },
+  "tls": {
+    "protocol": "TLSv1.3",
+    "mongo_migration": {
+      "collections": 12,
+      "indexes": 41,
+      "second_run_idempotent": true
+    },
+    "api_restricted_permissions": true,
+    "web_secure_session": true,
+    "published_ports": 0,
+    "cleanup_confirmed": true
+  },
+  "operator_backup": {
+    "tested_source_commit": "0dc35fad8a73e583084a36541464c514fcd22335",
+    "variant": "100.20.1-cinevault.1",
+    "distribution": "operator-source-build",
+    "source_commit": "99fd6bc7140e31e0287a9b4ef7e03194d834c7f0",
+    "source_patch_sha256": "066bc5a177e1996f340f660350b0a0c35c1f45c6f811239c4507e415a9ab0da0",
+    "tools": {
+      "linux": {
+        "mongodump": {
+          "bytes": 22031051,
+          "sha256": "1419a58c4b886945b26ac36f5efa6a229545b08045127c69a9d06c562a5aac1c"
+        },
+        "mongorestore": {
+          "bytes": 22419353,
+          "sha256": "b75dc49f6918694b6837455a597dbc1579cb051d075ad538dc788899e308f9ee"
+        }
+      },
+      "windows": {
+        "mongodump.exe": {
+          "bytes": 14449152,
+          "sha256": "44b5c502e1519ecdde8e007d2995b4e7f35489daca88de93089e01d21d176909"
+        },
+        "mongorestore.exe": {
+          "bytes": 14696960,
+          "sha256": "2498f452c57b874d75b521b4b8c777fb2ea51e35c847ff4dc1941e7690749ca6"
+        }
+      }
+    },
+    "windows_native_results": [
+      {
+        "source": "8.0.34",
+        "target": "8.0.34",
+        "restored": true,
+        "documents": 393,
+        "collections": 12,
+        "indexes": 40
+      },
+      {
+        "source": "8.0.38",
+        "target": "8.0.34",
+        "refusal": "source_target_version_mismatch",
+        "database_empty": true
+      },
+      {
+        "source": "8.0.34",
+        "target": "8.0.38",
+        "restored": true,
+        "documents": 393,
+        "collections": 12,
+        "indexes": 40
+      },
+      {
+        "source": "8.0.38",
+        "target": "8.0.38",
+        "restored": true,
+        "documents": 393,
+        "collections": 12,
+        "indexes": 40
+      }
+    ]
+  },
+  "release_gate_cleared": false,
+  "limits": [
+    "Local qualification with synthetic data and runtime squashed scan. Separate underlying OCI-layer analysis.",
+    "Portable backup restores executed on Windows. The native Ubuntu runner and archived-history compatibility require separate proof.",
+    "Current candidate is pending remote CI provenance, registry attestations, authorized staging rollout and artistic acceptance."
+  ]
+}

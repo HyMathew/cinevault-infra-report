@@ -62,6 +62,10 @@ Les deux images exécutent le service en tant que `10001:10001`. Python charge O
 9. **Contrôler l'attestation** : valider la signature Sigstore et la provenance via [`gh attestation verify`](https://cli.github.com/manual/gh_attestation_verify) et les scripts Infra (`provenance.signature_verified=true`, dépôt officiel, workflow `tests.yml`, commit, ref, `runInvocationURI` de la tentative exacte et runner hébergé par GitHub).
 10. **Ouvrir le feu de staging** : n'exporter `CINEVAULT_STAGE_API_IMAGE` et `CINEVAULT_STAGE_WEB_IMAGE` par digest et ne démarrer le [staging MongoDB sur Swarm](../staging-mongodb.md#vérifier-les-images-du-registre) qu'après réussite de `check_staging_image_pair.py`, du précontrôle Swarm et des scans à jour des images support.
 
+## Couple Magnum Opus du 2 décembre
+
+Le Web `4d7496c` et l’API `95b49de` ont reproduit chacun leur manifeste OCI `linux/amd64` sur deux constructions locales indépendantes sans cache. La base Grype du 2 décembre à 06:27 UTC relève pour chaque image 9 Medium, 2 Low et 1 Negligible. Le rejeu A/B/C de RT0705 confirme la persistance JSON après recréation de l’API. Le même couple a également réussi la migration et l’accès authentifié sous TLS 1.3 avec le serveur MongoDB dédié et Caddy. [Reçu du couple local](../../evidence/public/converged-images-local-20261202.json).
+
 ## Contrôle hors ligne de la base capturée
 
 [check_openssl_secdb.py](../../scripts/check_openssl_secdb.py) lit uniquement un fichier JSON Alpine SECDB capturé localement par l'opérateur et fourni explicitement en argument :
