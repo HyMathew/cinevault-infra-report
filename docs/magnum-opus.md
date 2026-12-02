@@ -1,12 +1,26 @@
 # CineVault Magnum Opus — guide opérationnel
 
-Ce guide permet de rejouer les parcours du candidat local et de retrouver leurs règles. [Contrat REST](api.md) · [Acteurs et droits](actors-use-cases.md) · [Profils de déploiement](deployment-profiles.md)
+Ce guide permet de rejouer les parcours du candidat local et de retrouver leurs règles. [Contrat REST](api.md) · [Acteurs et droits](actors-use-cases.md) · [Profils de déploiement](deployment-profiles.md) · [Feu amont OpenSSL](quality/OPENSSL_ADVISORY_GATE.md) · [Qualification Enterprise 2.1](quality/ENTERPRISE_21_QUALIFICATION.md)
 
-## Références de départ
+## Références datées et provenance historique
 
-- **Présentation Web** (`cinevault-web`, `169e6999de616a53c72dff8e797784b3cab9d64d`) : vérifier les parcours Web ci-dessous sur ce candidat.
-- **API REST** (`cinevault-api`, `f957ec67a9fa4b2afad6f708e89302afd81b9fce`) : vérifier les règles métier et réponses HTTP sur cette révision.
-- **Infrastructure et documentation** (`cinevault-infra-report`, `e17aa2a468ea3179a7be3a8b2ba3fe880089c840`) : retrouver l’état du dépôt et les dépôts publics dans l’[accueil du dépôt](../README.md).
+Le rejeu local le plus récent associe le Web `a49913f` et l’API `735e440`. Les images reproduites passent le seuil Grype High/Critical, les exercices A/B/C et le parcours MongoDB sous TLS 1.3. [Reçu du couple exact](../evidence/public/screening-edition-approval-local-20261202.json)
+
+### Jalon de convergence locale du 2 décembre 2026 (`release_gate_cleared: false`)
+
+Les preuves locales de convergence sont rattachées au couple corrigé fixé dans [.github/qualification-sources.json](../.github/qualification-sources.json) et consigné dans [screening-convergence-local-20261202.json](../evidence/public/screening-convergence-local-20261202.json) :
+
+- **Présentation Web** (`cinevault-web`, `eff8ed173a5cdec56b5d9245b27227d705e2a324`) : manifeste OCI local `sha256:fd89bd55730641f22c8fbb12a4916f3bf3c6df141b8a1d0cf5e49dce76c11b48` ; reproduction OCI sans cache, scan Grype sans résultat High ni Critical (9 Medium, 2 Low, 1 Negligible, base `2026-12-02T06:27:14Z`), screening Chromium et Firefox (8 contrôles JSON).
+- **API REST** (`cinevault-api`, `95b49ded7e815fbb093fded0e5c4b8b47b9069a5`) : manifeste OCI local `sha256:bd116d101cac3f21f514bf7c622a01b8a32b555ebbff69462094f6d84fcbc0c2` ; même seuil Grype sans High/Critical, règle de stock vérifiée sur JSON et MongoDB, RT0705 A/B/C avec persistance JSON après recréation de l’API et reprise MongoDB sous TLS 1.3 sans port hôte publié.
+- **Infrastructure et documentation** (`cinevault-infra-report`) : infra de départ `0fd03ca09a229f001c57f89af5654058cd53d3e9`, source TLS de la preuve locale `0956e01c6552be9f226da4f90c76da8d98492fcc` ; preuves locales associées : [application-images-grype-local-20261202.json](../evidence/public/application-images-grype-local-20261202.json), [converged-images-local-20261202.json](../evidence/public/converged-images-local-20261202.json) et [mongodb-staging-runtime-local-20261202.json](../evidence/public/mongodb-staging-runtime-local-20261202.json). État global dans l’[accueil du dépôt](../README.md).
+
+### Point de départ historique antérieur (préservé, antérieur au 2 décembre 2026)
+
+Les références initiales suivantes sont conservées pour la traçabilité des premiers parcours Magnum Opus (antérieures au jalon local du 2 décembre 2026, sans reçu public daté dédié dans `evidence/public/`) ; elles ne désignent plus l’image courante en convergence :
+
+- **Présentation Web** (`cinevault-web`, `169e6999de616a53c72dff8e797784b3cab9d64d`) : base initiale des vérifications Web ci-dessous.
+- **API REST** (`cinevault-api`, `f957ec67a9fa4b2afad6f708e89302afd81b9fce`) : révision initiale des règles métier et réponses HTTP.
+- **Infrastructure et documentation** (`cinevault-infra-report`, `e17aa2a468ea3179a7be3a8b2ba3fe880089c840`) : révision initiale du dépôt d’infrastructure.
 
 ## Parcours par rôle et points de départ
 
@@ -18,7 +32,7 @@ Ce guide permet de rejouer les parcours du candidat local et de retrouver leurs 
 | Administrateur | `/administration` | Gérer les comptes et les rôles. |
 | Évaluateur / repreneur | Banc local et reçus | Démarrer Compose via [déploiement local](deploiement.md) et préparer l’oral avec le [guide de soutenance](soutenance-signature.md). |
 
-### Vérifications Web du candidat (`169e699`)
+### Vérifications Web du candidat (introduites sur `169e699`, poursuivies sur `eff8ed1`)
 
 - **Spotlight (`/`)** : choisir un film sur l’accueil ; si le photogramme de la sélection courante ne se charge pas, rétablir la connexion et vérifier la nouvelle tentative avec conservation du titre, du focus et de l’historique.
 - **Atlas public (`/explorer`)** — parcourir la frise, filtrer le fonds et suivre une relation dont le critère est indiqué.
@@ -27,18 +41,19 @@ Ce guide permet de rejouer les parcours du candidat local et de retrouver leurs 
 - **Scanner QR (gestionnaire)** : identifier un exemplaire par QR et vérifier que le geste n’autorise aucune opération de circulation.
 - **Listes privées (`/ma-collection`)** — créer une liste, ajouter puis retirer une entrée et vérifier depuis un autre compte que la liste demeure privée.
 
-## Chemin court RT0705
+## Chemin court RT0705 et accès évaluateur
 
-1. Démarrer le profil pédagogique en boucle locale à partir des deux dépôts applicatifs et du manifeste Compose. [Déploiement local](deploiement.md)
-2. Rejouer l’exercice A (`/page-simple`), l’exercice B (`/films/nouveau`) et l’exercice C (égalité `/data/films.json`, `/api/films` et fiche Jinja après recréation des conteneurs) via le [guide d’évaluation RT0705](evaluation-rt0705.md).
-3. Vérifier la séparation trois tiers (Flask/Jinja → API HTTP/JSON → stockage unique JSON ou MongoDB) dans les profils de déploiement.
-4. Pointer les 28 exigences académiques dans la [traçabilité RT0705](requirements/TRACEABILITY.md) et recouper les pièces datées dans l’[index des preuves](../evidence/README.md).
+1. Démarrer le profil académique JSON en boucle locale à partir des deux dépôts applicatifs et du manifeste Compose ([compose.yaml](../compose.yaml), [déploiement local](deploiement.md)).
+2. Rejouer l’exercice A (`/page-simple`), l’exercice B (`/films/nouveau`) et l’exercice C (égalité `/data/films.json`, `/api/films` et fiche Jinja après recréation des conteneurs) via le [guide d’évaluation RT0705](evaluation-rt0705.md), et recouper le rejeu local du 2 décembre sur `eff8ed1` / `95b49de` ([screening-convergence-local-20261202.json](../evidence/public/screening-convergence-local-20261202.json)).
+3. Pour la démonstration RemoteLabz (stack stable Enterprise v1 `6a86f2e` / `f3d10cb`, [stack.enterprise.yaml](../stack.enterprise.yaml)), vérifier la joignabilité depuis le poste évaluateur sous réserve de ses droits et de son routage OpenVPN ([sonde OpenVPN du 1er décembre](../evidence/public/remotelabz-openvpn-web-20261201.json)) ; utiliser le profil Compose local si le laboratoire n’est pas joignable.
+4. Vérifier la séparation trois tiers (Flask/Jinja → API HTTP/JSON → stockage unique JSON ou MongoDB) dans les [profils de déploiement](deployment-profiles.md), pointer les 28 exigences académiques dans la [traçabilité RT0705](requirements/TRACEABILITY.md) et recouper les pièces datées dans l’[index des preuves](../evidence/README.md).
 
 ## Limites techniques et chantiers ouverts
 
 - **RemoteLabz v1 préservé** : la stack historique (`6a86f2e` / `f3d10cb`, [synthèse v1](validation-current.md)) reste distincte de ce candidat et ne le qualifie pas.
-- **Approbations concurrentes** — incident historique ouvert.
+- **Approbations concurrentes** — le correctif `735e440` passe les essais locaux JSON et MongoDB. Les anciens journaux ne suffisent pas à confirmer le diagnostic de l’incident historique.
 - **Droits de diffusion** — contrôler l’attribution et la licence de chaque média présenté. [Provenance](media-provenance.md)
-- **Accès évaluateur OpenVPN** : vérifier les droits et le routage OpenVPN du poste évaluateur ; en cas d’inaccessibilité, utiliser le banc Compose local.
-- **Images candidates et staging MongoDB** : suivre la levée Grype/OpenSSL, la qualification et le déploiement des images candidates ainsi que le staging MongoDB intégré dans [qualification Enterprise 2.1](quality/ENTERPRISE_21_QUALIFICATION.md).
-- **Acceptation artistique** : mener la revue visuelle et l’acceptation artistique des nouvelles vues avant clôture.
+- **Accès évaluateur OpenVPN** : vérifier les droits et le routage OpenVPN du poste évaluateur ([remotelabz-openvpn-web-20261201.json](../evidence/public/remotelabz-openvpn-web-20261201.json)) ; en cas d’inaccessibilité, utiliser le banc Compose local.
+- **Qualification CI/GHCR, images signées et staging MongoDB** : le blocage OpenSSL de fin novembre est levé en local sur le couple `eff8ed1` / `95b49de` du 2 décembre ([screening-convergence-local-20261202.json](../evidence/public/screening-convergence-local-20261202.json), [feu amont OpenSSL](quality/OPENSSL_ADVISORY_GATE.md)), mais `release_gate_cleared` reste `false`. Le candidat poursuit sa convergence : la qualification CI/GHCR et les attestations Sigstore, le précontrôle hors ligne des reçus ([MAGNUM_OPUS_PREFLIGHT.md](quality/MAGNUM_OPUS_PREFLIGHT.md)), le déploiement intégré du staging MongoDB + HTTPS sur RemoteLabz et sa supervision périodique restent ouverts ([qualification Enterprise 2.1](quality/ENTERPRISE_21_QUALIFICATION.md), [staging MongoDB](staging-mongodb.md)).
+- **Acceptation artistique** : mener la revue visuelle et l’acceptation artistique personnelle des nouvelles vues avant clôture.
+- **Périmètre de livraison** : la vidéo finale reste distincte, tout déploiement Vercel est retiré et aucun rapport PDF indépendant n’est produit pour cette convergence.

@@ -1,6 +1,31 @@
 # Qualification du candidat Enterprise 2.1
 
-## État de la qualification du 27 novembre 2026
+Le rejeu local le plus récent associe le Web `a49913f` et l’API `735e440`. Les images reproduites passent le seuil Grype High/Critical, les exercices A/B/C et le parcours MongoDB sous TLS 1.3. [Reçu du couple exact](../../evidence/public/screening-edition-approval-local-20261202.json)
+
+## État de convergence locale du 2 décembre 2026
+
+À partir de l’infrastructure de départ `0fd03ca09a229f001c57f89af5654058cd53d3e9` et des sources fixées dans [.github/qualification-sources.json](../../.github/qualification-sources.json), une preuve locale rattachée au couple corrigé Web `eff8ed173a5cdec56b5d9245b27227d705e2a324` (`eff8ed1`) et API `95b49ded7e815fbb093fded0e5c4b8b47b9069a5` (`95b49de`, source TLS `0956e01c6552be9f226da4f90c76da8d98492fcc`) lève en local le blocage OpenSSL constaté fin novembre sur les révisions antérieures. Le statut du reçu reste `LOCAL_VERIFIED_EXACT_APPLICATION_PAIR` avec `release_gate_cleared: false` : ce couple constitue un jalon de qualification locale daté et le candidat poursuit sa convergence.
+
+| Composant du couple du 2 décembre | Référence source | Digest OCI local vérifié |
+| --- | --- | --- |
+| API (`cinevault-api`) | `95b49ded7e815fbb093fded0e5c4b8b47b9069a5` | `sha256:bd116d101cac3f21f514bf7c622a01b8a32b555ebbff69462094f6d84fcbc0c2` |
+| Web (`cinevault-web`) | `eff8ed173a5cdec56b5d9245b27227d705e2a324` | `sha256:fd89bd55730641f22c8fbb12a4916f3bf3c6df141b8a1d0cf5e49dce76c11b48` |
+| Proxy HTTPS (`caddy`) | Recette [docker/caddy-staging/Dockerfile](../../docker/caddy-staging/Dockerfile) | `sha256:29c725fa179ce3ee7431de3a84fec7b2e3847d3ce5a1e5b1b0df824fe33c1a66` |
+| MongoDB (`8.0.38` durci) | Recette [docker/mongodb-staging/Dockerfile](../../docker/mongodb-staging/Dockerfile) | `sha256:115af2741a501443a92218afb0bceef892c6e42aa84c5230de25bee6c57f3559` |
+
+| Contrôle de clôture | État au 2 décembre 2026 | Preuve locale ou guide requis |
+| --- | --- | --- |
+| Reproduction OCI et scan Grype local (`eff8ed1` / `95b49de`) | Passé en local sans résultat High ni Critical (9 Medium, 2 Low, 1 Negligible par image ; base Grype `2026-12-02T06:27:14Z` ; verrous Alpine `libcrypto3-3.5.10-r0`, `libssl3-3.5.10-r0`, `libffi-3.8.2-r0`, BusyBox `1.37.0-r32`). | [Reçu de convergence](../../evidence/public/screening-convergence-local-20261202.json) · [Scan local initial](../../evidence/public/application-images-grype-local-20261202.json) · [Feu amont OpenSSL](OPENSSL_ADVISORY_GATE.md) |
+| Socle académique JSON (RT0705 A/B/C) et screening | Passé en local sur `eff8ed1` / `95b49de` : exercices A, B et C avec persistance JSON après recréation de l’API ; screening Chromium et Firefox (8 contrôles JSON) ; règle de stock vérifiée sur JSON et MongoDB. | [Reçu de convergence](../../evidence/public/screening-convergence-local-20261202.json) · [Guide RT0705](../evaluation-rt0705.md) |
+| Reprise MongoDB sous TLS 1.3 et runtime support | Passé en local (`tls_1_3: true`, `host_ports_in_tls_profile: 0`). Image MongoDB 8.0.38 reproduite deux fois sans cache, scannée en runtime fusionné sans High/Critical (216 Medium, 7 Low, 4 Negligible) avec 13 tests API natifs (`95b49de`) ; couches OCI sous-jacentes à analyser séparément. Outillage opérateur `100.20.1-cinevault.1` vérifié sur Windows (393 documents, 12 collections, 40 index ; refus `8.0.38 -> 8.0.34`), runner Ubuntu natif et compatibilité d’archives historiques à prouver séparément. | [Reçu de convergence](../../evidence/public/screening-convergence-local-20261202.json) · [Runtime MongoDB](../../evidence/public/mongodb-staging-runtime-local-20261202.json) · [Couple intermédiaire et sauvegarde](../../evidence/public/converged-images-local-20261202.json) |
+| Démonstration RemoteLabz (v1 préservée) | Sonde HTTP anonyme via OpenVPN du 1er décembre : HTTP 200 sur `/health`, `/` et `/films` sur VM1, `ConnectionError` sur VM2. Consultation directe sous réserve des droits OpenVPN et du routage du poste évaluateur ; profil Compose local en repli. | [Sonde OpenVPN](../../evidence/public/remotelabz-openvpn-web-20261201.json) · [Profils de déploiement](../deployment-profiles.md) |
+| Qualification CI/GHCR et attestations Sigstore | **Ouvert** (`release_gate_cleared: false`). Rejeu CI distant, publication GHCR par digest, vérification des attestations Sigstore et précontrôle hors ligne des reçus encore requis. | [Feu amont OpenSSL](OPENSSL_ADVISORY_GATE.md) · [Précontrôle Magnum Opus](MAGNUM_OPUS_PREFLIGHT.md) |
+| Staging intégré sur RemoteLabz et exploitation | **Ouvert**. Budget disque final après chargement des images signées, déploiement intégré de `stack.mongodb-staging.yaml` (+ surcouche HTTPS), rejeu complet des contrôles et supervision périodique hors VM encore requis. | [Guide du staging](../staging-mongodb.md) · [Sonde d’exploitation](OPERATING_PROBE.md) |
+| Revue artistique et périmètre de livraison | **Ouvert** pour la revue artistique personnelle. La vidéo finale reste distincte, tout déploiement Vercel est retiré et aucun rapport PDF indépendant n’est produit pour cette convergence. | [Guide Magnum Opus](../magnum-opus.md) · [Accueil du dépôt](../../README.md) |
+
+## État historique de la qualification du 27 novembre 2026 (préservé)
+
+> Relevé historique daté du 27 novembre 2026, conservé sans suppression des acquis antérieurs. Les blocages OpenSSL ci-dessous décrivaient l’état des révisions candidates de fin novembre (`31ee4ea` / `895749e` puis `f4457ac` / `0283bf3`) avant la levée locale du 2 décembre 2026 documentée ci-dessus.
 
 Le 26 novembre, la paire API `31ee4ea` et Web `895749e` a passé le contrôle
 Chromium et les contrats JSON sur Ubuntu et Windows. Le corpus académique a
@@ -9,10 +34,10 @@ rejoué ses 93 échanges sur le commit API exact. La provenance Sigstore du PDF
 [Paire Chromium](https://github.com/HyMathew/cinevault-infra-report/actions/runs/45896166272) ·
 [Corpus et PDF](https://github.com/HyMathew/cinevault-infra-report/actions/runs/45896166420).
 
-| Contrôle de clôture | État |
+| Contrôle de clôture | État constaté le 27 novembre 2026 |
 | --- | --- |
-| Audit des deux images applicatives | Bloqué par les avis OpenSSL classés High dans les rapports Grype vérifiés. |
-| Publication et attestation des images 2.1 | En attente de la réussite de l’audit. |
+| Audit des deux images applicatives | Bloqué à cette date par les avis OpenSSL classés High dans les rapports Grype vérifiés (levé en local le 2 décembre sur `eff8ed1` / `95b49de` ; qualification CI/GHCR toujours ouverte). |
+| Publication et attestation des images 2.1 | En attente de la réussite de l’audit CI et de la publication GHCR. |
 | Staging intégré sur trois VM | En attente des deux références d’images signées et du rejeu des contrôles du guide. |
 | Exploitation périodique hors VM | Planificateur Windows et réception SSH sur Ubuntu vérifiés avec un banc applicatif local. Réception et stockage des sauvegardes sur le staging intégré à vérifier. |
 
@@ -28,7 +53,7 @@ rejoué ses 93 échanges sur le commit API exact. La provenance Sigstore du PDF
 | Données et application | Les contrats API, les parcours métier, la migration et la restauration ont des preuves par moteur et par révision. | La reprise avec conservation d’un administrateur exige la vérification de son titulaire. Migration et retour arrière sur le staging intégré à rejouer. |
 | Produit | Vingt états du candidat exact ont été contrôlés sur quatre largeurs avec Tab, Entrée et axe. Les mesures TLS reposent sur deux replays des images exactes. | La vérification d’accessibilité reste ciblée sur les états éprouvés. |
 | Sécurité | Le précontrôle vérifie les ressources disponibles sur les trois VM. Le contrôle de la paire exige les deux scans et attestations exacts. | La grille ASVS est datée. La qualification des protections sur le staging et les deux scans applicatifs restent ouverts. |
-| GitHub | Les trois dépôts ont pu être clonés sans accès privé. La documentation est publiée et son PDF attesté. | Les images du candidat doivent encore réussir le scan, être publiées et être attestées. |
+| GitHub | Les trois dépôts ont pu être clonés sans accès privé. La documentation est publiée et son PDF historique attesté. | À la date du 27 novembre, les scans bloquaient la publication ; le scan local est passé le 2 décembre sur `eff8ed1` / `95b49de`, mais la CI, la publication GHCR et l’attestation restent ouvertes. |
 | Documentation | Les sources, le PDF reconstruit et les vingt pages inspectées sont disponibles. | Le PDF fixe ses résultats au 21 novembre. Cette page et la matrice RT0705 rattachent les essais suivants à leurs révisions. |
 | Reproductibilité | Les deux profils Compose ont fonctionné depuis des clones propres. Les preuves fixent les commits, les empreintes des manifests et les versions des outils. | Le déploiement complet et la supervision du staging avec les images signées restent à exécuter. |
 
@@ -256,9 +281,12 @@ un test Swarm a vérifié la mise à jour et le retour arrière.
 [Reçu HSTS](../../evidence/public/swarm-https-hsts-20261126.json).
 
 Deux builds Windows et un build GitHub Actions Ubuntu par image
-ont reproduit les mêmes digests OCI. Les contrôles d'image restent
-bloqués par cinq CVE OpenSSL classées High par Grype. La publication
-applicative et la qualification de la paire sur Swarm restent ouvertes.
+ont reproduit les mêmes digests OCI. À ce jalon du 25 novembre, les
+contrôles d'image étaient bloqués par cinq CVE OpenSSL classées High
+par Grype (blocage levé en local le 2 décembre sur le couple actualisé,
+voir l’état de convergence du 2 décembre en tête de document). La
+publication applicative et la qualification de la paire sur Swarm
+restent ouvertes.
 La v1 dispose de sa [qualification historique](../validation-current.md).
 [Reçu de la paire verrouillée](../../evidence/public/enterprise-2.1-alpine-runtime-20261125.json) ·
 [Contrôle image API](https://github.com/HyMathew/cinevault-api/actions/runs/45667428307) ·

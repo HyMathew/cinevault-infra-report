@@ -1,0 +1,65 @@
+{
+  "status": "LOCAL_VERIFIED_EXACT_APPLICATION_PAIR",
+  "release_gate_cleared": false,
+  "infra_tls_source_commit": "0fd03ca09a229f001c57f89af5654058cd53d3e9",
+  "application_commits": {
+    "api": "735e440009f3315ab3d21552f0174456580a8978",
+    "web": "a49913f49528f46493c16ef46f876a396834c592"
+  },
+  "application_images": {
+    "web": {
+      "oci_manifest_digest": "sha256:17f5f03a78380fbd8c6c1a02d64ddd9a4330e8d230003d13e497993bb4cb001c",
+      "runtime_user": "10001:10001",
+      "independent_no_cache_manifest_match": true,
+      "grype_version": "0.121.2",
+      "grype_exit_code": 0,
+      "findings_by_severity": {
+        "Medium": 9,
+        "Low": 2,
+        "Negligible": 1
+      }
+    },
+    "api": {
+      "oci_manifest_digest": "sha256:7c8f3abca17276dd79597aee8955d54a3a1b41993472c9888bfd8810ee21f9da",
+      "runtime_user": "10001:10001",
+      "independent_no_cache_manifest_match": true,
+      "grype_version": "0.121.2",
+      "grype_exit_code": 0,
+      "findings_by_severity": {
+        "Medium": 9,
+        "Low": 2,
+        "Negligible": 1
+      }
+    }
+  },
+  "rt0705": {
+    "case_results": {
+      "A": true,
+      "B": true,
+      "C": true
+    },
+    "legacy_json_persisted_after_api_recreation": true
+  },
+  "mongodb_https": {
+    "tls_protocol": "TLSv1.3",
+    "migration_replayed": true,
+    "collections": 12,
+    "indexes": 41,
+    "published_ports": 0,
+    "anonymous_profile_denied": true,
+    "secure_session_and_auth_cookies": true,
+    "authenticated_profile_visible": true
+  },
+  "scoped_raw_receipt_sha256": {
+    "web_scan": "18d6680c86fea312a2611f6bd64e84c7e4a10dca2a5ec0d1dab50288932f2407",
+    "api_scan": "38f5eff8ef5fdafc6ed46dffedc39d7b09f1788c859b2bdd163c939e1fb2cffe",
+    "academic": "02096a3d46c94dd5752819f1e86f36b38c5fabfa38e3e18bcc6215554c96d885",
+    "tls": "bc1c636887b7a44b5570c761d90257e94e17ba2d66e51b8bc41713ef8bdc7c0e"
+  },
+  "open_gates": [
+    "digest publication and CI provenance",
+    "RemoteLabz staging qualification",
+    "evaluator OpenVPN access",
+    "artistic acceptance"
+  ]
+}
