@@ -10,6 +10,9 @@ Le jalon local `ff67e06` et `76045b4` réunit le dossier public atomique, le rep
 
 Le Web `d9be1c7` embarque le générateur QR dans le verrou Docker et améliore la navigation clavier de l’annuaire. Sur les images locales exactes, l’étiquette s’imprime et la copie se retrouve par saisie manuelle. Le SVG est réservé aux rôles de gestion. Le rejeu RT0705 A/B/C et MongoDB sous TLS 1.3 passe sur le même couple. [Qualification locale du scanner et des images](../evidence/public/delivery-qr-local-20261202.json)
 
+
+La finition Web `e9e1df4` maintient le rôle et le statut des comptes lisibles à 320 px. Les six parcours Studio et le rejeu des conteneurs rattachent les preuves à cette révision. [Qualification locale de l’annuaire et du scanner](../evidence/public/delivery-studio-local-20261202.json)
+
 ### Jalon de convergence locale du 2 décembre 2026 (`release_gate_cleared: false`)
 
 Les preuves locales de convergence sont rattachées au couple corrigé de la première convergence et consigné dans [screening-convergence-local-20261202.json](../evidence/public/screening-convergence-local-20261202.json) :
