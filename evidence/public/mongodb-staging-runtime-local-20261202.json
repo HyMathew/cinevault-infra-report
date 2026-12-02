@@ -1,0 +1,64 @@
+{
+  "status": "LOCAL_RUNTIME_QUALIFIED_FINAL_PAIR_PENDING",
+  "source_commit": "d9b1110ba65d414aa4ba31614e7380d72e2f797b",
+  "integrated_recipe_commit": "a75a336309b1ec7ba6972ff1862773c1a5e82736",
+  "recipe_sha256": "04774770c90d87b2b926899c08a6fdb1f8c3f52b99baeb463ab56a76235ab5d2",
+  "source_date_epoch": 1796201391,
+  "builds": {
+    "independent_no_cache": 2,
+    "platform": "linux/amd64",
+    "exact_manifests": [
+      "sha256:115af2741a501443a92218afb0bceef892c6e42aa84c5230de25bee6c57f3559",
+      "sha256:115af2741a501443a92218afb0bceef892c6e42aa84c5230de25bee6c57f3559"
+    ],
+    "run_network": "none",
+    "source_digest": "42b9dda9db547775555ca7137fd97e97a67483c35d8f26bcc82c61825b518d2d"
+  },
+  "scan": {
+    "role": "mongo",
+    "verified_at": "2026-12-02T08:53:58.715653+00:00",
+    "oci_manifest_digest": "sha256:115af2741a501443a92218afb0bceef892c6e42aa84c5230de25bee6c57f3559",
+    "oci_config_digest": "sha256:95213ad41762d64a6baba3c08dd3ccd5b49281ce76a2c096d6a4c093f513c6f0",
+    "archive_sha256": "f6d02858a3340007d9e47c83d95b53c340d60c26ad871529fc3fac385003d760",
+    "scope": "local runtime squashed image",
+    "syft": "1.57.2",
+    "grype": "0.121.2",
+    "database": {
+      "schemaVersion": "v6.1.10",
+      "from": "https://grype.anchore.io/databases/v6/vulnerability-db_v6.1.10_2026-12-02T00:25:02Z_1796192834.tar.zst?checksum=sha256%3Aa9fa80d51dad02ae5848335942f20fb336eda603972a6af8d81ab5959f96a8db",
+      "built": "2026-12-02T06:27:14Z",
+      "valid": true
+    },
+    "sbom_sha256": "sha256:700dac6d7508c29881f3dafec8d4b6a72f94af0eede20e2eb6a47e540bdb445e",
+    "scan_sha256": "sha256:389ae959c418a81a5c35545312e8be020f3beabb936f54850c566a220a9be7da",
+    "fail_on": "high",
+    "grype_exit_code": 0,
+    "severity_counts": {
+      "Medium": 216,
+      "Low": 7,
+      "Negligible": 4
+    },
+    "high_critical_groups": {},
+    "passed": true
+  },
+  "native_api": {
+    "commit": "95b49ded7e815fbb093fded0e5c4b8b47b9069a5",
+    "test_counts": {
+      "tests": 13,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0
+    },
+    "junit_sha256": "47a70aba7b503d3ba509a23fce5fe84d6f056e9da756a88f4def622d0d2f3716",
+    "owned_resources_cleanup": {
+      "owned_container_removed": true,
+      "owned_network_removed": true,
+      "post_cleanup_inventory_verified": true
+    }
+  },
+  "limits": [
+    "Squashed runtime only; original discarded binaries remain in underlying OCI layers.",
+    "Full TLS gate with final signed-lock Web/API tuple pending.",
+    "No CI provenance, deployed change or public release."
+  ]
+}

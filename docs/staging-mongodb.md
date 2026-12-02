@@ -564,9 +564,10 @@ Ce contrat opérateur et ses versions verrouillées ne sont pas modifiés
 ([guide de sauvegarde](operations/MONGODB_BACKUP.md)).
 
 ```sh
-docker build --network none --provenance=false --platform linux/amd64 \
-  --build-arg SOURCE_DATE_EPOCH=1795219200 \
-  --iidfile staging-mongo-image.txt \
+docker buildx build --network none --provenance=false --sbom=false --platform linux/amd64 \
+  --no-cache --output type=docker,rewrite-timestamp=true \
+  --build-arg SOURCE_DATE_EPOCH=1796201391 \
+  --metadata-file staging-mongo-image.json \
   --tag cinevault-mongo-local:8.0.38-staging docker/mongodb-staging
 ```
 
@@ -584,10 +585,7 @@ zéro constat High ou Critical avec la base du 24 novembre 2026 à 06 h 22 UTC
 et le contrat natif avait réussi sur le même manifeste, avec les privilèges
 applicatifs limités. Le contrôle de prédéploiement associe l'image chargée au
 digest de manifeste ou de configuration attendu, selon le stockage d'images du
-moteur Docker. Pour la recette durcie ci-dessus, seuls les contrôles statiques
-du dépôt ont été exécutés à ce stade : les constructions reproductibles, les
-scans Syft + Grype exacts, le redémarrage en mode `auth + TLS` et les nouveaux
-reçus restent à produire avant toute mise à jour de référence déployée.
+moteur Docker. Pour la recette durcie ci-dessus, deux constructions indépendantes sans cache au même epoch ont reproduit exactement le manifeste `sha256:115af2741a501443a92218afb0bceef892c6e42aa84c5230de25bee6c57f3559`. Syft 1.57.2 et Grype 0.121.2 (base du 2 décembre 06:27 UTC) n'ont relevé aucun High/Critical dans le runtime fusionné ; 216 Medium, 7 Low et 4 Negligible restent recensés. Les 13 tests natifs API 95b49de sur ce manifeste ont réussi sans skip, y compris l'initialisation du replica set et la persistance authentifiée. [Reçu local](../evidence/public/mongodb-staging-runtime-local-20261202.json). La qualification du couple final avec TLS et la provenance CI restent ouvertes.
 [Reçu historique de l'image MongoDB](../evidence/public/mongodb-staging-image-20261125.json).
 
 ## Valider la variante HTTPS privée
