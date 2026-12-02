@@ -308,9 +308,13 @@ réussie reste à exécuter.
 
 Les révisions comparées le 25 novembre ont produit un inventaire Syft de
 50 composants pour l’API et de 48 pour le Web. Leurs rapports Grype se
-rattachent aux mêmes digests de configuration. La publication reste bloquée
-sur cinq CVE OpenSSL classées High par Grype.
-[Qualification initiale des inventaires et des scans](../evidence/public/image-sbom-qualification-20261125.json).
+rattachent aux mêmes digests de configuration. La publication était alors
+bloquée sur cinq CVE OpenSSL classées High par Grype. Le 2 décembre, la
+SECDB Alpine `v3.24/main` documente les cinq avis (`3.5.9-r2` et
+`3.5.10-r0`), mais la publication du nouveau couple candidat reste en
+attente des scans, digests CI et attestations décrits ci-dessous.
+[Qualification initiale des inventaires et des scans](../evidence/public/image-sbom-qualification-20261125.json) ·
+[Feu amont OpenSSL](quality/OPENSSL_ADVISORY_GATE.md).
 
 Pour chacune des révisions API et Web qualifiées le 25 novembre, deux
 constructions sans cache sur le PC Windows et une sur GitHub Actions Ubuntu
@@ -403,14 +407,22 @@ moment du contrôle. Pour retirer le builder de cette session, exécuter
 
 ## Préparer une mise à jour OpenSSL des images applicatives
 
+Avant de modifier les verrous, contrôler hors ligne la capture
+[SECDB Alpine `v3.24/main`](https://secdb.alpinelinux.org/v3.24/main.json)
+avec [check_openssl_secdb.py](../scripts/check_openssl_secdb.py) selon le
+[feu amont OpenSSL](quality/OPENSSL_ADVISORY_GATE.md). Le champ
+`release_gate_cleared` reste `false` même lorsque les cinq avis sont
+couverts (`upstream_coverage_complete`).
+
 Le [générateur de verrous](../scripts/prepare_openssl_locks.py) lit les
 commits courants des deux clones. À partir d’une version publiée dans
-Alpine 3.24, il récupère `libcrypto3` et `libssl3` pour les architectures
-répertoriées dans ces commits. Il valide les signatures avec les clés de
-l’image Alpine épinglée pour chaque architecture, puis contrôle le nom,
-la version, l’architecture et la dépendance entre les deux paquets. La
-commande utilise Git, Python 3.11 ou supérieur et un moteur Docker Linux
-capable d’exécuter ces architectures nativement ou par émulation.
+[Alpine `v3.24/main`](https://dl-cdn.alpinelinux.org/alpine/v3.24/main),
+il récupère `libcrypto3` et `libssl3` pour les architectures répertoriées
+dans ces commits. Il valide les signatures avec les clés de l’image Alpine
+épinglée pour chaque architecture, puis contrôle le nom, la version,
+l’architecture et la dépendance entre les deux paquets. La commande utilise
+Git, Python 3.11 ou supérieur et un moteur Docker Linux capable d’exécuter
+ces architectures nativement ou par émulation.
 
 ```sh
 python3 scripts/prepare_openssl_locks.py \
@@ -420,17 +432,75 @@ python3 scripts/prepare_openssl_locks.py \
 
 Choisir un répertoire de sortie absent. La commande refuse le lot si
 une architecture manque ou si une signature échoue. Les propositions
-conservent les autres paquets et laissent les clones intacts. Examiner
-`receipt.json` et comparer les deux arbres proposés avant d’appliquer
-les seuls fichiers de verrou sur leurs branches de qualification.
-Les nouveaux commits suivent ensuite les builds reproductibles, les
-tests, le scan et la vérification de provenance habituels.
+conservent l’image de base `alpine:3.24@sha256:...` épinglée ainsi que
+les autres paquets verrouillés et laissent les clones intacts. Si une
+dépendance tierce verrouillée est retirée du miroir amont (cas de
+`libffi-3.8.1-r0.apk` remplacé par `libffi-3.8.2-r0.apk`), authentifier
+la signature APK du remplaçant sur les huit architectures avec les clés
+de la même base épinglée, vérifier la continuité d’ABI (`libffi.so.8`)
+et mettre à jour uniquement cette entrée sans changer la base ni
+relâcher les contrôles. Examiner `receipt.json` et comparer les deux
+arbres proposés avant d’appliquer les seuls fichiers de verrou sur leurs
+branches de qualification.
+
+Suivre ensuite le chemin de qualification complet jusqu’au feu de staging :
+
+1. Vérifier les images locales `linux/amd64` par SHA (`source_sha256`,
+   `lock_sha256`, manifeste OCI et blob de configuration). Deux
+   constructions indépendantes sans cache doivent reproduire le manifeste.
+2. Contrôler le runtime non-root (`10001:10001`), les paquets installés
+   (OpenSSL, libffi et BusyBox) et la version OpenSSL chargée par
+   Python.
+3. Assembler l’inventaire SBOM Syft et le rapport Grype du couple exact
+   (API et Web) sur les archives et digests OCI mesurés.
+4. Exécuter la CI `tests.yml` de chaque dépôt applicatif avec
+   `candidate_commit` égal au SHA complet retenu, puis conserver
+   `image-audit` et `image-verified-provenance` du même run et de la même
+   tentative.
+5. Vérifier les digests du registre GHCR
+   ([spécification OCI Distribution](https://github.com/opencontainers/distribution-spec/blob/main/spec.md)),
+   la correspondance avec [.github/qualification-sources.json](../.github/qualification-sources.json)
+   et l’attestation Sigstore via
+   [`gh attestation verify`](https://cli.github.com/manual/gh_attestation_verify),
+   [verify_registry_image.py](../scripts/verify_registry_image.py),
+   [check_staging_image_release.py](../scripts/check_staging_image_release.py)
+   et [check_staging_image_pair.py](../scripts/check_staging_image_pair.py).
+6. N’ouvrir le déploiement staging qu’après validation de la paire publiée
+   et signée, du précontrôle Swarm et des scans à jour des images support.
 
 Le 26 novembre, le contrôle a authentifié les seize paquets déjà
 verrouillés sur huit architectures. Les neuf fichiers proposés sont
 identiques aux verrous Git. L’essai a refusé un paquet altéré, une
 architecture incohérente et un paquet candidat indisponible.
 [Reçu des contrôles Alpine](../evidence/public/openssl-lock-preflight-20261126.json).
+
+Le 1er décembre, `openssl 3.5.9-r2` ne couvrait que `CVE-2026-107493` et
+`CVE-2026-124709`. Le 2 décembre 2026 (`2026-12-02T07:23:59Z`), le contrôle
+hors ligne de la SECDB `v3.24/main` (SHA-256
+`caacd53f921197b9e46d16bfadd0ac466c310a97e637ec89bd6f2a5d98845dcc`) a
+confirmé 5/5 avis documentés (`3.5.9-r2` pour ces deux avis ; `3.5.10-r0`
+pour `CVE-2026-107494`, `CVE-2026-121482` et `CVE-2026-84786` ;
+`release_gate_cleared: false`). Sur la base épinglée
+`alpine:3.24@sha256:3f4d6b32e26703c6082839234f43769d5046b3ac7c910033911d1e71d8cd630a`,
+les seize archives `libcrypto3-3.5.10-r0.apk` et `libssl3-3.5.10-r0.apk`
+ont été vérifiées signées sur huit architectures (`aarch64`, `armhf`,
+`armv7`, `ppc64le`, `riscv64`, `s390x`, `x86`, `x86_64`). Après retrait de
+`libffi-3.8.1-r0.apk` du miroir, `libffi-3.8.2-r0.apk` a été vérifié signé
+sur les huit mêmes architectures (`2026-12-02T07:30:51Z`, ABI `libffi.so.8`
+conservée, `upstream_lock_receipt_sha256`
+`78d496a98a896daf3ada1f8e31f02ef62f2377d9503dfdba9bfaa63468230eb5`),
+produisant le verrou `x86_64` commun
+`04ecac9047085aa1fdc7f34e934e3772434fa2184cd108fafe92b684e3cf0a96`.
+
+Le 2 décembre, deux constructions indépendantes sans cache ont reproduit
+chaque manifeste OCI des candidats Web `42ee8f2` et API `95b49de`. Les
+paquets BusyBox signés `1.37.0-r32` traitent l’avis High apparu au
+premier scan. Le couple corrigé passe Grype au seuil High ainsi que les
+deux rejeux locaux, RT0705/JSON puis Enterprise/MongoDB sous TLS. Ce
+dernier essai utilise le digest Docker exact de chaque image et un
+réseau local temporaire sans port publié. La provenance CI, les
+attestations et la qualification Swarm restent ouvertes.
+[Reçu des images locales](../evidence/public/application-images-grype-local-20261202.json).
 
 ## Construire l'image MongoDB de staging
 

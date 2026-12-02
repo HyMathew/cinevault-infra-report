@@ -1,0 +1,101 @@
+{
+  "verified_at_utc": "2026-12-02T08:03:25.764349+00:00",
+  "scope": "local linux/amd64, no registry",
+  "fail_on": "high",
+  "database": {
+    "schemaVersion": "v6.1.10",
+    "from": "https://grype.anchore.io/databases/v6/vulnerability-db_v6.1.10_2026-12-02T00:25:02Z_1796192834.tar.zst?checksum=sha256%3Aa9fa80d51dad02ae5848335942f20fb336eda603972a6af8d81ab5959f96a8db",
+    "built": "2026-12-02T06:27:14Z",
+    "valid": true
+  },
+  "roles": {
+    "web": {
+      "role": "web",
+      "commit": "42ee8f2fb1ad58a60ea15bd9fa5177ea47e185c8",
+      "oci_manifest_digest": "sha256:3f794d6148c17d908b6ef4611a6d819834e57880d78a71471fde9b7eb793e580",
+      "oci_config_digest": "sha256:1d1f3111039f9a91f887387cd027979c832a4073389b9bc166a065a7f18905d2",
+      "independent_no_cache_manifest_match": true,
+      "apk_lock_sha256": "a97c80845eb6999fedafcf498ceb3d5d7d006707868caf39b1f60ec187590a6a",
+      "runtime_packages": [
+        "busybox-1.37.0-r32",
+        "busybox-binsh-1.37.0-r32",
+        "libcrypto3-3.5.10-r0",
+        "libffi-3.8.2-r0",
+        "libssl3-3.5.10-r0",
+        "ssl_client-1.37.0-r32"
+      ],
+      "archive_sha256": "f2c8b9364676976864123f3214098f770643cd6e427bcd3455220fc4c8ad4a96",
+      "outputs": {
+        "sbom.syft.json": "sha256:c3d13c4c0b772335ab2d95b84074ba94f9e796d159ec7333ef5d134bd2168f56",
+        "grype.json": "sha256:16997d3ff3af15c8c917151eee532deb3e4f9b43c6591e05b013e5fc2a7e3e96"
+      },
+      "syft_version": "1.57.2",
+      "grype_version": "0.121.2",
+      "sbom_package_count": 48,
+      "grype_exit_code": 0,
+      "findings_by_severity": {
+        "Medium": 9,
+        "Low": 2,
+        "Negligible": 1
+      },
+      "high_or_critical_ids": []
+    },
+    "api": {
+      "role": "api",
+      "commit": "95b49ded7e815fbb093fded0e5c4b8b47b9069a5",
+      "oci_manifest_digest": "sha256:bd116d101cac3f21f514bf7c622a01b8a32b555ebbff69462094f6d84fcbc0c2",
+      "oci_config_digest": "sha256:50c90cb7a01a4d8868805834a67e023f28959cdd8a84d9c87925aedab981bdd8",
+      "independent_no_cache_manifest_match": true,
+      "apk_lock_sha256": "a97c80845eb6999fedafcf498ceb3d5d7d006707868caf39b1f60ec187590a6a",
+      "runtime_packages": [
+        "busybox-1.37.0-r32",
+        "busybox-binsh-1.37.0-r32",
+        "libcrypto3-3.5.10-r0",
+        "libffi-3.8.2-r0",
+        "libssl3-3.5.10-r0",
+        "ssl_client-1.37.0-r32"
+      ],
+      "archive_sha256": "8a5c84849e6edbd2b377e658a50369307b9c4874c77b897e0d5495f9813f3a31",
+      "outputs": {
+        "sbom.syft.json": "sha256:d4fba4bb0fb2ca3e066fb9662129ce816d0d557ab235cd4a6847639f5e915ff0",
+        "grype.json": "sha256:e7e9dc0871897881aa38819eba2b289c9d2a3343b7b5b34f7b1de01c8c240af1"
+      },
+      "syft_version": "1.57.2",
+      "grype_version": "0.121.2",
+      "sbom_package_count": 50,
+      "grype_exit_code": 0,
+      "findings_by_severity": {
+        "Medium": 9,
+        "Low": 2,
+        "Negligible": 1
+      },
+      "high_or_critical_ids": []
+    }
+  },
+  "local_scan_gate_passed": true,
+  "release_gate_cleared": false,
+  "related_receipts": {
+    "sha256": {
+      "busybox-1370r32-oci-scan-gate-01.json": "9b778ee2fe13d8f7553f21d893acf429138135293db0ab7ed688f95125907a98",
+      "academic-rt0705-containers-busybox-02-cold.json": "4597801da927d52553aa40fd1c9ca7ac27bc7170cb323758f9f1b3dc52f11f06",
+      "mongodb-tls-exact-images-busybox-01.json": "7a1e902032668eacc50c03494af90d61bb54134928412b7739f168ce4745bd35"
+    },
+    "rt0705": {
+      "scope": "disposable local JSON",
+      "steps": {
+        "A": true,
+        "B": true,
+        "C": true
+      },
+      "api_recreated": true
+    },
+    "enterprise": {
+      "infra_commit": "0b214631d731a32d004bdfc25a7be65788489f88",
+      "tls_protocol": "TLSv1.3",
+      "migration_passed": true,
+      "https_passed": true,
+      "published_ports": 0,
+      "cleanup_confirmed": true
+    }
+  }
+}
