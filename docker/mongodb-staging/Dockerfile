@@ -46,6 +46,7 @@ RUN --mount=type=bind,from=yaml-package,source=/js-yaml.tgz,target=/run/js-yaml.
     done; \
     touch -d "@$SOURCE_DATE_EPOCH" /opt/js-yaml /opt/js-yaml/dist; \
     find /opt/js-yaml /usr/local/bin /usr/bin /usr/share /var/lib/dpkg /etc \
+        ! -path /etc/hosts ! -path /etc/hostname ! -path /etc/resolv.conf \
         -newer /tmp/layer-start \
         -exec touch -h -d "@$SOURCE_DATE_EPOCH" {} +
 
