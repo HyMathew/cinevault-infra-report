@@ -504,13 +504,64 @@ attestations et la qualification Swarm restent ouvertes.
 
 ## Construire l'image MongoDB de staging
 
-L'image officielle MongoDB 8.0.38 de base fournit les correctifs de MongoDB.
-Elle contient encore une version de `js-yaml` signalée par Grype dans le
-script d'entrée Docker. Le [Dockerfile](../docker/mongodb-staging/Dockerfile)
-remplace cette bibliothèque par la version 3.15.2 et conserve sa licence.
-BuildKit vérifie l'archive npm à partir de son SHA-256 épinglé.
+L'image officielle MongoDB 8.0.38 de base (`mongo@sha256:d819ca7f8e564eb253ae6dc9cac330386c56e6919f3570a74c04f04679433117`)
+fournit le serveur `mongod` 8.0.38 et `mongosh`. Elle embarquait une version
+de `js-yaml` signalée par Grype ainsi que deux groupes de binaires inutilisés
+par le service CineVault. Le 2 décembre 2026, le scan exact Syft + Grype de
+l'image de staging précédente (base datée `06:27 UTC`, seuil `fail-on high`)
+a signalé 40 avis High et 3 Critical provenant exclusivement de ces deux
+groupes :
+
+- `/usr/local/bin/gosu`, compilé avec Go `1.24.6` (35 identifiants distincts ;
+  dernière version amont constatée `1.19`, base officielle inchangée) ;
+- les huit utilitaires du paquet `mongodb-database-tools` `100.20.1`
+  (`bsondump`, `mongodump`, `mongoexport`, `mongofiles`, `mongoimport`,
+  `mongorestore`, `mongostat`, `mongotop`), embarquant `golang.org/x/net`
+  `0.61.0` (dernière version amont constatée `100.20.1`).
+
+Le [Dockerfile](../docker/mongodb-staging/Dockerfile) conserve la base exacte
+épinglée, `mongod` 8.0.38, `mongosh` et le remplacement de `js-yaml` par la
+version `3.15.2` (archive npm vérifiée par SHA-256 par BuildKit, licence
+conservée). Il retire `/usr/local/bin/gosu` et `/usr/local/bin/docker-entrypoint.sh`,
+purge proprement les métapaquets dépendants `mongodb-org` et `mongodb-org-tools`
+puis `mongodb-database-tools` via `dpkg --purge` (sans option `--force-*` et
+sans suppression heuristique de bibliothèques), vérifie l'état `dpkg`
+(`dpkg --audit` et `apt-get check` hors réseau), la présence exécutable de
+`mongod` 8.0.38 et `mongosh` ainsi que l'absence de `gosu`, de l'ancien script
+d'entrée et des huit utilitaires, puis normalise les horodatages des chemins
+modifiés avec `SOURCE_DATE_EPOCH` sans journaliser d'horodatages dans
+`/var/log/dpkg.log`.
 [Image Docker amont](https://github.com/docker-library/mongo/blob/5fd7eb19024b73c9ec84644f1b23acbb33bee8b0/8.0/Dockerfile) ·
 [Version js-yaml](https://github.com/nodeca/js-yaml/releases/tag/3.15.2).
+
+L'image dédiée s'exécute par défaut en non-root (`USER 999:999`) avec
+`ENTRYPOINT ["/usr/bin/mongod"]` et une commande par défaut prudente
+(`CMD ["--bind_ip", "127.0.0.1", "--dbpath", "/data/db", "--auth", "--tlsMode", "requireTLS"]`),
+sans exposer ni publier de nouveau port. Faute de certificat serveur intégré à
+l'image, cette commande par défaut échoue de façon fermée : une configuration
+explicite fournie par la [stack de staging](../stack.mongodb-staging.yaml)
+(`entrypoint: [mongod]`, `--auth`, `--keyFile`, `--tlsMode requireTLS`,
+certificats et CA montés en secrets `0400`, réseau interne chiffré `data`,
+zéro port publié) reste nécessaire au démarrage. Les commandes explicites de
+la stack et la sonde `mongosh` TLS demeurent inchangées.
+
+La purge dans une couche supérieure retire ces binaires du système de fichiers
+fusionné (*squashed*) vu par le conteneur et par un scan Syft/Grype en portée
+*squashed*, sans désactiver aucun scanner ni exclure aucun résultat. En
+contrepartie, les couches historiques de l'image de base officielle
+`mongo@sha256:d819ca7f...` subsistent dans l'archive OCI afin de préserver
+l'ancrage exact sur la base amont : un scan configuré en portée *all-layers*
+continue donc d'inspecter les fichiers présents dans ces couches antérieures
+bien qu'ils soient absents du runtime final.
+
+La sauvegarde et la restauration portables restent distinctes de l'image
+serveur : elles s'exécutent hors VM depuis un poste opérateur via
+[tools/mongodb_backup](../tools/mongodb_backup/__main__.py) avec ses binaires
+verrouillés dans [upstream.lock.json](../tools/mongodb_backup/upstream.lock.json)
+(`mongodb-database-tools` `100.20.0`, `age` `1.3.2`), sans dépendre de
+`/usr/bin/mongodump` ni de `/usr/bin/mongorestore` dans le conteneur MongoDB.
+Ce contrat opérateur et ses versions verrouillées ne sont pas modifiés
+([guide de sauvegarde](operations/MONGODB_BACKUP.md)).
 
 ```sh
 docker build --network none --provenance=false --platform linux/amd64 \
@@ -527,13 +578,17 @@ elle est transférée par archive. Recalculer l'empreinte de l'archive
 la référence locale. Les deux images applicatives restent des références
 GHCR par digest, téléchargées à l'avance sur leur worker.
 
-La construction a été reproduite deux fois sans cache sur Docker Desktop.
-Grype a relevé zéro constat High ou Critical sur l'image dérivée avec la
-base du 24 novembre 2026 à 06 h 22 UTC. Le contrat natif a réussi sur le
-même manifeste, avec les privilèges applicatifs limités. Le contrôle de
-prédéploiement associe l'image chargée au digest de manifeste ou de
-configuration attendu, selon le stockage d'images du moteur Docker.
-[Reçu de l'image MongoDB](../evidence/public/mongodb-staging-image-20261125.json).
+Pour la révision précédente (correctif `js-yaml` seul), la construction avait
+été reproduite deux fois sans cache sur Docker Desktop, Grype avait relevé
+zéro constat High ou Critical avec la base du 24 novembre 2026 à 06 h 22 UTC
+et le contrat natif avait réussi sur le même manifeste, avec les privilèges
+applicatifs limités. Le contrôle de prédéploiement associe l'image chargée au
+digest de manifeste ou de configuration attendu, selon le stockage d'images du
+moteur Docker. Pour la recette durcie ci-dessus, seuls les contrôles statiques
+du dépôt ont été exécutés à ce stade : les constructions reproductibles, les
+scans Syft + Grype exacts, le redémarrage en mode `auth + TLS` et les nouveaux
+reçus restent à produire avant toute mise à jour de référence déployée.
+[Reçu historique de l'image MongoDB](../evidence/public/mongodb-staging-image-20261125.json).
 
 ## Valider la variante HTTPS privée
 
