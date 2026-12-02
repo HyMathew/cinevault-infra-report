@@ -4,6 +4,8 @@ Ce guide permet de rejouer les parcours du candidat local et de retrouver leurs 
 
 ## Références datées et provenance historique
 
+Le Web `1850223` rend visible le champ de recherche dès l’ouverture du dialogue et conserve son focus au redimensionnement dans Chromium, Firefox et WebKit. Les images exactes de ce Web et de l’API `76045b4` passent l’exercice RT0705 A/B/C, le parcours MongoDB sous TLS 1.3 et le contrôle de l’étiquette QR. La qualification s’exécute en local. [Reçu du couple](../evidence/public/delivery-quick-search-local-20261202.json)
+
 Le jalon local précédent associe le Web `a49913f` et l’API `735e440`. Les images reproduites passent le seuil Grype High/Critical, les exercices A/B/C et le parcours MongoDB sous TLS 1.3. [Reçu du couple exact](../evidence/public/screening-edition-approval-local-20261202.json)
 
 Le jalon local `ff67e06` et `76045b4` réunit le dossier public atomique, le repli caméra et le mouvement d’édition. Il dispose de deux constructions OCI indépendantes, du scan Grype High/Critical, du rejeu RT0705 A/B/C et d’un parcours MongoDB sous TLS 1.3. [Preuves du couple](../evidence/public/delivery-convergence-local-20261202.json)
@@ -15,9 +17,10 @@ La finition Web `e9e1df4` maintient le rôle et le statut des comptes lisibles �
 
 Le rejeu natif JSON → MongoDB → JSON vérifie les 41 index de l’API
 `76045b4`. Une édition EAN et son exemplaire, un favori privé et deux
-sessions survivent à la bascule inverse et à l’arrêt de MongoDB. La
-qualification Swarm et celle des archives `age` restent ouvertes sur
-ce schéma. [Reçu du retour des données](../evidence/public/mongodb-schema41-native-cutover-20261202.json)
+sessions survivent à la bascule inverse et à l’arrêt de MongoDB. Un essai
+séparé restaure une nouvelle archive `age` vers une instance vide avec les
+mêmes 41 index, sous Windows. Swarm et les archives émises par les outils
+historiques gardent une qualification distincte. [Reçu du retour des données](../evidence/public/mongodb-schema41-native-cutover-20261202.json) · [Restauration chiffrée](quality/MONGODB_PORTABLE_BACKUP.md#schéma-à-41-index)
 
 ### Jalon de convergence locale du 2 décembre 2026 (`release_gate_cleared: false`)
 

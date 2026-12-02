@@ -1,0 +1,80 @@
+{
+  "status": "LOCAL_VERIFIED_EXACT_APPLICATION_PAIR",
+  "release_gate_cleared": false,
+  "app_commits": {
+    "api": "76045b4840a5d4137b404d541d9ea12dc29c7780",
+    "web": "18502233b7bb96b73a319034b70fb725f35d5692"
+  },
+  "infra_tls_source_commit": "826b29eb0103b81c3c078ec0a18c11260b3b9bfa",
+  "images": {
+    "api": "sha256:6f0df8549344a9009715ab16c74d9511f689d693c30612dfd5a764de1b1f9d67",
+    "web": "sha256:cbaf864b1e36ac9b5e1130a7df184abebcc3ef341befcbc8441572bf352d8e36",
+    "https": "sha256:29c725fa179ce3ee7431de3a84fec7b2e3847d3ce5a1e5b1b0df824fe33c1a66",
+    "mongo": "sha256:115af2741a501443a92218afb0bceef892c6e42aa84c5230de25bee6c57f3559"
+  },
+  "offline_grype": {
+    "version": "0.121.2",
+    "db_built": "2026-12-02T06:27:14Z",
+    "counts": {
+      "web": {
+        "Medium": 9,
+        "Low": 2,
+        "Negligible": 1
+      },
+      "api": {
+        "Medium": 9,
+        "Low": 2,
+        "Negligible": 1
+      }
+    },
+    "web_no_cache_reproduced": true
+  },
+  "academic": {
+    "A": true,
+    "B": true,
+    "C": true
+  },
+  "json_persisted_after_api_recreation": true,
+  "enterprise_tls": {
+    "protocol": "TLSv1.3",
+    "indexes": 41,
+    "published_ports": 0
+  },
+  "scanner": {
+    "manager_svg_status": 200,
+    "member_svg_status": 403,
+    "manual_identification": true,
+    "cache_control": "no-store",
+    "javascript_disabled": true
+  },
+  "scanner_did_not_create_loan": true,
+  "search": {
+    "normal_opens": 60,
+    "reduced_opens": 12,
+    "first_sample_opacity_before_after": [
+      0,
+      1
+    ],
+    "resize_and_focus_engines": [
+      "chromium",
+      "firefox",
+      "webkit"
+    ],
+    "physical_keyboard_or_device": false
+  },
+  "web_junit_reported_cases": 647,
+  "source_receipt_sha256": {
+    "scan": "46e1268cc9722d201f851fe1652592d84e73f215b8af259101f6d3ee1a48aa60",
+    "academic": "91a2a06d0da9d398f5711866a73c84e9a979b3fafec07127dac9ee500d061013",
+    "tls": "9e605c41fb323f3bc3d6fa918fc08c55617815e964bf09ec656e935278ba1555",
+    "scanner": "d5b0b0c489bf5055b6a0b3ee28a07e451d17a624127fb9c63e432c16e2032998",
+    "search": "6d19de2e2750ff2fcabed69a17c0cea4b417c586db3a1038cacb1f791770d36b",
+    "web_suite": "54924f229c84446a403398af1f86518832e9ffd73dfd0cadd11c32d26b4dd0aa"
+  },
+  "open_gates": [
+    "CI and registry provenance",
+    "Swarm and evaluator access on RemoteLabz",
+    "independent audit completion",
+    "personal artistic acceptance"
+  ]
+}
