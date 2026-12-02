@@ -13,6 +13,12 @@ Le Web `d9be1c7` embarque le générateur QR dans le verrou Docker et améliore 
 
 La finition Web `e9e1df4` maintient le rôle et le statut des comptes lisibles à 320 px. Les six parcours Studio et le rejeu des conteneurs rattachent les preuves à cette révision. [Qualification locale de l’annuaire et du scanner](../evidence/public/delivery-studio-local-20261202.json)
 
+Le rejeu natif JSON → MongoDB → JSON vérifie les 41 index de l’API
+`76045b4`. Une édition EAN et son exemplaire, un favori privé et deux
+sessions survivent à la bascule inverse et à l’arrêt de MongoDB. La
+qualification Swarm et celle des archives `age` restent ouvertes sur
+ce schéma. [Reçu du retour des données](../evidence/public/mongodb-schema41-native-cutover-20261202.json)
+
 ### Jalon de convergence locale du 2 décembre 2026 (`release_gate_cleared: false`)
 
 Les preuves locales de convergence sont rattachées au couple corrigé de la première convergence et consigné dans [screening-convergence-local-20261202.json](../evidence/public/screening-convergence-local-20261202.json) :

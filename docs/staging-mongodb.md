@@ -1042,8 +1042,13 @@ with MongoClient(uri, serverSelectionTimeoutMS=5000, timeoutMS=20000) as client:
 PY
 ```
 
-Le reçu attendu indique 12 collections et 28 index déclarés, soit
-40 index avec les index `_id`. Préparer `STAGE_JSON_DIR` avec le
+Pour l’API `76045b4`, le provisionnement attendu indique 12 collections
+et 29 index déclarés. La lecture de MongoDB compte 41 index avec les index
+`_id` et confirme la présence de `movie_edition_ean`. Le nombre de 40
+appartient aux preuves historiques qui précèdent cet index.
+[Rejeu natif du schéma](../evidence/public/mongodb-schema41-native-cutover-20261202.json).
+
+Préparer `STAGE_JSON_DIR` avec le
 JSON académique synthétique `original.json` et sa copie vérifiée
 `backup.json` selon le
 [guide de migration API](https://github.com/HyMathew/cinevault-api/blob/05171fd6cb8f8607b7832f7a997e07509db4139c/docs/mongodb-migration.md).

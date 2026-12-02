@@ -1,0 +1,38 @@
+{
+  "scope": "native loopback API, disposable Enterprise JSON and local MongoDB",
+  "api_commit": "76045b4840a5d4137b404d541d9ea12dc29c7780",
+  "mongo_image_id": "sha256:115af2741a501443a92218afb0bceef892c6e42aa84c5230de25bee6c57f3559",
+  "schema": {
+    "collections": 12,
+    "declared_indexes": 29,
+    "materialized_indexes": 41,
+    "movie_edition_ean": [
+      [
+        "editions.ean",
+        1
+      ],
+      [
+        "_id",
+        1
+      ]
+    ]
+  },
+  "passed": true,
+  "observed_at": "2026-12-02T20:51:25.697266+00:00",
+  "checks": {
+    "source_and_backup_unchanged": true,
+    "catalogue_write_survived": true,
+    "private_favorite_survived": true,
+    "sessions_before_and_after_cutover_survived": true,
+    "anonymous_favorite_denied": true,
+    "historical_snapshot_refused": true,
+    "wrong_original_digest_refused_without_writing_json_or_mongodb": true,
+    "reverse_export_replay": true,
+    "mongo_stopped_before_opening_json": true
+  },
+  "ean_found_in_mongo": true,
+  "same_edition_and_copy_found_in_recovered_json": true,
+  "source_receipt_sha256": "d25427fb718a84c7fd190eceee28e6eccafca2fb5808f4a9e1d1d3b94ccc747d",
+  "swarm_candidate_deployment": "OPEN",
+  "portable_encrypted_backup_on_schema_41": "OPEN"
+}
