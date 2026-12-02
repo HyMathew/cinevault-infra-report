@@ -66,6 +66,10 @@ Les deux images exécutent le service en tant que `10001:10001`. Python charge O
 
 Le Web `4d7496c` et l’API `95b49de` ont reproduit chacun leur manifeste OCI `linux/amd64` sur deux constructions locales indépendantes sans cache. La base Grype du 2 décembre à 06:27 UTC relève pour chaque image 9 Medium, 2 Low et 1 Negligible. Le rejeu A/B/C de RT0705 confirme la persistance JSON après recréation de l’API. Le même couple a également réussi la migration et l’accès authentifié sous TLS 1.3 avec le serveur MongoDB dédié et Caddy. [Reçu du couple local](../../evidence/public/converged-images-local-20261202.json).
 
+### Mise à jour du couple après les corrections de Séance
+
+Le Web `eff8ed1` et l’API `95b49de` ont reproduit sans cache leurs manifestes locaux. Le nouveau Web passe le même seuil Grype, le rejeu A/B/C et les parcours TLS avec MongoDB dédié. Les tests de la file et du stock par support ont aussi été rejoués dans les deux moteurs de persistance sur l’API identique. [Reçu du couple actualisé](../../evidence/public/screening-convergence-local-20261202.json).
+
 ## Contrôle hors ligne de la base capturée
 
 [check_openssl_secdb.py](../../scripts/check_openssl_secdb.py) lit uniquement un fichier JSON Alpine SECDB capturé localement par l'opérateur et fourni explicitement en argument :

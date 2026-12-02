@@ -1,0 +1,62 @@
+{
+  "status": "LOCAL_VERIFIED_EXACT_APPLICATION_PAIR",
+  "web": "eff8ed173a5cdec56b5d9245b27227d705e2a324",
+  "api": "95b49ded7e815fbb093fded0e5c4b8b47b9069a5",
+  "tls_infra_source": "0956e01c6552be9f226da4f90c76da8d98492fcc",
+  "images": {
+    "api": "sha256:bd116d101cac3f21f514bf7c622a01b8a32b555ebbff69462094f6d84fcbc0c2",
+    "web": "sha256:fd89bd55730641f22c8fbb12a4916f3bf3c6df141b8a1d0cf5e49dce76c11b48",
+    "https": "sha256:29c725fa179ce3ee7431de3a84fec7b2e3847d3ce5a1e5b1b0df824fe33c1a66",
+    "mongo": "sha256:115af2741a501443a92218afb0bceef892c6e42aa84c5230de25bee6c57f3559"
+  },
+  "reproduced_oci": true,
+  "tls_1_3": true,
+  "rt0705": {
+    "A": true,
+    "B": true,
+    "C": true
+  },
+  "json_after_api_recreation": true,
+  "host_ports_in_tls_profile": 0,
+  "grype": {
+    "database_built_utc": "2026-12-02T06:27:14Z",
+    "roles": {
+      "web": {
+        "Medium": 9,
+        "Low": 2,
+        "Negligible": 1
+      },
+      "api": {
+        "Medium": 9,
+        "Low": 2,
+        "Negligible": 1
+      }
+    }
+  },
+  "screening": {
+    "test_web_pair": {
+      "browsers": [
+        "chromium",
+        "firefox"
+      ],
+      "backend": "JSON",
+      "checks": 8
+    },
+    "api_stock_rule": {
+      "backends": [
+        "JSON",
+        "MongoDB"
+      ],
+      "passed": true
+    }
+  },
+  "evidence_sha256": {
+    "converged-eff8ed1-oci-scan-gate.json": "d650a190b59645cec0385324ea005d04bb2088796a26cf87457120d3b5dcae53",
+    "mongodb-tls-exact-images-converged-eff8ed1.json": "e6e97d2e149f66dbe52e122b7e94fbb005723f02c2d27ec49287023036f3f8d7",
+    "academic-rt0705-containers-converged-eff8ed1.json": "9587c90629c0828842387034deed6f17c24ebf0dfbca4f513ba5fa7568dd87b3",
+    "stock-pair-95b49de-02.json": "dea0af53b456f6a124e24b65f58edb7d7721a44cd31bf34030d8445fb7091c85",
+    "screening-eff8ed1-chromium-01/browser/report.json": "c72dd32722423837594919f0df9fd8781b89feb2dcbc497f175acd2b9f5aa617",
+    "screening-eff8ed1-firefox-01/browser/report.json": "7399e435037dffb2d209223edd118955aeb5dcdad310cec3d1572ee5e24b24c9"
+  },
+  "release_gate_cleared": false
+}
