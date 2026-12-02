@@ -4,11 +4,13 @@ Ce guide permet de rejouer les parcours du candidat local et de retrouver leurs 
 
 ## Références datées et provenance historique
 
-Le rejeu local le plus récent associe le Web `a49913f` et l’API `735e440`. Les images reproduites passent le seuil Grype High/Critical, les exercices A/B/C et le parcours MongoDB sous TLS 1.3. [Reçu du couple exact](../evidence/public/screening-edition-approval-local-20261202.json)
+Le jalon local précédent associe le Web `a49913f` et l’API `735e440`. Les images reproduites passent le seuil Grype High/Critical, les exercices A/B/C et le parcours MongoDB sous TLS 1.3. [Reçu du couple exact](../evidence/public/screening-edition-approval-local-20261202.json)
+
+Le jalon local `ff67e06` et `76045b4` réunit le dossier public atomique, le repli caméra et le mouvement d’édition. Il dispose de deux constructions OCI indépendantes, du scan Grype High/Critical, du rejeu RT0705 A/B/C et d’un parcours MongoDB sous TLS 1.3. [Preuves du couple](../evidence/public/delivery-convergence-local-20261202.json)
 
 ### Jalon de convergence locale du 2 décembre 2026 (`release_gate_cleared: false`)
 
-Les preuves locales de convergence sont rattachées au couple corrigé fixé dans [.github/qualification-sources.json](../.github/qualification-sources.json) et consigné dans [screening-convergence-local-20261202.json](../evidence/public/screening-convergence-local-20261202.json) :
+Les preuves locales de convergence sont rattachées au couple corrigé de la première convergence et consigné dans [screening-convergence-local-20261202.json](../evidence/public/screening-convergence-local-20261202.json) :
 
 - **Présentation Web** (`cinevault-web`, `eff8ed173a5cdec56b5d9245b27227d705e2a324`) : manifeste OCI local `sha256:fd89bd55730641f22c8fbb12a4916f3bf3c6df141b8a1d0cf5e49dce76c11b48` ; reproduction OCI sans cache, scan Grype sans résultat High ni Critical (9 Medium, 2 Low, 1 Negligible, base `2026-12-02T06:27:14Z`), screening Chromium et Firefox (8 contrôles JSON).
 - **API REST** (`cinevault-api`, `95b49ded7e815fbb093fded0e5c4b8b47b9069a5`) : manifeste OCI local `sha256:bd116d101cac3f21f514bf7c622a01b8a32b555ebbff69462094f6d84fcbc0c2` ; même seuil Grype sans High/Critical, règle de stock vérifiée sur JSON et MongoDB, RT0705 A/B/C avec persistance JSON après recréation de l’API et reprise MongoDB sous TLS 1.3 sans port hôte publié.

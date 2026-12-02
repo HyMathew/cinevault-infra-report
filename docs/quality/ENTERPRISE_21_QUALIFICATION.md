@@ -1,10 +1,12 @@
 # Qualification du candidat Enterprise 2.1
 
-Le rejeu local le plus récent associe le Web `a49913f` et l’API `735e440`. Les images reproduites passent le seuil Grype High/Critical, les exercices A/B/C et le parcours MongoDB sous TLS 1.3. [Reçu du couple exact](../../evidence/public/screening-edition-approval-local-20261202.json)
+Le jalon local précédent associe le Web `a49913f` et l’API `735e440`. Les images reproduites passent le seuil Grype High/Critical, les exercices A/B/C et le parcours MongoDB sous TLS 1.3. [Reçu du couple exact](../../evidence/public/screening-edition-approval-local-20261202.json)
+
+Le jalon local `ff67e06` et `76045b4` réunit le dossier public atomique, le repli caméra et le mouvement d’édition. Il dispose de deux constructions OCI indépendantes, du scan Grype High/Critical, du rejeu RT0705 A/B/C et d’un parcours MongoDB sous TLS 1.3. [Preuves du couple](../../evidence/public/delivery-convergence-local-20261202.json)
 
 ## État de convergence locale du 2 décembre 2026
 
-À partir de l’infrastructure de départ `0fd03ca09a229f001c57f89af5654058cd53d3e9` et des sources fixées dans [.github/qualification-sources.json](../../.github/qualification-sources.json), une preuve locale rattachée au couple corrigé Web `eff8ed173a5cdec56b5d9245b27227d705e2a324` (`eff8ed1`) et API `95b49ded7e815fbb093fded0e5c4b8b47b9069a5` (`95b49de`, source TLS `0956e01c6552be9f226da4f90c76da8d98492fcc`) lève en local le blocage OpenSSL constaté fin novembre sur les révisions antérieures. Le statut du reçu reste `LOCAL_VERIFIED_EXACT_APPLICATION_PAIR` avec `release_gate_cleared: false` : ce couple constitue un jalon de qualification locale daté et le candidat poursuit sa convergence.
+À partir de l’infrastructure de départ `0fd03ca09a229f001c57f89af5654058cd53d3e9` et des sources de l’ancienne paire locale, une preuve locale rattachée au couple corrigé Web `eff8ed173a5cdec56b5d9245b27227d705e2a324` (`eff8ed1`) et API `95b49ded7e815fbb093fded0e5c4b8b47b9069a5` (`95b49de`, source TLS `0956e01c6552be9f226da4f90c76da8d98492fcc`) lève en local le blocage OpenSSL constaté fin novembre sur les révisions antérieures. Le statut du reçu reste `LOCAL_VERIFIED_EXACT_APPLICATION_PAIR` avec `release_gate_cleared: false` : ce couple constitue un jalon de qualification locale daté et le candidat poursuit sa convergence.
 
 | Composant du couple du 2 décembre | Référence source | Digest OCI local vérifié |
 | --- | --- | --- |

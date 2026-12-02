@@ -1,0 +1,59 @@
+{
+  "status": "LOCAL_VERIFIED_EXACT_APPLICATION_PAIR",
+  "release_gate_cleared": false,
+  "app_commits": {
+    "api": "76045b4840a5d4137b404d541d9ea12dc29c7780",
+    "web": "ff67e0619e0ed4cb4bb22cf4c404e72edce1b582"
+  },
+  "infra_tls_source_commit": "9a4f10e042c11e9571217e26aee9536ff9ec68e8",
+  "images": {
+    "api": "sha256:6f0df8549344a9009715ab16c74d9511f689d693c30612dfd5a764de1b1f9d67",
+    "web": "sha256:c27b0ba669b3aa79aad92d084619e3ea80cd49ea955a2a6cc64bcdd97e067d82",
+    "https": "sha256:29c725fa179ce3ee7431de3a84fec7b2e3847d3ce5a1e5b1b0df824fe33c1a66",
+    "mongo": "sha256:115af2741a501443a92218afb0bceef892c6e42aa84c5230de25bee6c57f3559"
+  },
+  "offline_grype": {
+    "version": "0.121.2",
+    "db_built": "2026-12-02T06:27:14Z",
+    "counts": {
+      "web": {
+        "Medium": 9,
+        "Low": 2,
+        "Negligible": 1
+      },
+      "api": {
+        "Medium": 9,
+        "Low": 2,
+        "Negligible": 1
+      }
+    },
+    "local_no_cache_reproduced": true
+  },
+  "academic": {
+    "A": true,
+    "B": true,
+    "C": true
+  },
+  "json_persisted_after_api_recreation": true,
+  "mongodb_count_and_tls": {
+    "tls": "TLSv1.3",
+    "collections": 12,
+    "indexes": 41,
+    "published_ports": 0,
+    "native_api_checks": 33
+  },
+  "vault_firefox_executed": true,
+  "source_receipt_sha256": {
+    "scan": "bf72ec7bd02f184c8086d26294cc0f1e6719a93001684e922d74d984e1b3d916",
+    "academic": "bda28c6d28ba926ab2599a9ccf9832997e1215815fe1dce80b3df98678493206",
+    "tls": "424eab2e955e39b6cad6bbd8d0f7a6f650ddaaf022b951faf516c2fd09ebee9e",
+    "mongo_api": "26428125d2cc99c8935fa718e47aeb32a51612c2e8e1c25529ede8c3a30de362",
+    "vault": "18cd08d39a71ac8355927885169775b7b3b48161f369fc5b1cf571066a6bbcd7"
+  },
+  "open_gates": [
+    "CI and registry provenance",
+    "RemoteLabz candidate deployment and evaluator path",
+    "independent audit completion",
+    "personal artistic acceptance"
+  ]
+}
