@@ -1,0 +1,44 @@
+{
+  "scope": "Windows native operator; disposable Docker Desktop replicas",
+  "verified_at": "2026-12-02T21:05:28.174062+00:00",
+  "api_commit": "76045b4840a5d4137b404d541d9ea12dc29c7780",
+  "infra_operator_source": "e45fb4df08d392a027a05a339cc93e2aec1e724e",
+  "operator_git_tree": "c5576bc27ca8d357a6fc8dbfd3308c0106c4a420",
+  "operator_version": "100.20.1-cinevault.1",
+  "mongo_from_to": [
+    "8.0.38",
+    "8.0.38"
+  ],
+  "mongo_digest": "sha256:115af2741a501443a92218afb0bceef892c6e42aa84c5230de25bee6c57f3559",
+  "source_stopped_before_restore": true,
+  "target_initially_empty": true,
+  "archive_authenticated": true,
+  "archive_sha256": "9d3e35ba638c12feef9d90eb05e54bf8a19e905bcf2d26b93e70a9ec1ff8c79d",
+  "restored_inventory_matches": true,
+  "schema": {
+    "documents": 13,
+    "collections": 12,
+    "declared_indexes": 29,
+    "materialized_indexes": 41
+  },
+  "business_checks": {
+    "session_reused": true,
+    "same_edition_and_copy": true,
+    "private_favorite_read": true,
+    "anonymous_favorite_denied": true,
+    "reads_preserved_business_collections": true,
+    "session_touch_only": true,
+    "collections_changed_after_probe": [
+      "coordination",
+      "sessions"
+    ]
+  },
+  "temporary_data_removed": true,
+  "source_receipt_sha256": "ace42e6bfacd04f8b097a452ac474086f79f0cf26fa2f481c6e673ea3468d954",
+  "runner_sha256": "3287837f1c11bb5783f82305abe23e9746552be914693bfb948d09231fd70d9b",
+  "open": [
+    "Ubuntu native operator",
+    "restore of an archive emitted by historical tools",
+    "Swarm deployment"
+  ]
+}

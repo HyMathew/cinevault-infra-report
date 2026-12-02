@@ -1,5 +1,21 @@
 # Qualification native du backup portable
 
+## Schéma à 41 index
+
+Le 2 décembre, l’opérateur Windows `100.20.1-cinevault.1` a sauvegardé
+l’état de l’API `76045b4` sur MongoDB 8.0.38. Le banc a vérifié l’archive
+`age`, retiré l’instance source et restauré sur une instance vide de
+même version. L’empreinte des données BSON, des validateurs et des
+index concorde avant les appels HTTP, avec 13 documents et 12 collections.
+MongoDB matérialise 41 index, dont les 29 index déclarés par le schéma.
+Le rejeu retrouve la session, l’édition EAN, l’exemplaire et le favori privé.
+Les lectures authentifiées touchent seulement les collections de sessions
+et de coordination. Les opérations sur les archives historiques, le
+poste Ubuntu et le déploiement Swarm gardent leur qualification propre.
+[Reçu de la restauration chiffrée](../../evidence/public/mongodb-schema41-portable-restore-20261202.json)
+
+## Qualification historique du 14 novembre
+
 Le 14 novembre 2026, les commandes publiques du [backup portable](../operations/MONGODB_BACKUP.md) ont sauvegardé une base MongoDB synthétique sur VM2, conservé son archive chiffrée sur un PC Windows, puis restauré cette archive sur un nouveau moteur isolé de VM3 **après suppression du conteneur et des deux volumes source**. La restauration ne reçoit aucun seed de fixture. Le [reçu public vérifiable](../../evidence/public/mongodb-portable-backup-core-20261114.json) rassemble les résultats et les empreintes des preuves privées assainies ; il ne contient ni clé, ni URI, ni valeur de document.
 
 Cette qualification couvre le noyau de sauvegarde et de restauration du schéma API `3e15e61d0a309b12918338708e40d4f47a0ccdec`, puis ses services partagés sur une seconde cible restaurée. Elle ne clôt pas le portage Mongo de l'application, la migration bidirectionnelle ni le mandat global Enterprise 2.1. Le backend HTTP Mongo n'est pas activé par ces essais. Le reçu du noyau a été scellé avant les essais des services ; le [reçu complémentaire des services restaurés](../../evidence/public/mongodb-portable-backup-services-20261114.json) établit leur résultat ultérieur.
