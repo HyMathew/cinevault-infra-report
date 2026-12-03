@@ -1,0 +1,21 @@
+{
+    admin off
+    persist_config off
+    skip_install_trust
+    auto_https off
+    default_sni @@DEMO_ADDRESS@@
+    servers {
+        protocols h1 h2
+    }
+}
+https://:8443 {
+    tls /run/secrets/https_cert /run/secrets/https_key {
+        protocols tls1.3 tls1.3
+    }
+    header >Strict-Transport-Security "max-age=300"
+    @wrong_host not host @@DEMO_ADDRESS@@
+    respond @wrong_host 421
+    @outside not remote_ip @@VPN_CIDR@@
+    respond @outside 403
+    reverse_proxy web:5000
+}

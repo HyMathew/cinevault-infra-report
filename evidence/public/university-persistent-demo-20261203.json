@@ -1,0 +1,221 @@
+{
+  "scope": "Persistent synthetic university demonstration, separate from full Magnum Opus acceptance",
+  "observed_utc": "2026-12-03T07:55:57.856993+00:00",
+  "runtime": {
+    "web": "049fae6e4e6abd28ee31356c4466ba50216c3a49",
+    "api": "e2c22dd24148ac38a3646e64b9fc35ee8b958ad2",
+    "operational_staging_infra": "8803d575b4b9a91327b6f54871ea4acd5444c50d",
+    "documentation_infra_at_deployment": "c4272e6d3a0f2f271b19980056e22fc1c38e7b9a",
+    "image_ids": {
+      "api": "sha256:aae184379def29923301c5f1a831f88821be80c0d9863e28d99366e8c2c756cb",
+      "web": "sha256:314381ccbb8ac9b5b9c471c50f9adfa23d2b454e757794412ce0e5f0a2a649f9",
+      "https": "sha256:29c725fa179ce3ee7431de3a84fec7b2e3847d3ce5a1e5b1b0df824fe33c1a66",
+      "mongo": "sha256:115af2741a501443a92218afb0bceef892c6e42aa84c5230de25bee6c57f3559"
+    }
+  },
+  "documentation_only_app_commits": {
+    "web": {
+      "runtime_signed_commit": "049fae6e4e6abd28ee31356c4466ba50216c3a49",
+      "documentation_commit": "34f6b1ca7a9dc690aa5e9b2c56c670d14aaba5c2",
+      "only_changed_files": [
+        "README.md"
+      ],
+      "all_other_tracked_blobs_exact": true,
+      "unchanged_blob_count": 224,
+      "unchanged_tree_entries_sha256": "6450ef040ef9579836dbfe7e0efe50502c6ed9f93eccfb2a95dfc4a4ad2408e1"
+    },
+    "api": {
+      "runtime_signed_commit": "e2c22dd24148ac38a3646e64b9fc35ee8b958ad2",
+      "documentation_commit": "5acb19cfba5c938fbb6ac7e292696d18997b2f3f",
+      "only_changed_files": [
+        "README.md",
+        "docs/architecture.md"
+      ],
+      "all_other_tracked_blobs_exact": true,
+      "unchanged_blob_count": 239,
+      "unchanged_tree_entries_sha256": "b0dc176242719789241ebd25cefaab2e69807186db992b2c8e861d80c9a7e730"
+    }
+  },
+  "seed": {
+    "films": 62,
+    "copies": 70,
+    "synthetic_users": 4,
+    "posters": 60,
+    "backdrops": 10,
+    "verified_media_files": 250,
+    "rights_manifest_sha256": "8d62048e0beec0eee36ab2a15a43dc63c6ae96620f74ded5e469806cc1b40421",
+    "source_seed_sha256": "a9564db9954b7d8d8a1db5c7f3d1194ff749e3acc2fe2ed36f8e48c89646feaf",
+    "receipt_sha256": "422418eb36069892275cf2f5f66ce47e625730bd61a534db00ba75cd13b6c75c"
+  },
+  "mongo": {
+    "restart_persistence": {
+      "passed": true,
+      "films": 62,
+      "copies": 70,
+      "users": 4,
+      "indexes": 41
+    },
+    "migration_passed": true,
+    "collections": 12,
+    "indexes": 41,
+    "source_unchanged": true,
+    "internal_web": {
+      "passed": true,
+      "films": 62,
+      "detail_visible": true,
+      "media_served": true,
+      "mongo_dns_isolated": true
+    },
+    "receipt_sha256": "b5a87836ab94aaa04de71e53b05dc676f3ee0c957f73f89a1ada659e78bbe58b"
+  },
+  "network": {
+    "only_proxy_published_port": 8443,
+    "mode": "host",
+    "proxy_only_entry_overlay": true,
+    "internal_overlays_preserved": true,
+    "encrypted_overlays": true,
+    "actual_operator_openvpn_access": {
+      "passed": true,
+      "tls_protocol": "TLSv1.3",
+      "roles": {
+        "member": {
+          "profile": true,
+          "secure_cookie": true,
+          "admin_endpoint_status": 403
+        },
+        "manager": {
+          "profile": true,
+          "secure_cookie": true,
+          "admin_endpoint_status": 403
+        },
+        "admin": {
+          "profile": true,
+          "secure_cookie": true,
+          "admin_endpoint_status": 200
+        }
+      },
+      "anonymous_profile_denied": true,
+      "wrong_host_denied": true,
+      "hsts": "max-age=300"
+    },
+    "out_of_scope_client": {
+      "status": 403,
+      "spoof_header_did_not_allow_access": true,
+      "passed": true
+    },
+    "source_allowlist_prefix_length": 24,
+    "historical_initial_port_failure": "Host socket unavailable with proxy attached exclusively to an internal overlay; corrected by a dedicated entry overlay attached only to the proxy.",
+    "stable_v1_same_tasks_versions_healthy": true,
+    "evaluator_access": "CONDITIONAL: external evaluator OpenVPN route and CA trust not observed",
+    "receipt_sha256": "c3bb7148f50b7581f9878b0d6ce800f0ad82869a1f7d1f5d0e50b3d7054e2803"
+  },
+  "encrypted_backup": {
+    "passed": true,
+    "ciphertext_sha256": "baa32c53c34d50bb084dd7fe304fa638631c7e10cf5ba5eb166fcddf4e5ddf02",
+    "ciphertext_bytes": 34324,
+    "freeze_rollback_unchanged": true,
+    "inventory_unchanged": true,
+    "off_vm_verified": true,
+    "identity_never_transferred": true,
+    "native_operator_source_commit": "c4272e6d3a0f2f271b19980056e22fc1c38e7b9a",
+    "receipt_sha256": "643d602b28b6de56c2eb7a11e597dbbe2ab83555609271844d53b2f4d9d55a98"
+  },
+  "independent_restore": {
+    "passed": true,
+    "source_untouched": true,
+    "target_initially_empty": true,
+    "manifest_inventory_verified_by_operator": true,
+    "restored_counts": {
+      "films": 62,
+      "copies": 70,
+      "users": 4,
+      "collections": 12,
+      "indexes": 41
+    },
+    "business_checks": {
+      "login_roles": 3,
+      "catalogue": true,
+      "member_private_shelf": true,
+      "physical_edition_copy": true,
+      "member_inventory_denied": true,
+      "member_admin_denied": true,
+      "anonymous_collection_denied": true
+    },
+    "temporary_data_removed": true,
+    "receipt_sha256": "4d9820c6b0254bdbc2ee76b10d02719c18d03a14d4a4cded01a879e0ea3d8e87"
+  },
+  "manifest_reproduction": {
+    "passed": true,
+    "exact_manifest_structure_after_interpolation": true,
+    "caddy_adapter_outputs_equal": true,
+    "config_text_difference": "First-line whitespace only; no semantic difference",
+    "manifest_sha256": "cc621d621fe8a05bee72400cad572a162b5eeb201e412c13d36682eb2afecd4c",
+    "openvpn_overlay_sha256": "c8c6bd8e7faf5e24efc5902f969a01f105226264d7954b53d742f5c9fb238b97",
+    "proxy_template_sha256": "c4cbeb0ede06b7062ae9edec6bf74c996e611e37c4fc345764423825b3f45b33",
+    "actual_config_sha256": "190d03458b6516196b23ac241e4861cb4a1a5bfd4669930bdd9141cb5cc34b95",
+    "rendered_config_sha256": "23aa50bf8d8661ad3bd04ce7c5bb487d5dcaa20a4113c062fc1d3727b31f7b74"
+  },
+  "actual_browser": {
+    "passed": true,
+    "tls_errors_ignored": false,
+    "scope": "Chromium with dedicated NSS trust store in temporary container; 1440 and 390 CSS-pixel viewport, not a physical mobile device",
+    "screens": {
+      "home-1440.png": "4d9d3daf2f5dfd72a74a719f56822265eb1d7ddd1765cadadfea3b25bef47bb8",
+      "home-390.png": "79a19d9085442a716acab1f4007d7271bc7474dee8abfc46e0078bdea997da88",
+      "catalogue-1440.png": "a298ada16077168878205022ce58a3f6e0ea34c6a5c0667006107a7f5500f913",
+      "detail-1440.png": "c2d53dfc7af201beb5718b058a23fa074a178a4b0d84997ba49a390ef5c0a206"
+    },
+    "inspected_public_screens": [
+      "home-1440.png",
+      "home-390.png",
+      "detail-1440.png"
+    ],
+    "receipt_sha256": "30c76d04c3a5952f2d265a2c1648961ece6358dfa7a516ad74dae1f279bbad2d"
+  },
+  "limitations": {
+    "artistic_acceptance": false,
+    "full_magnum_opus": "IN_PROGRESS",
+    "remote_evaluator_own_network_and_ca": "NOT_VERIFIED",
+    "periodic_operational_schedule": "OPERATOR_PC_30_MINUTES_INITIAL_RUN_VERIFIED_UNTIL_SUBMISSION; NOT_ALWAYS_ON",
+    "backup_private_artifact_in_public_git": false,
+    "raw_corpus_in_public_git": false,
+    "automatic_daily_backup": "NOT_INSTALLED; monitor reports stale backup after 24 hours"
+  },
+  "operator_monitor": {
+    "passed": true,
+    "scope": "Bounded operator PC monitor, current interactive user and OpenVPN when available; no external notifications",
+    "first_verified_scheduled_run_utc": "2026-12-03T08:00:37.0000000Z",
+    "last_task_result": 0,
+    "interval": "PT30M",
+    "duration": "P7DT14H57M22S",
+    "hidden": true,
+    "limited_privilege": true,
+    "wake_to_run": false,
+    "web": true,
+    "api_internal": true,
+    "backup_fresh": true,
+    "restore_fresh": true,
+    "tls_expires_utc": "2026-12-24T07:31:06.0000000Z",
+    "receipt_sha256": "4596772fcdc473b06d5682e30460203788854065cecf216a395bf5abbb9e96d9",
+    "automatic_backup_creation": false
+  },
+  "documentation_only_app_ci": {
+    "web": {
+      "commit": "34f6b1ca7a9dc690aa5e9b2c56c670d14aaba5c2",
+      "run": 47060669890,
+      "conclusion": "success",
+      "image_audit": "success",
+      "new_registry_publication": "skipped"
+    },
+    "api": {
+      "commit": "5acb19cfba5c938fbb6ac7e292696d18997b2f3f",
+      "run": 47060680600,
+      "conclusion": "success",
+      "mongodb": "success",
+      "image_audit": "success",
+      "properties_run": 47060680582,
+      "properties_conclusion": "success",
+      "new_registry_publication": "skipped"
+    }
+  }
+}

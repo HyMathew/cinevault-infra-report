@@ -1,0 +1,402 @@
+# Frozen signed university demonstration profile; app replicas default to zero.
+# External volumes, secrets and config must be provisioned independently.
+version: '3.8'
+services:
+  mongo:
+    image: cinevault-mongo-local:stage-115af2741a50
+    user: 999:999
+    read_only: true
+    cap_drop:
+    - ALL
+    entrypoint:
+    - mongod
+    command:
+    - --bind_ip_all
+    - --dbpath
+    - /data/db
+    - --replSet
+    - cv-demo-rs
+    - --auth
+    - --keyFile
+    - /run/secrets/replica_key
+    - --tlsMode
+    - requireTLS
+    - --tlsCertificateKeyFile
+    - /run/secrets/server_tls
+    - --tlsCAFile
+    - /run/secrets/mongo_ca
+    - --tlsAllowConnectionsWithoutCertificates
+    - --wiredTigerCacheSizeGB
+    - '0.256'
+    - --oplogSize
+    - '128'
+    environment:
+      HOME: /tmp
+      MONGOSH_DISABLE_TELEMETRY: '1'
+    secrets:
+    - source: mongo_server_tls
+      target: server_tls
+      uid: '999'
+      gid: '999'
+      mode: 256
+    - source: mongo_replica_key
+      target: replica_key
+      uid: '999'
+      gid: '999'
+      mode: 256
+    - source: mongo_ca
+      target: mongo_ca
+      uid: '999'
+      gid: '999'
+      mode: 256
+    volumes:
+    - mongo_data:/data/db
+    - type: tmpfs
+      target: /tmp
+      tmpfs:
+        size: 67108864
+    - type: tmpfs
+      target: /data/configdb
+      tmpfs:
+        size: 16777216
+    networks:
+      data:
+        aliases:
+        - mongo.cv-demo.internal
+    healthcheck:
+      test:
+      - CMD
+      - mongosh
+      - --norc
+      - --quiet
+      - --host
+      - localhost
+      - --tls
+      - --tlsCAFile
+      - /run/secrets/mongo_ca
+      - --eval
+      - 'quit(db.adminCommand({ping:1}).ok ? 0 : 1)'
+      interval: 30s
+      timeout: 10s
+      start_period: 45s
+      retries: 3
+    stop_grace_period: 30s
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+    deploy:
+      replicas: 1
+      endpoint_mode: dnsrr
+      placement:
+        constraints:
+        - node.labels.cinevault == api
+      resources:
+        limits:
+          cpus: '0.75'
+          memory: 768M
+        reservations:
+          memory: 384M
+      restart_policy:
+        condition: on-failure
+        delay: 5s
+        max_attempts: 3
+        window: 120s
+      update_config:
+        parallelism: 1
+        order: stop-first
+        monitor: 45s
+        failure_action: pause
+      labels:
+        cinevault.owner: cinevault-swarm-demo-delivery
+        cinevault.run: ${CINEVAULT_DEMO_RUN:?Unique owned demo run identifier required}
+  api:
+    image: ghcr.io/hymathew/cinevault-api@sha256:aae184379def29923301c5f1a831f88821be80c0d9863e28d99366e8c2c756cb
+    user: 10001:10001
+    read_only: true
+    cap_drop:
+    - ALL
+    environment:
+      ENTERPRISE_ENABLED: 'true'
+      STORAGE_BACKEND: mongodb
+      MONGODB_DATABASE: cinevault_demo
+      MONGODB_URI_FILE: /run/secrets/mongo_app_uri
+      REGISTRATION_ADMISSION_FILE: /data/registration-admission.json
+      METADATA_ENABLED: 'false'
+      METADATA_CACHE_FILE: /data/metadata-cache.json
+      AUTH_THROTTLE_KEY_FILE: /run/secrets/auth_throttle
+      CLIENT_CONTEXT_KEY_FILE: /run/secrets/client_context
+      CLIENT_CONTEXT_REQUIRED: 'true'
+    secrets:
+    - source: mongo_app_uri
+      target: mongo_app_uri
+      uid: '10001'
+      gid: '10001'
+      mode: 256
+    - source: mongo_ca
+      target: mongo_ca
+      uid: '10001'
+      gid: '10001'
+      mode: 256
+    - source: auth_throttle
+      target: auth_throttle
+      uid: '10001'
+      gid: '10001'
+      mode: 256
+    - source: client_context
+      target: client_context
+      uid: '10001'
+      gid: '10001'
+      mode: 256
+    volumes:
+    - api_sidecars:/data
+    - type: tmpfs
+      target: /tmp
+      tmpfs:
+        size: 67108864
+    networks:
+    - front
+    - data
+    stop_grace_period: 20s
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+    deploy:
+      replicas: ${CINEVAULT_DEMO_APP_REPLICAS:-0}
+      placement:
+        constraints:
+        - node.labels.cinevault == api
+      resources:
+        limits:
+          cpus: '0.75'
+          memory: 384M
+        reservations:
+          memory: 128M
+      restart_policy:
+        condition: on-failure
+        delay: 5s
+        max_attempts: 3
+        window: 120s
+      update_config:
+        parallelism: 1
+        order: stop-first
+        monitor: 45s
+        failure_action: pause
+      labels:
+        cinevault.owner: cinevault-swarm-demo-delivery
+        cinevault.run: ${CINEVAULT_DEMO_RUN:?Unique owned demo run identifier required}
+  web:
+    image: ghcr.io/hymathew/cinevault-web@sha256:314381ccbb8ac9b5b9c471c50f9adfa23d2b454e757794412ce0e5f0a2a649f9
+    user: 10001:10001
+    read_only: true
+    cap_drop:
+    - ALL
+    environment:
+      API_URL: http://api:8000
+      ENTERPRISE_ENABLED: 'true'
+      SECRET_KEY_FILE: /run/secrets/web_session
+      SECRET_KEY: ''
+      COOKIE_SECURE: 'true'
+      CLIENT_CONTEXT_KEY_FILE: /run/secrets/client_context
+      CINEVAULT_DEMO_MEDIA: /demo/demo-media.json
+    secrets:
+    - source: web_session
+      target: web_session
+      uid: '10001'
+      gid: '10001'
+      mode: 256
+    - source: client_context
+      target: client_context
+      uid: '10001'
+      gid: '10001'
+      mode: 256
+    volumes:
+    - type: tmpfs
+      target: /tmp
+      tmpfs:
+        size: 67108864
+    - demo_media:/demo:ro
+    networks:
+    - front
+    - edge
+    stop_grace_period: 20s
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+    deploy:
+      replicas: ${CINEVAULT_DEMO_APP_REPLICAS:-0}
+      placement:
+        constraints:
+        - node.labels.cinevault == web
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 256M
+        reservations:
+          memory: 64M
+      restart_policy:
+        condition: on-failure
+        delay: 5s
+        max_attempts: 3
+        window: 120s
+      update_config:
+        parallelism: 1
+        order: stop-first
+        monitor: 45s
+        failure_action: pause
+      labels:
+        cinevault.owner: cinevault-swarm-demo-delivery
+        cinevault.run: ${CINEVAULT_DEMO_RUN:?Unique owned demo run identifier required}
+  https:
+    image: cinevault-caddy-local:staging-679806f
+    user: 10001:10001
+    read_only: true
+    cap_drop:
+    - ALL
+    entrypoint:
+    - caddy
+    command:
+    - run
+    - --config
+    - /etc/caddy/Caddyfile
+    - --adapter
+    - caddyfile
+    environment:
+      HOME: /tmp
+      XDG_CONFIG_HOME: /tmp/config
+      XDG_DATA_HOME: /tmp/data
+    configs:
+    - source: https_config
+      target: /etc/caddy/Caddyfile
+      uid: '10001'
+      gid: '10001'
+      mode: 292
+    secrets:
+    - source: https_cert
+      target: https_cert
+      uid: '10001'
+      gid: '10001'
+      mode: 256
+    - source: https_key
+      target: https_key
+      uid: '10001'
+      gid: '10001'
+      mode: 256
+    volumes:
+    - type: tmpfs
+      target: /tmp
+      tmpfs:
+        size: 16777216
+    networks:
+    - edge
+    - entry
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+    deploy:
+      replicas: ${CINEVAULT_DEMO_APP_REPLICAS:-0}
+      placement:
+        constraints:
+        - node.labels.cinevault == web
+      resources:
+        limits:
+          cpus: '0.25'
+          memory: 128M
+        reservations:
+          memory: 32M
+      restart_policy:
+        condition: on-failure
+        delay: 5s
+        max_attempts: 3
+        window: 120s
+      update_config:
+        parallelism: 1
+        order: stop-first
+        monitor: 45s
+        failure_action: pause
+      labels:
+        cinevault.owner: cinevault-swarm-demo-delivery
+        cinevault.run: ${CINEVAULT_DEMO_RUN:?Unique owned demo run identifier required}
+volumes:
+  mongo_data:
+    external: true
+    name: cvdemo_mongo_data_v1
+  api_sidecars:
+    external: true
+    name: cvdemo_api_sidecars_v1
+  demo_media:
+    external: true
+    name: cvdemo_media_v1
+secrets:
+  mongo_server_tls:
+    external: true
+    name: cvdemo_mongo_server_tls_v1
+  mongo_replica_key:
+    external: true
+    name: cvdemo_mongo_replica_key_v1
+  mongo_ca:
+    external: true
+    name: cvdemo_mongo_ca_v1
+  mongo_app_uri:
+    external: true
+    name: cvdemo_mongo_app_uri_v1
+  auth_throttle:
+    external: true
+    name: cvdemo_auth_throttle_v1
+  web_session:
+    external: true
+    name: cvdemo_web_session_v1
+  client_context:
+    external: true
+    name: cvdemo_client_context_v1
+  https_cert:
+    external: true
+    name: cvdemo_https_cert_v1
+  https_key:
+    external: true
+    name: cvdemo_https_key_v1
+networks:
+  front:
+    driver: overlay
+    driver_opts:
+      encrypted: ''
+    internal: true
+    labels:
+      cinevault.owner: cinevault-swarm-demo-delivery
+      cinevault.run: ${CINEVAULT_DEMO_RUN:?Unique owned demo run identifier required}
+  data:
+    driver: overlay
+    driver_opts:
+      encrypted: ''
+    internal: true
+    attachable: true
+    labels:
+      cinevault.owner: cinevault-swarm-demo-delivery
+      cinevault.run: ${CINEVAULT_DEMO_RUN:?Unique owned demo run identifier required}
+  edge:
+    driver: overlay
+    driver_opts:
+      encrypted: ''
+    internal: true
+    labels:
+      cinevault.owner: cinevault-swarm-demo-delivery
+      cinevault.run: ${CINEVAULT_DEMO_RUN:?Unique owned demo run identifier required}
+  entry:
+    driver: overlay
+    driver_opts:
+      encrypted: ''
+    internal: false
+    labels:
+      cinevault.owner: cinevault-swarm-demo-delivery
+      cinevault.run: ${CINEVAULT_DEMO_RUN:?Unique owned demo run identifier required}
+configs:
+  https_config:
+    external: true
+    name: cvdemo_https_config_v1

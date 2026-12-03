@@ -12,6 +12,9 @@ Retrouvez les trois dépôts, les exercices A, B et C et les preuves d’exécut
 
 ## Accès de démonstration RemoteLabz (conditionnel)
 
+**Candidat universitaire cvdemo (3 décembre)** : la démonstration durable du candidat signé fonctionne via OpenVPN sur HTTPS 8443, distinctement de v1. Les 62 œuvres et 70 exemplaires proviennent du fonds de démonstration ; la sauvegarde chiffrée a été restaurée sur une instance indépendante. L'adresse privée, la CA et les comptes sont transmis hors Git à l'évaluateur autorisé. [Guide de démonstration](demonstration-remotelabz.md) · [preuve](../evidence/public/university-persistent-demo-20261203.json).
+
+
 La stack stable Enterprise v1 publie l’interface Web en HTTP sur le port `8080` du nœud qui héberge le service. Depuis un poste raccordé au laboratoire par OpenVPN, `/health`, l’accueil et le catalogue ont répondu HTTP 200 sur VM1 le 1er décembre. Le port du second worker n’a pas répondu. L’API et le stockage restent sur le réseau interne. [Manifest Swarm](../stack.enterprise.yaml) · [Sonde de consultation via OpenVPN](../evidence/public/remotelabz-openvpn-web-20261201.json)
 
 L’accès depuis le poste évaluateur dépend de ses droits et de son routage OpenVPN. La consultation du catalogue et des fiches fonctionne anonymement. Les parcours authentifiés se rejouent avec des comptes de démonstration sur une instance isolée. La procédure Compose ci-dessous permet de vérifier les deux profils JSON depuis la boucle locale si le laboratoire est injoignable.
@@ -27,7 +30,7 @@ L’accès depuis le poste évaluateur dépend de ses droits et de son routage O
 ### Conditions distinctes pour le candidat Enterprise 2.1 / Signature
 
 - Le laboratoire sert la référence historique v1.0.0. Les preuves datées des clones propres, du corpus académique, du navigateur et des composants MongoDB/Caddy portent sur les révisions citées dans ces dossiers. [Qualification 2.1](quality/ENTERPRISE_21_QUALIFICATION.md) · [Profils de déploiement](deployment-profiles.md)
-- **Candidat universitaire qualifié en staging isolé (2 décembre)** : Web `049fae6` et API `e2c22dd` publiés par digest et attestés par Sigstore ; RT0705 A/B/C réussi sur leurs images. Le [reçu public](../evidence/public/university-delivery-qualification-20261202.json) lie les preuves au tuple infra `8803d57`, y compris MongoDB + HTTPS sur les trois VM, nettoyage confirmé. Le service durable candidat n'est pas déployé par cet essai. OpenVPN et revue artistique restent à vérifier séparément.
+- **Candidat universitaire qualifié en staging isolé (2 décembre)** : Web `049fae6` et API `e2c22dd` publiés par digest et attestés par Sigstore ; RT0705 A/B/C réussi sur leurs images. Le [reçu public](../evidence/public/university-delivery-qualification-20261202.json) lie les preuves au tuple infra `8803d57`, y compris MongoDB + HTTPS sur les trois VM, nettoyage confirmé. Cet essai était temporaire ; la [démonstration durable ultérieure](demonstration-remotelabz.md) a été vérifiée depuis le poste opérateur. L'accès évaluateur et la revue artistique restent distincts.
 - **Exécution encore à mener sur RemoteLabz** : fixation du budget disque définitif après chargement des images signées sur les trois VM, déploiement intégré de [stack.mongodb-staging.yaml](../stack.mongodb-staging.yaml) et de sa variante HTTPS privée ([stack.mongodb-staging.https.yaml](../stack.mongodb-staging.https.yaml)), puis rejeu complet des contrôles runtime et de la supervision.
 
 ## Démonstration locale reproductible

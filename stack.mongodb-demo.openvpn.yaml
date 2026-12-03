@@ -1,0 +1,9 @@
+# Apply only after private readiness, ownership and actual OpenVPN source validation.
+version: '3.8'
+services:
+  https:
+    ports:
+    - target: 8443
+      published: 8443
+      protocol: tcp
+      mode: host

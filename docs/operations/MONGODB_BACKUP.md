@@ -6,6 +6,8 @@ Le schéma de l’API `76045b4` a été requalifié sur Windows avec MongoDB 8.0
 
 Sous Linux, réinstaller les outils depuis le verrou actualisé du 2 décembre (build PIE avec `-buildid=`). Les anciens binaires Linux ne correspondent plus au verrou ; les archives de données créées restent compatibles.
 
+La démonstration persistante cvdemo a fait l’objet d’une sauvegarde chiffrée sur VM2, vérifiée hors VM puis restaurée avec succès dans une instance indépendante le 3 décembre. [Preuve et limites](../../evidence/public/university-persistent-demo-20261203.json).
+
 ## Conditions obligatoires
 
 - Hôte opérateur autorisé, Windows x64 avec Windows PowerShell système ou Ubuntu 24.04 x64, avec Python 3.11 à 3.14. Utiliser `age` 1.3.2 officiel (verrouillé dans [upstream.lock.json](../../tools/mongodb_backup/upstream.lock.json)) et la variante opérateur compilée depuis les sources officielles `mongodb/mongo-tools` `100.20.1-cinevault.1` (verrouillée dans [operator-build.lock.json](../../tools/mongodb_backup/operator-build.lock.json), **pas** des binaires officiels MongoDB) pour le dump et le restore. Les binaires historiques `100.20.0` ne sont plus installés ni exécutés ; leurs archives existantes restent lisibles en vérification, rotation et restauration. Les versions serveur prises en charge sont MongoDB 8.0.34 et 8.0.38. Une archive 8.0.34 peut être restaurée sur l'une ou l'autre version. Une archive 8.0.38 exige une cible 8.0.38. Voir les [notices et limites d'audit](../../tools/mongodb_backup/THIRD_PARTY.md).

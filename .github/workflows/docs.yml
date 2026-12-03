@@ -47,7 +47,7 @@ jobs:
         run: |
           docker --version
           docker compose version --short
-          python -B -m pytest -q -W error tests/test_compose_layout.py tests/test_staging_https_layout.py
+          python -B -m pytest -q -W error tests/test_compose_layout.py tests/test_staging_https_layout.py tests/test_demo_deployment_layout.py
       - name: Keep compiled report and receipt
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

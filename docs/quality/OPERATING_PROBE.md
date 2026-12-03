@@ -303,7 +303,9 @@ portable CI qualifient les contrats hors ligne. La sonde attend les reçus natif
 d’une sauvegarde et d’une restauration.
 Le dernier exercice de restauration peut porter sur un autre chiffré que la
 sauvegarde récente. Le contrôle porte sur les métadonnées des deux reçus.
-L’essai a été exécuté manuellement. La validation intégrée sur le staging
-reste ouverte pour la sonde périodique, les endpoints réels via SSH/TLS,
-le stockage de sauvegarde hors VM et le canal d’alerte.
+L’essai historique de novembre a été exécuté manuellement ; voir la qualification ultérieure de la démonstration persistante ci-dessous.
 [État de qualification Enterprise 2.1](ENTERPRISE_21_QUALIFICATION.md).
+
+## Démonstration persistante cvdemo · 3 décembre 2026
+
+Le poste opérateur exécute une sonde privée planifiée toutes les 30 minutes, en session interactive limitée, sans réveiller le PC ni émettre de notification externe. La première exécution du planificateur a réussi : HTTPS avec CA vérifiée pour Web et catalogue, santé API via SSH sur le réseau interne, empreinte et fraîcheur de la copie chiffrée hors VM et reçu de restauration indépendante. Le certificat HTTPS observé expire le 24 décembre 2026. La planification est bornée à la période universitaire ; en l'absence de VPN, elle ne permet pas d'inférer une panne serveur. Il n'y a pas de garantie de supervision autonome 24/7 ni de création automatique de backup quotidien ; une copie de plus de 24 h est signalée comme ancienne. [Reçu de la démonstration](../../evidence/public/university-persistent-demo-20261203.json) · [Accès et déploiement](../demonstration-remotelabz.md).
