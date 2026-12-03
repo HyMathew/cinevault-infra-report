@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "fixture": true,
+  "role": "web",
+  "interface": "ens3",
+  "node_ipv4": "192.0.2.2/28",
+  "peers_ipv4": {"data": "192.0.2.3", "manager": "192.0.2.4"},
+  "ssh_sources_v4": ["198.51.100.10/32"],
+  "legacy_web_sources_v4": ["198.51.100.11/32"],
+  "demo_https_sources_v4": ["203.0.113.32/27"]
+}

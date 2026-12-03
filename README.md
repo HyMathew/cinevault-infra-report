@@ -110,3 +110,7 @@ La [qualification du candidat Enterprise 2.1](docs/quality/ENTERPRISE_21_QUALIFI
 - [Rapport scientifique PDF](report/RT0705_CineVault_Mathieu_Kuhnapfel.pdf) et [sources éditables et reconstruction](report/README.md)
 - [Index des preuves publiques et privées](evidence/README.md)
 - [Audit indépendant des 24 critères et réserves](docs/audit-final.md)
+
+### Défense réseau du laboratoire
+
+La [politique de pare-feu hôte RemoteLabz](docs/firewall-remotelabz.md) décrit les flux par rôle, les profils d’exemple, les contrôles de déploiement et le retour arrière. Le statut de qualification figure dans le guide.

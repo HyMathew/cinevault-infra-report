@@ -1,0 +1,17 @@
+[Unit]
+Description=CineVault confirmed host firewall
+After=network-online.target docker.service
+Requires=docker.service
+PartOf=docker.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/python3 -E -s -B /usr/local/libexec/cinevault-host-firewall.py persist
+NoNewPrivileges=yes
+ProtectHome=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/cinevault-firewall /run
+
+[Install]
+WantedBy=docker.service

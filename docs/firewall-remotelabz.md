@@ -1,0 +1,60 @@
+# Pare-feu hôte RemoteLabz
+
+## Déploiement et état des preuves
+
+Candidat de durcissement pour trois VM Swarm. Le relevé du 3 décembre a observé iptables 1.8.10 sur nf_tables, UFW inactif, INPUT permissif, un saut Docker vers DOCKER-USER dans chaque famille et les six services historiques et de démonstration actifs. Deux requêtes depuis OpenVPN ont renvoyé HTTP 200 sur VM1. Chacune a augmenté le compteur DNAT correspondant, et la requête sur 8443 a validé TLS 1.3. Les paramètres réels restent dans le dossier opérateur.
+
+| Hôte | Rôle | Flux entrants depuis l’interface hôte |
+| --- | --- | --- |
+| VM1 | Worker Web, v1 et proxy cvdemo | TCP 22 depuis les postes d’administration, TCP 8080 depuis les clients v1 validés, TCP 8443 depuis les clients OpenVPN validés. |
+| VM2 | Worker API et MongoDB | TCP 22 depuis les postes d’administration. Les ports 8000 et 27017 restent dans les overlays. |
+| VM3 | Manager Swarm, Leader et Drain | TCP 22 depuis les postes d’administration. TCP 2377 depuis les deux workers. |
+| Trois VM | Underlay IPv4 commun | TCP et UDP 7946, UDP 4789 et ESP entre les deux pairs IPv4 exacts de chaque VM. Retour de connexions et ICMP utile. |
+| Trois VM | IPv6 de lien | ICMPv6 d’erreur et découverte de voisins sur le lien. Les nouvelles connexions d’administration et applicatives entrantes sont refusées en IPv6. |
+
+Le DNS local, les sorties DNS/NTP et les réponses associées suivent le chemin déjà observé. Confirmer les dépendances entrantes de la plateforme avant l’application. La politique refuse une IPv6 hôte routable ou une route IPv6 de sortie non prévue, au lieu de deviner sa configuration.
+
+```mermaid
+flowchart LR
+  OP["Poste OpenVPN"] -->|"22 et publications autorisées"| WEB["VM1 · Worker Web"]
+  OP -->|"22"| DATA["VM2 · Worker API et données"]
+  OP -->|"22"| MGR["VM3 · Manager"]
+  WEB -->|"2377 TCP"| MGR
+  DATA -->|"2377 TCP"| MGR
+  WEB <-->|"Overlay interne chiffré, HTTP JSON"| DATA
+  DATA -->|"TLS interne"| MONGO["MongoDB · volume privé"]
+  WEB <-->|"7946 TCP UDP, 4789 UDP, ESP"| MGR
+  DATA <-->|"7946 TCP UDP, 4789 UDP, ESP"| MGR
+```
+
+VM1 suit deux chemins. Les sockets hôte (dont docker-proxy) sont couvertes par CVF-INPUT. Les connexions DNAT de cette interface traversent DOCKER-USER, où CVF-PUBLISHED vérifie l’adresse et le port originaux avant de rendre la décision à Docker. Les chaînes et politiques Docker restent sous le contrôle du moteur. Le réseau ingress système existe sans publication de service en routing mesh dans l’inventaire. Les cinq overlays applicatifs annoncent le chiffrement. [Ordre des chaînes Docker](https://docs.docker.com/engine/network/firewall-iptables/#match-the-original-ip-and-ports-for-requests) · [Flux Swarm](https://docs.docker.com/engine/swarm/swarm-tutorial/).
+
+## Compiler et vérifier hors VM
+
+Les profils inclus utilisent des réseaux de documentation. Le runner refuse leur application. Le fichier privé du nœud contient les adresses constatées, des sources SSH exactes et des listes séparées pour v1 et cvdemo. La portée de l’API, de la base et des autres stacks se vérifie dans l’inventaire.
+
+```sh
+python3 -B scripts/host_firewall.py validate tools/host_firewall/web.example.json
+python3 -B scripts/host_firewall.py render tools/host_firewall/web.example.json --family 4
+python3 -B -m unittest discover -s tests -p test_host_firewall.py -v
+```
+
+Le test noyau a joué les trois rôles en IPv4 et IPv6 avec xtables sur nf_tables dans un espace réseau WSL jetable. Le test de syntaxe laisse la table intacte. L’application répétée garde un seul saut et reproduit la même table. Le retrait des deux chaînes restitue l’état des chaînes étrangères. Le timer systemd et les paquets en provenance d’une autre source VPN demandent encore une qualification d’exploitation.
+
+## Adoption contrôlée
+
+1. Confirmer la console indépendante sur chaque VM, une seconde connexion SSH par clé, le profil VPN évaluateur et le périmètre historique du port 8080. Documenter les sources autorisées et toute dépendance entrante de la plateforme. Observer trois nœuds prêts et les deux démonstrations en santé.
+2. Exercer le timer et une restauration après perte simulée de la session sur un banc distinct. Préparer les reçus privés et horodatés. Les champs `BEFORE_CHECKS` et `AFTER_CHECKS` du runner énumèrent les observations requises. Une case affirmative doit renvoyer à une observation réelle via `review_reference`.
+3. Installer le runner et son module sous `/usr/local/libexec` en fichiers root non modifiables par les autres utilisateurs. Créer `/etc/cinevault/firewall` et `/var/lib/cinevault-firewall` en 0700. Les JSON privés sont en 0600. Préparer la politique exacte, puis exécuter `audit` sur l’hôte. Le mode audit effectue `iptables-restore --test` dans les deux familles.
+4. Si tous les prérequis sont satisfaits, armer le changement sur un nœud avec `apply <profil.json> --approval <avant.json>`. Le runner sauvegarde les deux tables, journalise un identifiant propre et vérifie que le timer de retour est actif avant les écritures. L’activation de départ utilise une fenêtre de quatre minutes.
+5. Depuis un accès neuf, valider SSH, nœuds Swarm, overlays, v1, cvdemo HTTPS et absence d’exposition API/Mongo. Pour le refus réseau, utiliser une source réellement distincte et attribuer son résultat à l’augmentation du compteur de la règle correspondante. Un 403 Caddy, une connexion refusée par absence d’écoute et un DROP sont trois résultats différents. Confirmer la transaction avec `confirm <identifiant> --approval <apres.json>` après ces observations.
+6. Si un contrôle échoue, laisser le timer exécuter le retrait ou appeler `rollback <identifiant>` depuis la console. L’opération retire les chaînes et sauts de la seule transaction. Rejouer les tests avant tout essai suivant. Pour retirer une politique confirmée, utiliser `rollback <identifiant> --remove-confirmed` après validation opérateur.
+7. Installer et activer l’unité `cinevault-host-firewall.service` après confirmation. L’unité attend Docker et reconstruit uniquement les attaches qualifiées de la politique confirmée. Un redémarrage du démonstrateur pour preuve est hors de ce parcours.
+
+Pour un échec SSH, consulter la console, le timer et les compteurs d’INPUT. Pour une perte Web, examiner d’abord la santé du service, puis les compteurs INPUT et DOCKER-USER et le port original. Pour une rupture inter-nœuds, vérifier les deux pairs, les connexions établies, les trois ports Swarm et l’état XFRM sans lire de clé. Les snapshots complets restent privés.
+
+## Défense en profondeur
+
+Les preuves de [déploiement](demonstration-remotelabz.md), de [sauvegarde](operations/MONGODB_BACKUP.md) et de [contrôles ASVS](security/ASVS_MATRIX.md) couvrent TLS, identité, isolation, autorisation, CSRF, CSP et récupération dans leurs périmètres respectifs. Le filtrage hôte ajoute les restrictions par source et les refus mesurables au niveau transport. Les garanties des images attestées, SBOM, scans, contrôles applicatifs et sauvegardes restent liées à leurs reçus.
+
+**État** · Candidat validé hors VM. La mise en service attend la console de récupération, le rejeu du timer, les sources légitimes du port v1 et une preuve du profil évaluateur.
