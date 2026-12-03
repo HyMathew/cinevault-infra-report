@@ -26,11 +26,11 @@ jobs:
         run: |
           import hashlib, io, json, os, pathlib, stat, urllib.error, urllib.parse, urllib.request, zipfile
           REPO = 'HyMathew/cinevault-infra-report'
-          COMMIT = 'd62256b43f805c556ba98c3cb2302731240d26c5'
-          RUN = 45932683052
-          ARTIFACT = 15169146169
-          DIGEST = '0f5f3cb9151dff4bd7aca397720b02d6a8c443f9061c7245457ff2193a5477ee'
-          ARCHIVE_SIZE = 11087773
+          COMMIT = 'c4272e6d3a0f2f271b19980056e22fc1c38e7b9a'
+          RUN = 47056331225
+          ARTIFACT = 15695278606
+          DIGEST = 'c1a2fd826638ef0d0a271f51aa8af549db18ea7e0d9a3b059b57d5cc1130ae65'
+          ARCHIVE_SIZE = 12846141
           ROOT = f'https://api.github.com/repos/{REPO}/'
           headers = {'Authorization': 'Bearer ' + os.environ['GH_TOKEN'],
                      'Accept': 'application/vnd.github+json', 'User-Agent': 'CineVault-portal-promotion',
@@ -47,8 +47,9 @@ jobs:
           assert run['head_sha'] == COMMIT and run['head_branch'] == 'quality/cinevault-v2'
           assert run['path'] == '.github/workflows/documentation-portal.yml'
           assert run['status'] == 'completed' and run['conclusion'] == 'success'
+          assert run['run_attempt'] == 1
           a = api(f'actions/artifacts/{ARTIFACT}')
-          assert a['id'] == ARTIFACT and a['name'] == 'documentation-portal-ubuntu-24.04'
+          assert a['id'] == ARTIFACT and a['name'] == 'documentation-portal-ubuntu-24.04-attempt-1'
           assert not a['expired'] and a['digest'] == 'sha256:' + DIGEST
           assert a['size_in_bytes'] == ARCHIVE_SIZE
           assert a['workflow_run']['id'] == RUN and a['workflow_run']['head_sha'] == COMMIT
@@ -80,16 +81,16 @@ jobs:
               assert receipt['source_commit'] == COMMIT
               assert receipt['source_clean'] and receipt['tooling_clean']
               assert receipt['base'] == '/cinevault-infra-report'
-              assert receipt['checks']['passed'] and receipt['checks']['htmlPages'] == 60
-              assert receipt['checks']['checkedLinks'] == 6221 and not receipt['checks']['errors']
+              assert receipt['checks']['passed'] and receipt['checks']['htmlPages'] == 74
+              assert receipt['checks']['checkedLinks'] == 8891 and not receipt['checks']['errors']
               repro = json.loads(z.read('.cache/reproducibility.json'))
-              assert repro['passed'] and repro['builds'] == 2 and len(repro['files']) == 483
+              assert repro['passed'] and repro['builds'] == 2 and len(repro['files']) == 579
               dist = {n[5:]: z.read(n) for n in names if n.startswith('dist/') and not n.endswith('/')}
               assert set(dist) == {f['path'] for f in repro['files']}
               assert all(hashlib.sha256(dist[f['path']]).hexdigest() == f['sha256'] for f in repro['files'])
               browser = json.loads(z.read('.cache/browser-report/receipt.json'))
               assert browser['build_receipt'] == receipt and browser['passed']
-              assert len(browser['checks']) == 213 and all(c['passed'] for c in browser['checks'])
+              assert len(browser['checks']) == 255 and all(c['passed'] for c in browser['checks'])
               assert not browser['page_errors'] and browser['owned_server_stopped']
               pdf = dist['sources/report/enterprise-2.1/RT0705_CineVault_Mathieu_Kuhnapfel.pdf']
               assert hashlib.sha256(pdf).hexdigest() == '8c70cd4b392e9b79d70ff8a1a4b90f10cb674742faf4c11cfe94e43ea17eed5a'
@@ -126,7 +127,7 @@ jobs:
               assert hashlib.sha256(dist['sources/scripts/supervise_operational_health.py']).hexdigest() == '9857111ac5bfe71081e5ee03aeb8627ee2cc259d6d776c2803ea68fda83e01c7'
               assert hashlib.sha256(dist['sources/evidence/public/operational-watch-cross-host-20261126.json']).hexdigest() == 'dbf82ae67d2099edf6bd3b3997bf4e3be69061bcf5e246b00bee9f58dfc4b05c'
               assert hashlib.sha256(dist['sources/evidence/public/staging-image-pair-preflight-20261126.json']).hexdigest() == '5ac637c4d0d69e5a0d54bf37bbadf1e147e767d53b2d92c8cb374451efe96e22'
-              assert hashlib.sha256(dist['sources/scripts/check_staging_image_pair.py']).hexdigest() == '181ea8358d64ea9430e80bdafd7afb8284255bd7bd50ebf6f0a6d844027acf7b'
+              assert hashlib.sha256(dist['sources/scripts/check_staging_image_pair.py']).hexdigest() == 'c74f827b58f4ecf1efca6fa4f762c9e9ab42311fd65c50f07c2e94d6b027aa7b'
               assert hashlib.sha256(dist['sources/evidence/public/exact-candidate-acceptance-20261126.json']).hexdigest() == 'c1448be5a8a6040afb0169eed45043404eb1e18b5067f73fd25084e517e3b33b'
               assert hashlib.sha256(dist['sources/evidence/public/mobile-poster-qualification-20261126.json']).hexdigest() == '7be14a24d975e77b97ba0dab17004b259999254671d124c0431c3fb19a045068'
               assert hashlib.sha256(dist['sources/evidence/public/recovery-full-capacity-20261127.json']).hexdigest() == '837be6b69dcf5f8b1a19e16407fb36efceada38d7edcc163ec937b06985317c2'
@@ -144,15 +145,19 @@ jobs:
               assert hashlib.sha256(dist['sources/evidence/public/application-image-cross-environment-20261125.json']).hexdigest() == '798ed363c53dc9b93bbf35c55cfdde5c273b2e05be0c7ad3f7cdb52fff88fd63'
               assert hashlib.sha256(dist['sources/evidence/public/swarm-rollback-data-20261125.json']).hexdigest() == '3776cacf2312af16a339cadd6be4b7b19219ab7897dbbe38c4010713bed3e3e3'
               assert hashlib.sha256(dist['sources/evidence/public/swarm-mongodb-overlay-tls-20261125.json']).hexdigest() == '5e34d9b366f3292a2b449fb9ea20679cac29fcd84b02713d7cb126029ea4b896'
+              assert hashlib.sha256(dist['sources/evidence/public/delivery-atlas-vault-local-20261202.json']).hexdigest() == '9b77fbaf71e707aab2ca7a30593e46ffc4cc4c9907e123f29f4e4622e3a62798'
+              assert hashlib.sha256(dist['sources/evidence/public/mongodb-schema41-ubuntu-container-20261202.json']).hexdigest() == '3013d3df655a2c328d1bccbd1530c957892e727414a11958e84249c0d47e0db7'
+              assert hashlib.sha256(dist['sources/evidence/public/mongodb-operator-linux-reproducibility-20261202.json']).hexdigest() == 'b56d0bf2b3096dfc3b77aa4156acccc789d756173b4e0da9753a0477fde3176b'
+              assert hashlib.sha256(dist['sources/evidence/public/university-delivery-qualification-20261202.json']).hexdigest() == 'f24eed76ffab57d99f079445d7639e2b9d6ecc23380cdb2c7d10cc480545ecde'
               home = dist['index.html'].decode('utf-8')
-              assert 'en préparation' in home and 'pas une validation finale' in home
+              assert 'Candidat universitaire' in home and 'Acceptation artistique' in home
               target = pathlib.Path('qualified-site')
               target.mkdir(exist_ok=False)
               for name, content in dist.items():
                   dest = target.joinpath(*pathlib.PurePosixPath(name).parts)
                   dest.parent.mkdir(parents=True, exist_ok=True)
                   dest.write_bytes(content)
-          print('Verified qualified candidate: 483 exact dist files; 60 HTML; 213 retained browser checks.')
+          print('Verified qualified candidate: 579 exact dist files; 74 HTML; 255 retained browser checks.')
       - name: Package exact public files including linked dot-directory sources
         shell: bash
         run: |
@@ -161,7 +166,7 @@ jobs:
           import os, pathlib, tarfile
           with tarfile.open(pathlib.Path(os.environ['RUNNER_TEMP']) / 'artifact.tar') as t:
               files = [m for m in t.getmembers() if m.isfile()]
-              assert len(files) == 482
+              assert len(files) == 578
               assert all(m.isfile() or m.isdir() for m in t.getmembers())
               assert './sources/.github/workflows/browser-pair.yml' in t.getnames()
               assert './sources/.agents/skills/anti-slop-cinevault/LICENSE' in t.getnames()
