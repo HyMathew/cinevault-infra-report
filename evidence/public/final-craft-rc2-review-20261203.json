@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "status": "RC2_REVIEW_IN_PROGRESS",
+  "status": "READY_FOR_USER_REVIEW",
   "sources": {
-    "web": "dfb0dfc942263dd5622df529c8bcfcb87e35c880",
-    "api": "d0b88351635d8d4f7929b57f06e2fb5e771e9493",
+    "web": "4868075ec2999e977e6be06e5e837dda75990e00",
+    "api": "5208001a2f2169e394828481d640fc03e823f68c",
     "api_runtime": "e2c22dd24148ac38a3646e64b9fc35ee8b958ad2",
     "infra_runtime": "6af8689071500adbffcd401a4ec4648767ce5038"
   },
@@ -100,7 +100,25 @@
     "timed_rollback_local": true,
     "persistence_local": true,
     "actual_console_login_verified": false,
-    "real_peer_denial_after_activation": false
+    "rehearsal_on_remote_vms": {
+      "candidate_commit": "6af8689071500adbffcd401a4ec4648767ce5038",
+      "rollback_receipt": "final-craft-network-rollback-20261203.json",
+      "rollback_receipt_sha256": "881c2739043d67fe5dd5bd34b4b23d0889b97581cd47b4944a055f06b1e8790b",
+      "ipv4_drop_tests": 5,
+      "ipv6_drop_tests": 3,
+      "swarm_services_ready_after_rollback": true
+    },
+    "recovery_and_activation": {
+      "host_firewall_active": false,
+      "persistence_enabled": false,
+      "privileged_command_local_tty_verified": [
+        "vm2",
+        "vm3"
+      ],
+      "independent_visual_recovery_verified": false,
+      "independent_evaluator_vpn_verified": false,
+      "activation_status": "WAITING_FOR_VERIFIED_OUT_OF_BAND_CONSOLE"
+    }
   },
   "frontend": {
     "captures": 29,
@@ -117,11 +135,47 @@
     },
     "reflow_cases": 36,
     "script_errors": 0,
-    "local_browser": "158.0.8127.37"
+    "local_browser": "158.0.8127.37",
+    "secondary_controls_observed_commit": "dfb0dfc942263dd5622df529c8bcfcb87e35c880",
+    "vault_followup": {
+      "observed_commit": "4868075ec2999e977e6be06e5e837dda75990e00",
+      "browser": "Firefox 157.0",
+      "checks": [
+        {
+          "width": 390,
+          "forced_colors": "none",
+          "reduced_motion": true,
+          "edition_case_escape_restores_focus": true,
+          "personal_case_escape_restores_focus": true,
+          "withdrawal_closed_without_post_and_entry_retained": true
+        },
+        {
+          "width": 1440,
+          "forced_colors": "active",
+          "reduced_motion": true,
+          "edition_case_escape_restores_focus": true,
+          "personal_case_escape_restores_focus": true,
+          "withdrawal_closed_without_post_and_entry_retained": true,
+          "selected_face_underlined_while_unfocused": true
+        }
+      ],
+      "page_errors": 0
+    }
   },
   "preservation": {
     "rc1_deployment": "PRESERVED",
     "artist_acceptance": false,
     "rc2_published": false
+  },
+  "qualification": {
+    "web_ci": "https://github.com/HyMathew/cinevault-web/actions/runs/47130508381",
+    "web_image_manifest": "sha256:522070462199b0e6518a80dd3af79b903138aba3890024859b957a982edae765",
+    "web_image_published": false,
+    "signed_api_image_manifest": "sha256:aae184379def29923301c5f1a831f88821be80c0d9863e28d99366e8c2c756cb",
+    "rt0705_abc_on_exact_images": true,
+    "json_persists_after_api_recreation": true,
+    "local_tls": "TLSv1.3",
+    "local_mongodb_collections": 12,
+    "local_mongodb_indexes": 41
   }
 }

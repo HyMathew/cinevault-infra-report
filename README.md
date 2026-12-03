@@ -10,6 +10,8 @@ Le [portail documentaire candidat](https://hymathew.github.io/cinevault-infra-re
 
 *Capture de la démonstration HTTPS : visuel de Charge, Blender Studio, CC BY 4.0 ; [crédits et autres captures](evidence/public/cvdemo-render-20261203/README.md).*
 
+**Final Craft RC2 · en revue artistique.** Le Web `4868075` a passé la CI, les exercices RT0705 A/B/C et les contrôles MongoDB/HTTPS sur la paire d’images exacte. RC1 reste la démonstration RemoteLabz. Le candidat pare-feu a été retiré après le rejeu sur les trois VM. [Web RC2](https://github.com/HyMathew/cinevault-web/tree/4868075ec2999e977e6be06e5e837dda75990e00) · [Reçu de revue](evidence/public/final-craft-rc2-review-20261203.json) · [Guide du pare-feu](docs/firewall-remotelabz.md).
+
 ## Chemins de lecture et preuves exactes
 
 - **Profil académique JSON (RT0705)** : démarrer le socle pédagogique local ([compose.yaml](compose.yaml), [guide d’évaluation RT0705](docs/evaluation-rt0705.md), [démarrage local](docs/deploiement.md)) et recouper les preuves dans [traçabilité RT0705](docs/requirements/TRACEABILITY.md), [preuves pédagogiques](docs/pedagogical-validation.md) et le rejeu local A/B/C du 2 décembre ([screening-convergence-local-20261202.json](evidence/public/screening-convergence-local-20261202.json)).
