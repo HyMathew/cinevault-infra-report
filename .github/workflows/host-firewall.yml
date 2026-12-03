@@ -1,0 +1,34 @@
+name: Host firewall policy
+on:
+  push:
+    paths:
+      - 'scripts/host_firewall*.py'
+      - 'tests/test_host_firewall.py'
+      - 'tools/host_firewall/**'
+      - '.github/workflows/host-firewall.yml'
+  pull_request:
+    paths:
+      - 'scripts/host_firewall*.py'
+      - 'tests/test_host_firewall.py'
+      - 'tools/host_firewall/**'
+      - '.github/workflows/host-firewall.yml'
+permissions:
+  contents: read
+jobs:
+  policy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 -B -m unittest discover -s tests -p test_host_firewall.py -v
+      - name: Validate all offline fixture plans
+        run: |
+          set -eu
+          for role in web data manager; do
+            python3 -B scripts/host_firewall.py validate "tools/host_firewall/$role.example.json"
+            for family in 4 6; do
+              python3 -B scripts/host_firewall.py render "tools/host_firewall/$role.example.json" --family "$family" > /dev/null
+            done
+          done

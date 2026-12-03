@@ -1,0 +1,61 @@
+{
+  "timed_rollback": {
+    "passed": true,
+    "timer_survived_arming_session": true,
+    "ipv4_and_ipv6_owned_chains_removed": true,
+    "foreign_rules_preserved_in_both_families": true,
+    "outer_iptables_tables_unchanged": true,
+    "scope": "Real systemd timer invoking the exact committed rollback module in a local PrivateNetwork namespace. Fixture activation and state staging through the exact renderer; no execution of production apply or changes to RemoteLabz.",
+    "infra_commit": "521ba4e79e0805c1c396301707bcf6c81cd7d2a0",
+    "observed_utc": "2026-12-03T09:57:33.946934+00:00",
+    "tested_blobs_sha256": {
+      "host_firewall.py": "785b7fb079b08b25fe158a2ad55d6e608eb7a2714affab8491572b7f968f11fb",
+      "host_firewall_policy.py": "a1b1a804054ccf080abf885d74896a7ab08f5552f45a2cb83f78c794973c9e7d",
+      "web.example.json": "f1ba041c1b1fc75320c0b2c81dd64c5100d478a6311396cef136dd0d1d4e7cc1"
+    }
+  },
+  "tcp_policy": {
+    "passed": true,
+    "kernel_flow_pairs": [
+      {
+        "path": "CVF-INPUT",
+        "port": 22,
+        "approved_tcp_receives_marker": true,
+        "second_source_times_out": true,
+        "drop_counter_increase": 1
+      },
+      {
+        "path": "CVF-INPUT",
+        "port": 8080,
+        "approved_tcp_receives_marker": true,
+        "second_source_times_out": true,
+        "drop_counter_increase": 1
+      },
+      {
+        "path": "CVF-INPUT",
+        "port": 8443,
+        "approved_tcp_receives_marker": true,
+        "second_source_times_out": true,
+        "drop_counter_increase": 1
+      },
+      {
+        "path": "CVF-PUBLISHED",
+        "port": 8080,
+        "approved_tcp_receives_marker": true,
+        "second_source_times_out": true,
+        "drop_counter_increase": 1
+      },
+      {
+        "path": "CVF-PUBLISHED",
+        "port": 8443,
+        "approved_tcp_receives_marker": true,
+        "second_source_times_out": true,
+        "drop_counter_increase": 1
+      }
+    ],
+    "outer_filter_tables_unchanged": true,
+    "infra_commit": "521ba4e79e0805c1c396301707bcf6c81cd7d2a0",
+    "observed_utc": "2026-12-03T09:58:52.752963+00:00",
+    "scope": "Actual IPv4 TCP in three disposable namespaces and five paired source/port cases. Test listeners emit a marker. SSL, Swarm and IPv6 transport remain separate."
+  }
+}
