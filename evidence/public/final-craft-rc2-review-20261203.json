@@ -1,0 +1,127 @@
+{
+  "schema": 1,
+  "status": "RC2_REVIEW_IN_PROGRESS",
+  "sources": {
+    "web": "dfb0dfc942263dd5622df529c8bcfcb87e35c880",
+    "api": "d0b88351635d8d4f7929b57f06e2fb5e771e9493",
+    "api_runtime": "e2c22dd24148ac38a3646e64b9fc35ee8b958ad2",
+    "infra_runtime": "6af8689071500adbffcd401a4ec4648767ce5038"
+  },
+  "network": {
+    "live_dryrun": "LIVE_KERNEL_DRYRUN_VERIFIED",
+    "nodes": [
+      {
+        "role": "web",
+        "ipv4_syntax": true,
+        "ipv6_syntax": true,
+        "ipv4_tables_unchanged": true,
+        "ipv6_tables_unchanged": true
+      },
+      {
+        "role": "data",
+        "ipv4_syntax": true,
+        "ipv6_syntax": true,
+        "ipv4_tables_unchanged": true,
+        "ipv6_tables_unchanged": true
+      },
+      {
+        "role": "manager",
+        "ipv4_syntax": true,
+        "ipv6_syntax": true,
+        "ipv4_tables_unchanged": true,
+        "ipv6_tables_unchanged": true
+      }
+    ],
+    "vpn_scope": "Operator confirmed existing VPN network for both Web publications; DHCP-compatible SSH uses key-only authentication",
+    "dual_ssh_sessions": [
+      {
+        "vm": 1,
+        "independent_authenticated_ssh_sessions": true
+      },
+      {
+        "vm": 2,
+        "independent_authenticated_ssh_sessions": true
+      },
+      {
+        "vm": 3,
+        "independent_authenticated_ssh_sessions": true
+      }
+    ],
+    "distinct_source_shared_underlay_before_firewall": [
+      {
+        "source": "vm2",
+        "target": "vm1",
+        "results": [
+          {
+            "port": 22,
+            "tcp_connected": true,
+            "source_is_expected_underlay": true,
+            "outside_authorized_vpn": true
+          },
+          {
+            "port": 8080,
+            "tcp_connected": true,
+            "source_is_expected_underlay": true,
+            "outside_authorized_vpn": true
+          },
+          {
+            "port": 8443,
+            "tcp_connected": true,
+            "source_is_expected_underlay": true,
+            "outside_authorized_vpn": true
+          }
+        ]
+      },
+      {
+        "source": "vm3",
+        "target": "vm2",
+        "results": [
+          {
+            "port": 22,
+            "tcp_connected": true,
+            "source_is_expected_underlay": true,
+            "outside_authorized_vpn": true
+          }
+        ]
+      },
+      {
+        "source": "vm2",
+        "target": "vm3",
+        "results": [
+          {
+            "port": 22,
+            "tcp_connected": true,
+            "source_is_expected_underlay": true,
+            "outside_authorized_vpn": true
+          }
+        ]
+      }
+    ],
+    "timed_rollback_local": true,
+    "persistence_local": true,
+    "actual_console_login_verified": false,
+    "real_peer_denial_after_activation": false
+  },
+  "frontend": {
+    "captures": 29,
+    "targeted_checks": {
+      "select_and_checkbox_keyboard_390": true,
+      "invalid_file_rejected_with_alert": true,
+      "select_and_checkbox_keyboard_1440": true,
+      "profile_real_success_notice": true,
+      "password_confirmation_error_no_password_echo": true,
+      "directory_real_pending_spinner": true,
+      "directory_real_role_change": true,
+      "forced_colors_select_keyboard_focus": true,
+      "transfer_disclosure_keyboard": true
+    },
+    "reflow_cases": 36,
+    "script_errors": 0,
+    "local_browser": "158.0.8127.37"
+  },
+  "preservation": {
+    "rc1_deployment": "PRESERVED",
+    "artist_acceptance": false,
+    "rc2_published": false
+  }
+}
