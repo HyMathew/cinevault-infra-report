@@ -25,9 +25,10 @@ class HostFirewallTests(unittest.TestCase):
         self.assertNotIn("--dport 27017", plan)
         self.assertNotIn("--dport 8000", plan)
         self.assertIn("-A CVF-INPUT -j DROP", plan)
+        self.assertNotIn("-j ACCEPT", plan)
         self.assertIn("-A CVF-PUBLISHED -j RETURN", plan)
         for _, peer in policy.peers:
-            self.assertIn(f"-s {peer} -p esp -j ACCEPT", plan)
+            self.assertIn(f"-s {peer} -p esp -j RETURN", plan)
 
     def test_swarm_control_manager_only_and_ipv6_link_controls(self):
         for role in firewall.ROLES:
@@ -57,6 +58,27 @@ class HostFirewallTests(unittest.TestCase):
         with self.assertRaises(firewall.PolicyError):
             firewall.inspected_ownership(external)
         self.assertEqual(firewall.remove(firewall.inspected_ownership(external, rollback=True)), "*filter\nCOMMIT\n")
+
+    def test_existing_docker_encryption_guard_keeps_its_drop_decision(self):
+        guard = ('-A INPUT -p udp -m policy --dir in --pol none -m udp --dport 4789 '
+                 '-m bpf --bytecode "7,32 0 0 4294963252,7 0 0 0,64 0 0 4,116 0 0 8,'
+                 '21 1 0 4096,6 0 0 0,6 0 0 4294967295" -j DROP')
+        baseline = ("*filter\n:INPUT ACCEPT [0:0]\n:DOCKER-USER - [0:0]\n"
+                    "-A FORWARD -j DOCKER-USER\n" + guard + "\nCOMMIT\n")
+        self.assertEqual(firewall.inspected_ownership(baseline), firewall.Ownership())
+        plan = firewall.render(firewall.load_policy(fixture()), 4)
+        self.assertIn("-I INPUT 1 -j CVF-INPUT", plan)
+        self.assertIn("--dports 7946,4789 -j RETURN", plan)
+        self.assertNotIn(guard, plan)
+        self.assertNotIn("-j ACCEPT", plan)
+        for unexpected in (
+            baseline.replace("-j DROP", "-j ACCEPT"),
+            baseline.replace("--dport 4789", "--dport 7946"),
+            baseline.replace(":INPUT ACCEPT", ":INPUT DROP"),
+        ):
+            with self.subTest(unexpected=unexpected):
+                with self.assertRaises(firewall.PolicyError):
+                    firewall.inspected_ownership(unexpected)
 
     def test_live_fixture_is_rejected_before_any_system_call(self):
         with patch.object(runner, "system") as system:

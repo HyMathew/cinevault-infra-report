@@ -14,6 +14,11 @@ HOOKS = (("INPUT", INPUT), ("DOCKER-USER", PUBLISHED))
 ROLES = frozenset({"web", "data", "manager"})
 REAL_RANGES = tuple(map(ipaddress.IPv4Network, ("10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16")))
 EXAMPLE_RANGES = tuple(map(ipaddress.IPv4Network, ("192.0.2.0/24", "198.51.100.0/24", "203.0.113.0/24")))
+DOCKER_OVERLAY_GUARD = re.compile(
+    r'-A INPUT -p udp -m policy --dir in --pol none -m udp --dport 4789 '
+    r'-m bpf --bytecode "7,32 0 0 4294963252,7 0 0 0,64 0 0 4,116 0 0 8,'
+    r'21 1 0 [0-9]{1,8},6 0 0 0,6 0 0 4294967295" -j DROP'
+)
 
 
 class PolicyError(ValueError):
@@ -113,27 +118,28 @@ def chain_rules(policy: Policy, family: int) -> list[str]:
     inp, fwd = INPUT, PUBLISHED
     established = "-m conntrack --ctstate RELATED,ESTABLISHED"
     incoming = f"-i {policy.interface}"
-    lines = [f"-A {inp} -i lo -j ACCEPT", f"-A {inp} {established} -j ACCEPT",
+    # Return allowed input to the host chain so Docker's encryption guards still run.
+    lines = [f"-A {inp} -i lo -j RETURN", f"-A {inp} {established} -j RETURN",
              f"-A {fwd} {established} -j RETURN"]
     if family == 4:
         local = f"{policy.node.ip}/32"
         host = f"{incoming} -d {local}"
         for icmp_type in (3, 11, 12):
-            lines.append(f"-A {inp} {incoming} -p icmp -m icmp --icmp-type {icmp_type} -j ACCEPT")
+            lines.append(f"-A {inp} {incoming} -p icmp -m icmp --icmp-type {icmp_type} -j RETURN")
         for source in sorted({*policy.ssh, *(str(x[1]) for x in policy.peers)}):
             lines.append(f"-A {inp} {host} -s {source} -p icmp -m icmp --icmp-type 8 "
-                         "-m limit --limit 8/sec --limit-burst 16 -j ACCEPT")
+                         "-m limit --limit 8/sec --limit-burst 16 -j RETURN")
         for source in policy.ssh:
-            lines.append(f"-A {inp} {host} -s {source} -p tcp -m tcp --dport 22 -j ACCEPT")
+            lines.append(f"-A {inp} {host} -s {source} -p tcp -m tcp --dport 22 -j RETURN")
         for _, source in policy.peers:
             ports = "2377,7946" if policy.role == "manager" else "7946"
-            lines.append(f"-A {inp} {host} -s {source} -p tcp -m multiport --dports {ports} -j ACCEPT")
-            lines.append(f"-A {inp} {host} -s {source} -p udp -m multiport --dports 7946,4789 -j ACCEPT")
-            lines.append(f"-A {inp} {host} -s {source} -p esp -j ACCEPT")
+            lines.append(f"-A {inp} {host} -s {source} -p tcp -m multiport --dports {ports} -j RETURN")
+            lines.append(f"-A {inp} {host} -s {source} -p udp -m multiport --dports 7946,4789 -j RETURN")
+            lines.append(f"-A {inp} {host} -s {source} -p esp -j RETURN")
         forwarded = f"{incoming} -m conntrack --ctstate DNAT --ctdir ORIGINAL --ctorigdst {local}"
         for port, sources in policy.publication_sources:
             for source in sources:
-                lines.append(f"-A {inp} {host} -s {source} -p tcp -m tcp --dport {port} -j ACCEPT")
+                lines.append(f"-A {inp} {host} -s {source} -p tcp -m tcp --dport {port} -j RETURN")
                 # RETURN allows Docker to make its own forwarding decision.
                 lines.append(f"-A {fwd} -s {source} -p tcp {forwarded} --ctorigdstport {port} -j RETURN")
         lines.append(f"-A {fwd} {forwarded} -j DROP")
@@ -141,10 +147,10 @@ def chain_rules(policy: Policy, family: int) -> list[str]:
         # Keep errors and on-link Neighbor Discovery. New peer/admin/app sessions
         # are IPv4-only in this policy because no authorized IPv6 source was observed.
         for icmp_type in (1, 2, 3, 4):
-            lines.append(f"-A {inp} {incoming} -p ipv6-icmp -m icmp6 --icmpv6-type {icmp_type} -j ACCEPT")
+            lines.append(f"-A {inp} {incoming} -p ipv6-icmp -m icmp6 --icmpv6-type {icmp_type} -j RETURN")
         for icmp_type in (133, 134, 135, 136):
             lines.append(f"-A {inp} {incoming} -p ipv6-icmp -m icmp6 --icmpv6-type {icmp_type} "
-                         "-m hl --hl-eq 255 -j ACCEPT")
+                         "-m hl --hl-eq 255 -j RETURN")
         lines.append(f"-A {fwd} {incoming} -m conntrack --ctstate DNAT --ctdir ORIGINAL -j DROP")
     else:
         raise PolicyError("invalid address family")
@@ -162,6 +168,7 @@ def inspected_ownership(snapshot: str, *, rollback: bool = False) -> Ownership:
     lines = snapshot.splitlines()
     require(lines.count("*filter") == 1 and lines.count("COMMIT") == 1, "invalid filter table snapshot")
     if not rollback:
+        require(any(x.startswith(":INPUT ACCEPT ") for x in lines), "unexpected INPUT default policy")
         require(any(x.startswith(":DOCKER-USER - ") for x in lines), "DOCKER-USER is absent")
         forwarding = [line for line in lines if line.startswith("-A FORWARD ")]
         hook = "-A FORWARD -j DOCKER-USER"
@@ -173,7 +180,10 @@ def inspected_ownership(snapshot: str, *, rollback: bool = False) -> Ownership:
         rules = [line for line in lines if line.startswith(f"-A {parent} ")]
         own = [line for line in rules if line == expected]
         if not rollback:
-            require(rules == own, "existing INPUT or DOCKER-USER policy differs from inventory")
+            foreign = [line for line in rules if line != expected]
+            require(not foreign or (parent == "INPUT" and all(DOCKER_OVERLAY_GUARD.fullmatch(line)
+                                                             for line in foreign)),
+                    "existing INPUT or DOCKER-USER policy differs from inventory")
         require(len(own) <= 1, "duplicate managed anchor")
         if own:
             require(chain in chains, "managed anchor refers to a missing chain")
@@ -184,7 +194,7 @@ def inspected_ownership(snapshot: str, *, rollback: bool = False) -> Ownership:
     if not rollback:
         for line in lines:
             if line.startswith("-A " + INPUT + " ") or line.startswith("-A " + PUBLISHED + " "):
-                require(line.rsplit(" -j ", 1)[-1] in {"ACCEPT", "RETURN", "DROP"}, "unexpected managed-chain action")
+                require(line.rsplit(" -j ", 1)[-1] in {"RETURN", "DROP"}, "unexpected managed-chain action")
     return Ownership(chains, frozenset(anchors))
 
 

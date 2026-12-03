@@ -29,6 +29,8 @@ flowchart LR
 
 VM1 suit deux chemins. Les sockets hôte (dont docker-proxy) sont couvertes par CVF-INPUT. Les connexions DNAT de cette interface traversent DOCKER-USER, où CVF-PUBLISHED vérifie l’adresse et le port originaux avant de rendre la décision à Docker. Les chaînes et politiques Docker restent sous le contrôle du moteur. Le réseau ingress système existe sans publication de service en routing mesh dans l’inventaire. Les cinq overlays applicatifs annoncent le chiffrement. [Ordre des chaînes Docker](https://docs.docker.com/engine/network/firewall-iptables/#match-the-original-ip-and-ports-for-requests) · [Flux Swarm](https://docs.docker.com/engine/swarm/swarm-tutorial/).
 
+Les workers portent des règles INPUT de Docker qui rejettent le VXLAN non protégé par IPsec pour leurs overlays chiffrés. CVF-INPUT renvoie les paquets autorisés à INPUT avec `RETURN`. Docker garde ainsi sa décision de rejet, même si le saut vers CVF-INPUT précède ses règles. Le précontrôle reconnaît la forme observée de ces règles et refuse les autres changements INPUT ou DOCKER-USER. Le retrait des chaînes CineVault préserve les règles Docker. [Protection IPsec des overlays Moby](https://github.com/moby/moby/security/advisories/GHSA-6jhp-7446-hf7f).
+
 ## Compiler et vérifier hors VM
 
 Les profils inclus utilisent des réseaux de documentation. Le runner refuse leur application. Le fichier privé du nœud contient les adresses constatées, des sources SSH exactes et des listes séparées pour v1 et cvdemo. La portée de l’API, de la base et des autres stacks se vérifie dans l’inventaire.
