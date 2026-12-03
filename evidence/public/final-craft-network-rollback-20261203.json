@@ -1,0 +1,117 @@
+{
+  "candidate_commit": "6af8689071500adbffcd401a4ec4648767ce5038",
+  "observed_utc": "2026-12-03T14:11:47.040110+00:00",
+  "status": "ROLLED_BACK_AWAITING_USABLE_OUT_OF_BAND_CONSOLE",
+  "rehearsal_order": [
+    "vm3",
+    "vm2",
+    "vm1"
+  ],
+  "ipv4_denials": [
+    {
+      "source": "vm2",
+      "target": "vm3",
+      "port": 22,
+      "tcp_timeout": true,
+      "drop_counter_increase": {
+        "CVF-INPUT": 2,
+        "CVF-PUBLISHED": 0
+      }
+    },
+    {
+      "source": "vm3",
+      "target": "vm2",
+      "port": 22,
+      "tcp_timeout": true,
+      "drop_counter_increase": {
+        "CVF-INPUT": 2,
+        "CVF-PUBLISHED": 0
+      }
+    },
+    {
+      "source": "vm2",
+      "target": "vm1",
+      "port": 22,
+      "tcp_timeout": true,
+      "drop_counter_increase": {
+        "CVF-INPUT": 2,
+        "CVF-PUBLISHED": 0
+      }
+    },
+    {
+      "source": "vm2",
+      "target": "vm1",
+      "port": 8080,
+      "tcp_timeout": true,
+      "drop_counter_increase": {
+        "CVF-INPUT": 0,
+        "CVF-PUBLISHED": 2
+      }
+    },
+    {
+      "source": "vm2",
+      "target": "vm1",
+      "port": 8443,
+      "tcp_timeout": true,
+      "drop_counter_increase": {
+        "CVF-INPUT": 0,
+        "CVF-PUBLISHED": 2
+      }
+    }
+  ],
+  "ipv6_denials": [
+    {
+      "node": "vm1",
+      "tcp": "timeout",
+      "drop_delta": 2
+    },
+    {
+      "node": "vm2",
+      "tcp": "timeout",
+      "drop_delta": 2
+    },
+    {
+      "node": "vm3",
+      "tcp": "timeout",
+      "drop_delta": 2
+    }
+  ],
+  "rollback_and_current_health": {
+    "observed_utc": "2026-12-03T14:11:47.040110+00:00",
+    "hosts": [
+      {
+        "node": "vm1",
+        "transaction_status": "rolled-back",
+        "managed_chains_present": false,
+        "unit_enabled": false
+      },
+      {
+        "node": "vm2",
+        "transaction_status": "rolled-back",
+        "managed_chains_present": false,
+        "unit_enabled": false
+      },
+      {
+        "node": "vm3",
+        "transaction_status": "rolled-back",
+        "managed_chains_present": false,
+        "unit_enabled": false
+      }
+    ],
+    "healthy": {
+      "nodes_ready": true,
+      "six_services_ready": true,
+      "private_services_not_published": true,
+      "five_app_overlays_encrypted": true,
+      "v1_health": true,
+      "cvdemo_tls_health": true
+    }
+  },
+  "initial_console_receipt_invalidated": true,
+  "exact_privileged_tty_proof": [
+    "vm2",
+    "vm3"
+  ],
+  "console_graphics_driver": "qxldrmfb",
+  "vram_allocation_errors_on_three_vms": true
+}
