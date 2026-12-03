@@ -1,0 +1,121 @@
+{
+  "schema": 1,
+  "status": "CONFIRMED_PERSISTED_ON_THREE_HOSTS",
+  "firewall_source": "6af8689071500adbffcd401a4ec4648767ce5038",
+  "observed_utc": "2026-12-03T16:22:09.425039+00:00",
+  "activation_order": [
+    "vm3",
+    "vm2",
+    "vm1"
+  ],
+  "privileged_tty_and_vnc_output_confirmed": [
+    "vm1",
+    "vm2",
+    "vm3"
+  ],
+  "ssh_new_connection_from_authorized_operator_verified": true,
+  "ipv4_denials": [
+    {
+      "source": "vm2",
+      "target": "vm3",
+      "port": 22,
+      "tcp_timeout": true,
+      "drop_counter_increase": {
+        "CVF-INPUT": 2,
+        "CVF-PUBLISHED": 0
+      }
+    },
+    {
+      "source": "vm3",
+      "target": "vm2",
+      "port": 22,
+      "tcp_timeout": true,
+      "drop_counter_increase": {
+        "CVF-INPUT": 2,
+        "CVF-PUBLISHED": 0
+      }
+    },
+    {
+      "source": "vm2",
+      "target": "vm1",
+      "port": 22,
+      "tcp_timeout": true,
+      "drop_counter_increase": {
+        "CVF-INPUT": 2,
+        "CVF-PUBLISHED": 0
+      }
+    },
+    {
+      "source": "vm2",
+      "target": "vm1",
+      "port": 8080,
+      "tcp_timeout": true,
+      "drop_counter_increase": {
+        "CVF-INPUT": 0,
+        "CVF-PUBLISHED": 2
+      }
+    },
+    {
+      "source": "vm2",
+      "target": "vm1",
+      "port": 8443,
+      "tcp_timeout": true,
+      "drop_counter_increase": {
+        "CVF-INPUT": 0,
+        "CVF-PUBLISHED": 2
+      }
+    }
+  ],
+  "ipv6_denials": [
+    {
+      "node": "vm1",
+      "ssh_tcp_timeout": true,
+      "drop_counter_increase": 2
+    },
+    {
+      "node": "vm2",
+      "ssh_tcp_timeout": true,
+      "drop_counter_increase": 2
+    },
+    {
+      "node": "vm3",
+      "ssh_tcp_timeout": true,
+      "drop_counter_increase": 2
+    }
+  ],
+  "idempotence": [
+    {
+      "node": "vm3",
+      "single_hooks_per_family": true,
+      "filter_tables_unchanged": true,
+      "timer_disarmed_after_confirmation": true
+    },
+    {
+      "node": "vm2",
+      "single_hooks_per_family": true,
+      "filter_tables_unchanged": true,
+      "timer_disarmed_after_confirmation": true
+    },
+    {
+      "node": "vm1",
+      "single_hooks_per_family": true,
+      "filter_tables_unchanged": true,
+      "timer_disarmed_after_confirmation": true
+    }
+  ],
+  "services": {
+    "nodes_ready": true,
+    "six_services_ready": true,
+    "private_services_not_published": true,
+    "five_app_overlays_encrypted": true,
+    "v1_health": true,
+    "v1_catalogue": true,
+    "cvdemo_tls_health": true,
+    "cvdemo_tls_catalogue": true
+  },
+  "overlay_esp_policy_on_both_workers": true,
+  "reboot_after_firewall_activation_performed": false,
+  "evaluator_own_vpn_session_verified": false,
+  "demo_release": "v2.1.0-rt0705.rc1",
+  "rc2_deployed": false
+}

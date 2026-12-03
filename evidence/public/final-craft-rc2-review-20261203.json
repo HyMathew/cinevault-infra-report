@@ -99,7 +99,7 @@
     ],
     "timed_rollback_local": true,
     "persistence_local": true,
-    "actual_console_login_verified": false,
+    "actual_console_login_verified": true,
     "rehearsal_on_remote_vms": {
       "candidate_commit": "6af8689071500adbffcd401a4ec4648767ce5038",
       "rollback_receipt": "final-craft-network-rollback-20261203.json",
@@ -109,15 +109,18 @@
       "swarm_services_ready_after_rollback": true
     },
     "recovery_and_activation": {
-      "host_firewall_active": false,
-      "persistence_enabled": false,
+      "host_firewall_active": true,
+      "persistence_enabled": true,
       "privileged_command_local_tty_verified": [
+        "vm1",
         "vm2",
         "vm3"
       ],
-      "independent_visual_recovery_verified": false,
+      "independent_visual_recovery_verified": true,
       "independent_evaluator_vpn_verified": false,
-      "activation_status": "WAITING_FOR_VERIFIED_OUT_OF_BAND_CONSOLE"
+      "activation_status": "CONFIRMED_PERSISTED_ON_THREE_HOSTS",
+      "activation_receipt": "final-craft-network-activation-20261203.json",
+      "activation_receipt_sha256": "7bae9a15fd15e6e8d8636bf2daaf04897bd6295b2e7b0a38ed98f6ca4f2544d8"
     }
   },
   "frontend": {
