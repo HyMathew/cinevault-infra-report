@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "qualified_infra_commit": "f11c7671d9ebe9af995b48d5b11043fe8b761a96",
+  "observed_utc": "2026-12-03T11:26:08.805207+01:00",
+  "live": {
+    "backend": "xtables nf_tables",
+    "dry_run_only": true,
+    "nodes": [
+      {
+        "role": "web",
+        "ipv4_syntax": true,
+        "ipv6_syntax": true,
+        "ipv4_tables_unchanged": true,
+        "ipv6_tables_unchanged": true
+      },
+      {
+        "role": "data",
+        "ipv4_syntax": true,
+        "ipv6_syntax": true,
+        "ipv4_tables_unchanged": true,
+        "ipv6_tables_unchanged": true
+      },
+      {
+        "role": "manager",
+        "ipv4_syntax": true,
+        "ipv6_syntax": true,
+        "ipv4_tables_unchanged": true,
+        "ipv6_tables_unchanged": true
+      }
+    ],
+    "comparison": "all iptables-save tables, excluding generated comments and chain counters",
+    "collector_sha256": "0b3056601014bc1acd9743634e2fc56fe134cdaae1345ae80b47fa60091e885f"
+  },
+  "isolated": {
+    "ipv4_flow_pairs": 5,
+    "ipv6_neighbor_discovery": true,
+    "ipv6_drop_active_listener": true,
+    "persistence_reconciled": true,
+    "automatic_rollback_after_session_exit": true
+  },
+  "activation": {
+    "applied": false,
+    "evaluator_source_verified": false,
+    "historical_port_access_scope_confirmed": false,
+    "independent_console_recovery_verified": false
+  }
+}
