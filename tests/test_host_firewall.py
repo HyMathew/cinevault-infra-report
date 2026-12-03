@@ -43,13 +43,33 @@ class HostFirewallTests(unittest.TestCase):
                 self.assertIn("-A CVF-INPUT -j DROP", v6)
 
     def test_rejects_broad_or_duplicate_private_sources(self):
-        for values in (["0.0.0.0/0"], ["198.51.100.0/24"],
+        for values in (["0.0.0.0/0"], ["198.51.100.0/23"],
                        ["198.51.100.4/32", "198.51.100.4/32"], []):
             with self.subTest(values=values):
                 cfg = json.loads(fixture())
                 cfg["ssh_sources_v4"] = values
                 with self.assertRaises((ValueError, firewall.PolicyError)):
                     firewall.load_policy(json.dumps(cfg).encode())
+
+    def test_vpn_subnet_requires_key_only_ssh(self):
+        cfg = json.loads(fixture())
+        cfg["ssh_sources_v4"] = ["198.51.100.0/24"]
+        policy = firewall.load_policy(json.dumps(cfg).encode())
+        self.assertIn("-s 198.51.100.0/24 -p tcp -m tcp --dport 22 -j RETURN",
+                      firewall.render(policy, 4))
+        secure = ("pubkeyauthentication yes\npasswordauthentication no\n"
+                  "kbdinteractiveauthentication no\nhostbasedauthentication no\n"
+                  "gssapiauthentication no\npermitemptypasswords no\n")
+        standard = ["Include /etc/ssh/sshd_config.d/*.conf\n", "PasswordAuthentication no\n"]
+        runner.check_ssh_authentication(secure, standard)
+        for effective, configs in (
+            (secure.replace("passwordauthentication no", "passwordauthentication yes"), standard),
+            (secure, [*standard, "Match User someone\nPasswordAuthentication yes\n"]),
+            (secure, [*standard, "Include /tmp/other.conf\n"]),
+        ):
+            with self.subTest(effective=effective, configs=configs):
+                with self.assertRaises(firewall.PolicyError):
+                    runner.check_ssh_authentication(effective, configs)
 
     def test_conflict_detected_and_isolated_rollback_keeps_foreign_rules(self):
         baseline = "*filter\n:INPUT ACCEPT [0:0]\n:DOCKER-USER - [0:0]\n-A FORWARD -j DOCKER-USER\nCOMMIT\n"

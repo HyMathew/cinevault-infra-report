@@ -6,6 +6,7 @@ import argparse
 from contextlib import contextmanager
 from datetime import datetime, timedelta, timezone
 from hashlib import sha256
+from ipaddress import IPv4Network
 import json
 import os
 from pathlib import Path
@@ -125,6 +126,27 @@ def set_state(record):
     durable_write(STATE / "state.json", (json.dumps(record, sort_keys=True) + "\n").encode())
 
 
+def check_ssh_authentication(effective, configs):
+    """Reject unreviewed SSH exceptions when a VPN subnet can reach port 22."""
+    settings = dict(line.split(maxsplit=1) for line in effective.splitlines() if line.strip())
+    required = {"pubkeyauthentication": "yes", **{name: "no" for name in (
+        "passwordauthentication", "kbdinteractiveauthentication", "hostbasedauthentication",
+        "gssapiauthentication", "permitemptypasswords",
+    )}}
+    require(all(settings.get(name) == expected for name, expected in required.items()),
+            "VPN SSH scope requires key-only authentication")
+    for index, config in enumerate(configs):
+        for line in config.splitlines():
+            tokens = line.split("#", 1)[0].split()
+            if not tokens:
+                continue
+            directive = tokens[0].split("=", 1)[0].lower()
+            require(directive != "match", "conditional SSH configuration requires review")
+            if directive == "include":
+                require(index == 0 and tokens[1:] == ["/etc/ssh/sshd_config.d/*.conf"],
+                        "unexpected SSH configuration include")
+
+
 def current_host(policy):
     require(not policy.fixture, "documentation fixture cannot target a live host")
     for family in FAMILIES:
@@ -144,6 +166,10 @@ def current_host(policy):
                   "--format", "{{.Swarm.LocalNodeState}} {{.Swarm.ControlAvailable}}").decode().split()
     require(info == ["active", "true" if policy.role == "manager" else "false"],
             "Docker Swarm role differs from approved policy")
+    if any(IPv4Network(source).prefixlen < 32 for source in policy.ssh):
+        configs = [Path("/etc/ssh/sshd_config"), *sorted(Path("/etc/ssh/sshd_config.d").glob("*.conf"))]
+        check_ssh_authentication(system("/usr/sbin/sshd", "-T").decode("ascii"),
+                                 [path.read_text(encoding="utf-8") for path in configs])
 
 
 def snapshot(family):

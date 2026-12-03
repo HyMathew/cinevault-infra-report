@@ -31,6 +31,8 @@ VM1 suit deux chemins. Les sockets hôte (dont docker-proxy) sont couvertes par 
 
 Les workers portent des règles INPUT de Docker qui rejettent le VXLAN non protégé par IPsec pour leurs overlays chiffrés. CVF-INPUT renvoie les paquets autorisés à INPUT avec `RETURN`. Docker garde ainsi sa décision de rejet, même si le saut vers CVF-INPUT précède ses règles. Le précontrôle reconnaît la forme observée de ces règles et refuse les autres changements INPUT ou DOCKER-USER. Le retrait des chaînes CineVault préserve les règles Docker. [Protection IPsec des overlays Moby](https://github.com/moby/moby/security/advisories/GHSA-6jhp-7446-hf7f).
 
+Le poste opérateur a changé d’adresse dans le même réseau VPN au cours de la journée. Un profil privé peut autoriser ce sous-réseau, au plus un /24, pour SSH après validation de son périmètre. Sur les trois hôtes, SSH désactive le mot de passe, le clavier interactif, GSSAPI et les méthodes hôte. Le runner vérifie ces paramètres avant l’application et la persistance et refuse les blocs Match ou les inclusions SSH non recensées. Une source extérieure au réseau autorisé reste filtrée.
+
 ## Compiler et vérifier hors VM
 
 Les profils inclus utilisent des réseaux de documentation. Le runner refuse leur application. Le fichier privé du nœud contient les adresses constatées, des sources SSH exactes et des listes séparées pour v1 et cvdemo. La portée de l’API, de la base et des autres stacks se vérifie dans l’inventaire.

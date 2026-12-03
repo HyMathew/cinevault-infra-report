@@ -104,7 +104,7 @@ def load_policy(raw: bytes) -> Policy:
                 "peer is not a distinct host on this underlay")
         peers.append((role, str(peer) + "/32"))
     require(len({x[1] for x in peers}) == 2, "duplicate peer address")
-    ssh = parse_sources(cfg["ssh_sources_v4"], 32, ranges)
+    ssh = parse_sources(cfg["ssh_sources_v4"], 24, ranges)
     legacy = parse_sources(cfg["legacy_web_sources_v4"], 24, ranges)
     demo = parse_sources(cfg["demo_https_sources_v4"], 24, ranges)
     require(bool(ssh), "at least one verified IPv4 SSH source is required")
