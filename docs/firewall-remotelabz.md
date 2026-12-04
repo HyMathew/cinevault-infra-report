@@ -2,7 +2,7 @@
 
 ## Déploiement et état des preuves
 
-Candidat de durcissement pour trois VM Swarm. Le relevé du 3 décembre a observé iptables 1.8.10 sur nf_tables, UFW inactif, INPUT permissif, un saut Docker vers DOCKER-USER dans chaque famille et les six services historiques et de démonstration actifs. Deux requêtes depuis OpenVPN ont renvoyé HTTP 200 sur VM1. Chacune a augmenté le compteur DNAT correspondant, et la requête sur 8443 a validé TLS 1.3. Les paramètres réels restent dans le dossier opérateur.
+Politique de durcissement activée sur les trois VM le 3 décembre 2026, après validation des prérequis et retour arrière initial. État historique avant activation : Le relevé du 3 décembre a observé iptables 1.8.10 sur nf_tables, UFW inactif, INPUT permissif, un saut Docker vers DOCKER-USER dans chaque famille et les six services historiques et de démonstration actifs. Deux requêtes depuis OpenVPN ont renvoyé HTTP 200 sur VM1. Chacune a augmenté le compteur DNAT correspondant, et la requête sur 8443 a validé TLS 1.3. Les paramètres réels restent dans le dossier opérateur.
 
 | Hôte | Rôle | Flux entrants depuis l’interface hôte |
 | --- | --- | --- |

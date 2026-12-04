@@ -1,5 +1,7 @@
 # Qualification du candidat Enterprise 2.1
 
+> **Portée historique** : les contrôles ci-dessous conservent leurs dates et les révisions exactes des campagnes Enterprise précédentes. Ils ne décrivent pas l'état de livraison RC2. Le tuple de sources RC2 est Web `dfa7eb5`, API `5208001` (image signée issue de `e2c22dd`, écart documentaire seulement), infrastructure `30f4244`. Le [manifeste de livraison](https://github.com/HyMathew/cinevault-infra-report/releases/download/v2.1.0-rt0705.rc2/delivery-manifest.json) fixe les commits complets, les digests, la provenance et les contrôles du périmètre universitaire. Le staging temporaire signé a ensuite été qualifié le 2 décembre ([reçu](../../evidence/public/university-delivery-qualification-20261202.json)), cvdemo durable a été mis en service le 3 décembre puis mis à jour RC2 le 4 décembre ([démonstration](../demonstration-remotelabz.md)). La revue artistique RC2 est acquise ; la qualification Magnum Opus complète, l’accès évaluateur et certaines limites d'exploitation restent distincts.
+
 Le jalon local précédent associe le Web `a49913f` et l’API `735e440`. Les images reproduites passent le seuil Grype High/Critical, les exercices A/B/C et le parcours MongoDB sous TLS 1.3. [Reçu du couple exact](../../evidence/public/screening-edition-approval-local-20261202.json)
 
 Le jalon local `ff67e06` et `76045b4` réunit le dossier public atomique, le repli caméra et le mouvement d’édition. Il dispose de deux constructions OCI indépendantes, du scan Grype High/Critical, du rejeu RT0705 A/B/C et d’un parcours MongoDB sous TLS 1.3. [Preuves du couple](../../evidence/public/delivery-convergence-local-20261202.json)
@@ -15,7 +17,7 @@ Le jalon local `ff67e06` et `76045b4` réunit le dossier public atomique, le rep
 | Proxy HTTPS (`caddy`) | Recette [docker/caddy-staging/Dockerfile](../../docker/caddy-staging/Dockerfile) | `sha256:29c725fa179ce3ee7431de3a84fec7b2e3847d3ce5a1e5b1b0df824fe33c1a66` |
 | MongoDB (`8.0.38` durci) | Recette [docker/mongodb-staging/Dockerfile](../../docker/mongodb-staging/Dockerfile) | `sha256:115af2741a501443a92218afb0bceef892c6e42aa84c5230de25bee6c57f3559` |
 
-| Contrôle de clôture | État au 2 décembre 2026 | Preuve locale ou guide requis |
+| Contrôle de clôture | État du couple local eff8ed1 / 95b49de au 2 décembre 2026 | Preuve locale ou guide requis |
 | --- | --- | --- |
 | Reproduction OCI et scan Grype local (`eff8ed1` / `95b49de`) | Passé en local sans résultat High ni Critical (9 Medium, 2 Low, 1 Negligible par image ; base Grype `2026-12-02T06:27:14Z` ; verrous Alpine `libcrypto3-3.5.10-r0`, `libssl3-3.5.10-r0`, `libffi-3.8.2-r0`, BusyBox `1.37.0-r32`). | [Reçu de convergence](../../evidence/public/screening-convergence-local-20261202.json) · [Scan local initial](../../evidence/public/application-images-grype-local-20261202.json) · [Feu amont OpenSSL](OPENSSL_ADVISORY_GATE.md) |
 | Socle académique JSON (RT0705 A/B/C) et screening | Passé en local sur `eff8ed1` / `95b49de` : exercices A, B et C avec persistance JSON après recréation de l’API ; screening Chromium et Firefox (8 contrôles JSON) ; règle de stock vérifiée sur JSON et MongoDB. | [Reçu de convergence](../../evidence/public/screening-convergence-local-20261202.json) · [Guide RT0705](../evaluation-rt0705.md) |
@@ -38,7 +40,7 @@ rejoué ses 93 échanges sur le commit API exact. La provenance Sigstore du PDF
 
 | Contrôle de clôture | État constaté le 27 novembre 2026 |
 | --- | --- |
-| Audit des deux images applicatives | Bloqué à cette date par les avis OpenSSL classés High dans les rapports Grype vérifiés (levé en local le 2 décembre sur `eff8ed1` / `95b49de` ; qualification CI/GHCR toujours ouverte). |
+| Audit des deux images applicatives | Bloqué à cette date par les avis OpenSSL classés High dans les rapports Grype vérifiés (levé en local le 2 décembre sur `eff8ed1` / `95b49de` ; qualification CI/GHCR de ce jalon local non exécutée alors). |
 | Publication et attestation des images 2.1 | En attente de la réussite de l’audit CI et de la publication GHCR. |
 | Staging intégré sur trois VM | En attente des deux références d’images signées et du rejeu des contrôles du guide. |
 | Exploitation périodique hors VM | Planificateur Windows et réception SSH sur Ubuntu vérifiés avec un banc applicatif local. Réception et stockage des sauvegardes sur le staging intégré à vérifier. |

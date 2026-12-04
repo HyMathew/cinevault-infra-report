@@ -1,6 +1,6 @@
 # Staging MongoDB sur Swarm
 
-La [stack de staging](../stack.mongodb-staging.yaml) vise des données synthétiques.
+La [stack de staging](../stack.mongodb-staging.yaml) vise des données synthétiques. Ce profil éphémère `cvstage` a été qualifié puis retiré le 2 décembre ([reçu historique](../evidence/public/university-delivery-qualification-20261202.json)). Pour le service durable cvdemo RC2 en cours : [guide RemoteLabz](demonstration-remotelabz.md) et [manifeste de livraison](https://github.com/HyMathew/cinevault-infra-report/releases/download/v2.1.0-rt0705.rc2/delivery-manifest.json). Ne pas appliquer la procédure de staging directement à cvdemo ou v1.
 Utiliser le nom de stack `cvstage`. Le manager du laboratoire reste en Drain.
 Le web est placé sur VM1. L'API et MongoDB occupent VM2. Cette topologie conserve
 un replica set à un seul membre. Le volume local ne suit pas la tâche sur un autre
@@ -14,7 +14,7 @@ dans ce staging isolé. [Réseaux Swarm](https://docs.docker.com/engine/swarm/ne
 
 ## Préparer les entrées
 
-La branche `quality/cinevault-signature-ci` sert à qualifier la paire de
+La branche `quality/cinevault-signature-ci` a servi à qualifier la paire de
 sources avant la disponibilité des paquets corrigés. Un push direct sur
 cette branche lance les tests applicatifs et documentaires. Les jobs de
 construction, de scan et de publication d’images sont désactivés sur
