@@ -10,7 +10,7 @@ Le [portail documentaire candidat](https://hymathew.github.io/cinevault-infra-re
 
 *Capture de la démonstration HTTPS : visuel de Charge, Blender Studio, CC BY 4.0 ; [crédits et autres captures](evidence/public/cvdemo-render-20261203/README.md).*
 
-**Final Craft RC2 · en revue artistique.** Le Web `4868075` a passé la CI, les exercices RT0705 A/B/C et les contrôles MongoDB/HTTPS sur la paire d’images exacte. RC1 reste la démonstration RemoteLabz. Le pare-feu hôte est actif et confirmé sur les trois VM. [Reçu réseau](evidence/public/final-craft-network-activation-20261203.json). [Web RC2](https://github.com/HyMathew/cinevault-web/tree/4868075ec2999e977e6be06e5e837dda75990e00) · [Reçu de revue](evidence/public/final-craft-rc2-review-20261203.json) · [Guide du pare-feu](docs/firewall-remotelabz.md).
+**Final Craft RC2 · en revue artistique.** Le Web `dfa7eb5` a passé la CI, les exercices RT0705 A/B/C et la qualification MongoDB sous TLS 1.3. Le scanner annonce le film et la disponibilité après identification. RC1 reste la démonstration RemoteLabz. Le pare-feu hôte est actif et confirmé sur les trois VM. [Web RC2](https://github.com/HyMathew/cinevault-web/tree/dfa7eb56d3da585d7be05b046bafadb9d43a3703) · [Reçu RC2](evidence/public/final-craft-rc2-scanner-review-20261204.json) · [Reçu réseau](evidence/public/final-craft-network-activation-20261203.json) · [Guide du pare-feu](docs/firewall-remotelabz.md).
 
 ## Chemins de lecture et preuves exactes
 

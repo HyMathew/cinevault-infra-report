@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "status": "READY_FOR_USER_REVIEW",
+  "sources": {
+    "web": "dfa7eb56d3da585d7be05b046bafadb9d43a3703",
+    "api": "5208001a2f2169e394828481d640fc03e823f68c",
+    "infra": "30f424431443ca8063c6b29f83a2885a14b0967c",
+    "api_runtime": "e2c22dd24148ac38a3646e64b9fc35ee8b958ad2"
+  },
+  "browser": {
+    "engines": [
+      "Firefox",
+      "Chromium"
+    ],
+    "scanner_focus_cases": 40,
+    "orca": "46.1",
+    "orca_scanner_utterances": 7
+  },
+  "workflow": "https://github.com/HyMathew/cinevault-web/actions/runs/47238889871",
+  "runtime": {
+    "scope": "Isolated local Docker qualification",
+    "ci_image_manifest": "sha256:60f21e26487daf255d93bdb530299c49f3a2910b764d602e351b35704323ceda",
+    "signed_api_image_manifest": "sha256:aae184379def29923301c5f1a831f88821be80c0d9863e28d99366e8c2c756cb",
+    "local_web_matches_ci": true,
+    "rt0705_steps": {
+      "A": true,
+      "B": true,
+      "C": true
+    },
+    "mongo_collections": 12,
+    "mongo_indexes": 41,
+    "tls": "TLSv1.3",
+    "online_release": "RC1"
+  },
+  "backup": {
+    "exact_source_bundles_restored": true,
+    "manifest_sha256": "b4541b58d46c2c0d35dea063510633d8ae2a28c42a20c3a4de12154881e03bef"
+  },
+  "network_evidence": "final-craft-network-activation-20261203.json",
+  "artistic_acceptance": "PENDING"
+}
