@@ -1,8 +1,8 @@
 # CineVault — infrastructure et documentation
 
-**CineVault · livraison universitaire RT0705 — RC2 publiée, approuvée et déployée.**
+**CineVault · livraison universitaire RT0705 — RC3 publiée, approuvée et déployée.**
 
-Le 4 décembre 2026, la révision Web `dfa7eb5` a été qualifiée et déployée sur la démonstration durable cvdemo (HTTPS via OpenVPN). Le [manifeste public de livraison RC2](https://github.com/HyMathew/cinevault-infra-report/releases/download/v2.1.0-rt0705.rc2/delivery-manifest.json) fixe les trois commits de livraison, les images signées, les tests et leurs limites. Le tag `v2.1.0-rt0705.rc2` est publié dans les trois dépôts : [Web](https://github.com/HyMathew/cinevault-web/releases/tag/v2.1.0-rt0705.rc2) · [API](https://github.com/HyMathew/cinevault-api/releases/tag/v2.1.0-rt0705.rc2) · [Infrastructure](https://github.com/HyMathew/cinevault-infra-report/releases/tag/v2.1.0-rt0705.rc2). RC1 et v1.0.0 sont préservées.
+Le 4 décembre 2026, la révision Web `bdb6709` a été qualifiée et déployée sur la démonstration durable cvdemo (HTTPS via OpenVPN). Le [manifeste public de livraison RC3](https://github.com/HyMathew/cinevault-infra-report/releases/download/v2.1.0-rt0705.rc3/delivery-manifest.json) fixe les trois commits de livraison, les images signées, les tests et leurs limites. Le tag `v2.1.0-rt0705.rc3` est publié dans les trois dépôts : [Web](https://github.com/HyMathew/cinevault-web/releases/tag/v2.1.0-rt0705.rc3) · [API](https://github.com/HyMathew/cinevault-api/releases/tag/v2.1.0-rt0705.rc3) · [Infrastructure](https://github.com/HyMathew/cinevault-infra-report/releases/tag/v2.1.0-rt0705.rc3). RC2, RC1 et v1.0.0 sont préservées.
 
 - [Portail CineVault — documentation et preuves](https://hymathew.github.io/cinevault-infra-report/)
 - [Guide d’évaluation RT0705 — exercices A/B/C et repli local](https://hymathew.github.io/cinevault-infra-report/guides/evaluation-rt0705/)
@@ -10,11 +10,11 @@ Le 4 décembre 2026, la révision Web `dfa7eb5` a été qualifiée et déployée
 - [Pare-feu hôte des trois VM — matrice réseau et preuves](https://hymathew.github.io/cinevault-infra-report/guides/firewall-remotelabz/)
 - [Reçu de construction de la version du portail effectivement publiée](https://hymathew.github.io/cinevault-infra-report/build-receipt.json)
 
-Pour reproduire exactement la RC2, utiliser son tag dans chacun des trois clones. L’accès au laboratoire depuis le poste évaluateur et la confiance dans la CA de laboratoire restent à vérifier ; en cas d’inaccessibilité, suivre le repli Compose local. Les rapports historiques restent consultables ([édition 2.1](https://hymathew.github.io/cinevault-infra-report/sources/report/enterprise-2.1/RT0705_CineVault_Mathieu_Kuhnapfel.pdf)) ; aucun nouveau rapport PDF indépendant n’est un livrable. Magnum Opus reste un registre de qualification distinct.
+Pour reproduire exactement la RC3, utiliser son tag dans chacun des trois clones. L’accès au laboratoire depuis le poste évaluateur et la confiance dans la CA de laboratoire restent à vérifier ; en cas d’inaccessibilité, suivre le repli Compose local. Les rapports historiques restent consultables ([édition 2.1](https://hymathew.github.io/cinevault-infra-report/sources/report/enterprise-2.1/RT0705_CineVault_Mathieu_Kuhnapfel.pdf)) ; aucun nouveau rapport PDF indépendant n’est un livrable. Magnum Opus reste un registre de qualification distinct.
 
 ## Référence historique conservée : v1.0.0
 
-Les sources ci-dessous sur la branche par défaut décrivent v1 ; les preuves datées de v1 ne constituent pas les preuves de RC2. Pour les versions de livraison, privilégier les tags ci-dessus et le portail courant.
+Les sources ci-dessous sur la branche par défaut décrivent v1 ; les preuves datées de v1 ne constituent pas les preuves de RC3. Pour les versions de livraison, privilégier les tags ci-dessus et le portail courant.
 
 Ce dépôt regroupe l'architecture, les configurations et la documentation de CineVault Enterprise. Le 9 novembre 2026 à 16 h 04, heure de Paris, les images issues des CI GitHub réussies ont été déployées par digest sur trois VM : API `6a86f2e`, web `f3d10cb`. Vingt-cinq contrôles de mise à jour ont réussi, avec préservation des données, comptes, secrets et sessions. Voir la [synthèse datée des validations et de leurs limites](docs/validation-current.md). Le rapport scientifique de 19 pages est compilé et inspecté ; son PDF est identique sur Windows et Ubuntu. L’audit indépendant final est effectué, avec réserves explicites.
 
@@ -32,4 +32,4 @@ Les deux projets applicatifs sont publics : [API Flask/JSON](https://github.com/
 - [Index des preuves publiques et privées](evidence/README.md)
 - [Audit indépendant des 24 critères et réserves](docs/audit-final.md)
 
-`compose.yaml` et `stack.yaml` conservent le socle pédagogique ; `compose.enterprise.yaml` complète le développement local et `stack.enterprise.yaml` décrit le déploiement collaboratif. Ils ne contiennent aucun secret ni adresse physique supposée. Le dossier des preuves privées distingue opérations réellement exécutées et procédures. Limites de l’historique v1 : le redémarrage autonome VM2/3, une terminaison HTTPS publique et la haute disponibilité ne sont pas validés. RC2 ajoute une terminaison HTTPS privée via OpenVPN ; ses limites propres sont documentées dans le portail.
+`compose.yaml` et `stack.yaml` conservent le socle pédagogique ; `compose.enterprise.yaml` complète le développement local et `stack.enterprise.yaml` décrit le déploiement collaboratif. Ils ne contiennent aucun secret ni adresse physique supposée. Le dossier des preuves privées distingue opérations réellement exécutées et procédures. Limites de l’historique v1 : le redémarrage autonome VM2/3, une terminaison HTTPS publique et la haute disponibilité ne sont pas validés. RC3 ajoute une terminaison HTTPS privée via OpenVPN ; ses limites propres sont documentées dans le portail.
