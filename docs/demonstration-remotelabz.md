@@ -1,8 +1,10 @@
 # Démonstration durable RemoteLabz (CineVault universitaire)
 
-## RC2 en service depuis le 4 décembre 2026
+## RC3 en service depuis le 4 décembre 2026
 
-Le service Web `cvdemo_web` utilise le [commit attesté dfa7eb5](https://github.com/HyMathew/cinevault-web/actions/runs/47243235385). Après bascule, les trois nœuds sont prêts, les six services sont disponibles, TLS 1.3 et les accès par rôle sont vérifiés depuis OpenVPN. La spécification Swarm précédente permet de revenir à RC1. La qualification de l’accès du poste évaluateur reste ouverte. [Manifeste RC2](https://github.com/HyMathew/cinevault-infra-report/releases/download/v2.1.0-rt0705.rc2/delivery-manifest.json).
+Le service Web `cvdemo_web` utilise le [commit attesté bdb6709](https://github.com/HyMathew/cinevault-web/actions/runs/47358448095). Après bascule, les trois nœuds sont prêts, les six services sont disponibles, TLS 1.3 et les accès par rôle sont vérifiés depuis OpenVPN. La spécification Swarm précédente permet de revenir à RC2. La qualification de l’accès du poste évaluateur reste ouverte. [Manifeste RC3](https://github.com/HyMathew/cinevault-infra-report/releases/download/v2.1.0-rt0705.rc3/delivery-manifest.json).
+
+Les trois pare-feu hôtes IPv4/IPv6 sont actifs et leurs unités sont activées au démarrage. La vérification a observé cinq overlays applicatifs chiffrés et l’absence de publication directe de l’API et de MongoDB. Le redémarrage de maintenance après activation des règles reste à vérifier. Le repli local Compose a été testé depuis les trois clones propres de RC3. [Guide des pare-feu](firewall-remotelabz.md) · [Démarrage et exercices RT0705](evaluation-rt0705.md).
 
 ## Mise en service observée le 3 décembre 2026
 
