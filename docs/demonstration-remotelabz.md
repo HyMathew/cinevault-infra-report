@@ -1,6 +1,10 @@
 # Démonstration durable RemoteLabz (CineVault universitaire)
 
-## État observé le 3 décembre 2026
+## RC2 en service depuis le 4 décembre 2026
+
+Le service Web `cvdemo_web` utilise le [commit attesté dfa7eb5](https://github.com/HyMathew/cinevault-web/actions/runs/47243235385). Après bascule, les trois nœuds sont prêts, les six services sont disponibles, TLS 1.3 et les accès par rôle sont vérifiés depuis OpenVPN. La spécification Swarm précédente permet de revenir à RC1. La qualification de l’accès du poste évaluateur reste ouverte. [Manifeste RC2](https://github.com/HyMathew/cinevault-infra-report/releases/download/v2.1.0-rt0705.rc2/delivery-manifest.json).
+
+## Mise en service observée le 3 décembre 2026
 
 La stack de démonstration **cvdemo** fonctionne en parallèle de la référence v1, sans changement des tâches, versions ni données de v1. Elle contient 62 œuvres, 70 exemplaires physiques, 4 comptes de démonstration, 60 affiches et 10 visuels d'ambiance (250 fichiers WebP vérifiés). Les œuvres et les médias sont séparés des exemplaires, prêts et comptes synthétiques ; aucun emballage commercial n'est inventé. Les écrans montrent explicitement le périmètre de démonstration.
 
@@ -9,7 +13,7 @@ La stack de démonstration **cvdemo** fonctionne en parallèle de la référence
 - [Captures réelles attribuées](../evidence/public/cvdemo-render-20261203/README.md).
 - [Exigences académiques RT0705](evaluation-rt0705.md).
 
-Les images réellement exécutées sont les publications OCI immuables associées au Web [049fae6](https://github.com/HyMathew/cinevault-web/commit/049fae6e4e6abd28ee31356c4466ba50216c3a49) et à l'API [e2c22dd](https://github.com/HyMathew/cinevault-api/commit/e2c22dd24148ac38a3646e64b9fc35ee8b958ad2). Les révisions ultérieures des deux README sont documentaires : tous les autres fichiers suivis, y compris les workflows et les fichiers de build, sont identiques. Reproduire le digest d'origine depuis les commits de runtime indiqués dans [.github/qualification-sources.json](../.github/qualification-sources.json).
+Les images de la mise en service initiale sont les publications OCI immuables associées au Web [049fae6](https://github.com/HyMathew/cinevault-web/commit/049fae6e4e6abd28ee31356c4466ba50216c3a49) et à l'API [e2c22dd](https://github.com/HyMathew/cinevault-api/commit/e2c22dd24148ac38a3646e64b9fc35ee8b958ad2). Les révisions ultérieures des deux README sont documentaires : tous les autres fichiers suivis, y compris les workflows et les fichiers de build, sont identiques. Reproduire le digest d'origine depuis les commits de runtime indiqués dans [.github/qualification-sources.json](../.github/qualification-sources.json).
 
 ## Accès et périmètre de confiance
 
