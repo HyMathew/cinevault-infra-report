@@ -26,11 +26,11 @@ jobs:
         run: |
           import hashlib, io, json, os, pathlib, stat, urllib.error, urllib.parse, urllib.request, zipfile
           REPO = 'HyMathew/cinevault-infra-report'
-          COMMIT = 'f7d2194b99be3fc858810db00eda6d51d890566f'
-          RUN = 47063236342
-          ARTIFACT = 15698311295
-          DIGEST = 'b276d67965dcf543154fea66d2264fb2d208f841f74f66bdbc9b8f4237edfa7d'
-          ARCHIVE_SIZE = 15087685
+          COMMIT = '0a5e3f45ee577b0da3cd670eb090af53e15516ac'
+          RUN = 47245647069
+          ARTIFACT = 15794263691
+          DIGEST = 'bf9f834e96241a1cf5e2edbbf9c5c1310fd88736981efb0f39aa2d5fb89f8eab'
+          ARCHIVE_SIZE = 15133299
           ROOT = f'https://api.github.com/repos/{REPO}/'
           headers = {'Authorization': 'Bearer ' + os.environ['GH_TOKEN'],
                      'Accept': 'application/vnd.github+json', 'User-Agent': 'CineVault-portal-promotion',
@@ -47,9 +47,9 @@ jobs:
           assert run['head_sha'] == COMMIT and run['head_branch'] == 'quality/cinevault-v2'
           assert run['path'] == '.github/workflows/documentation-portal.yml'
           assert run['status'] == 'completed' and run['conclusion'] == 'success'
-          assert run['run_attempt'] == 1
+          assert run['run_attempt'] == 2
           a = api(f'actions/artifacts/{ARTIFACT}')
-          assert a['id'] == ARTIFACT and a['name'] == 'documentation-portal-ubuntu-24.04-attempt-1'
+          assert a['id'] == ARTIFACT and a['name'] == 'documentation-portal-ubuntu-24.04-attempt-2'
           assert not a['expired'] and a['digest'] == 'sha256:' + DIGEST
           assert a['size_in_bytes'] == ARCHIVE_SIZE
           assert a['workflow_run']['id'] == RUN and a['workflow_run']['head_sha'] == COMMIT
@@ -81,16 +81,16 @@ jobs:
               assert receipt['source_commit'] == COMMIT
               assert receipt['source_clean'] and receipt['tooling_clean']
               assert receipt['base'] == '/cinevault-infra-report'
-              assert receipt['checks']['passed'] and receipt['checks']['htmlPages'] == 76
-              assert receipt['checks']['checkedLinks'] == 9292 and not receipt['checks']['errors']
+              assert receipt['checks']['passed'] and receipt['checks']['htmlPages'] == 77
+              assert receipt['checks']['checkedLinks'] == 9497 and not receipt['checks']['errors']
               repro = json.loads(z.read('.cache/reproducibility.json'))
-              assert repro['passed'] and repro['builds'] == 2 and len(repro['files']) == 591
+              assert repro['passed'] and repro['builds'] == 2 and len(repro['files']) == 599
               dist = {n[5:]: z.read(n) for n in names if n.startswith('dist/') and not n.endswith('/')}
               assert set(dist) == {f['path'] for f in repro['files']}
               assert all(hashlib.sha256(dist[f['path']]).hexdigest() == f['sha256'] for f in repro['files'])
               browser = json.loads(z.read('.cache/browser-report/receipt.json'))
               assert browser['build_receipt'] == receipt and browser['passed']
-              assert len(browser['checks']) == 261 and all(c['passed'] for c in browser['checks'])
+              assert len(browser['checks']) == 264 and all(c['passed'] for c in browser['checks'])
               assert not browser['page_errors'] and browser['owned_server_stopped']
               pdf = dist['sources/report/enterprise-2.1/RT0705_CineVault_Mathieu_Kuhnapfel.pdf']
               assert hashlib.sha256(pdf).hexdigest() == '8c70cd4b392e9b79d70ff8a1a4b90f10cb674742faf4c11cfe94e43ea17eed5a'
@@ -156,6 +156,8 @@ jobs:
               assert hashlib.sha256(dist['sources/scripts/render_demo_proxy.py']).hexdigest() == 'feabe07572d4d78a1cce39ff10b9adac5e372f0c1236549c92f15b02b0d78ae1'
               home = dist['index.html'].decode('utf-8')
               assert 'Candidat universitaire' in home and 'Acceptation artistique' in home and 'cvdemo' in home
+              demo = dist['guides/demonstration-remotelabz/index.html'].decode('utf-8')
+              assert 'RC2 en service depuis le 4 décembre 2026' in demo and '47243235385' in demo
               target = pathlib.Path('qualified-site')
               target.mkdir(exist_ok=False)
               for name, content in dist.items():
@@ -171,7 +173,7 @@ jobs:
           import os, pathlib, tarfile
           with tarfile.open(pathlib.Path(os.environ['RUNNER_TEMP']) / 'artifact.tar') as t:
               files = [m for m in t.getmembers() if m.isfile()]
-              assert len(files) == 590
+              assert len(files) == 598
               assert all(m.isfile() or m.isdir() for m in t.getmembers())
               assert './sources/.github/workflows/browser-pair.yml' in t.getnames()
               assert './sources/.agents/skills/anti-slop-cinevault/LICENSE' in t.getnames()
