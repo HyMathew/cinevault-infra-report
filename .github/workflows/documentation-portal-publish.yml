@@ -26,11 +26,11 @@ jobs:
         run: |
           import hashlib, io, json, os, pathlib, stat, urllib.error, urllib.parse, urllib.request, zipfile
           REPO = 'HyMathew/cinevault-infra-report'
-          COMMIT = '61607341248dbba0f7440257a516e625ce0ea708'
-          RUN = 47428298442
-          ARTIFACT = 15892496102
-          DIGEST = '0c44a490f5ff4208dd306e6b721a8dadec883bdd6666c677a4a1adafb0dc77d4'
-          ARCHIVE_SIZE = 15149715
+          COMMIT = '1d0074b3e685fa121f63868ab4290b8325d014a7'
+          RUN = 47469118278
+          ARTIFACT = 15910379336
+          DIGEST = '5353690217f4f571e4a6c7a7beec87278ca853fd54c60e8b653e816a26535fb7'
+          ARCHIVE_SIZE = 15863667
           ROOT = f'https://api.github.com/repos/{REPO}/'
           headers = {'Authorization': 'Bearer ' + os.environ['GH_TOKEN'],
                      'Accept': 'application/vnd.github+json', 'User-Agent': 'CineVault-portal-promotion',
@@ -81,18 +81,18 @@ jobs:
               assert receipt['source_commit'] == COMMIT
               assert receipt['source_clean'] and receipt['tooling_clean']
               assert receipt['base'] == '/cinevault-infra-report'
-              assert receipt['source_pages'] == 76 and receipt['copied_assets'] == 262
-              assert receipt['keyboard_content_pages'] == 77
-              assert receipt['checks']['passed'] and receipt['checks']['htmlPages'] == 77
-              assert receipt['checks']['checkedLinks'] == 9524 and not receipt['checks']['errors']
+              assert receipt['source_pages'] == 79 and receipt['copied_assets'] == 276
+              assert receipt['keyboard_content_pages'] == 80
+              assert receipt['checks']['passed'] and receipt['checks']['htmlPages'] == 80
+              assert receipt['checks']['checkedLinks'] == 10045 and not receipt['checks']['errors']
               repro = json.loads(z.read('.cache/reproducibility.json'))
-              assert repro['passed'] and repro['builds'] == 2 and len(repro['files']) == 599
+              assert repro['passed'] and repro['builds'] == 2 and len(repro['files']) == 619
               dist = {n[5:]: z.read(n) for n in names if n.startswith('dist/') and not n.endswith('/')}
               assert set(dist) == {f['path'] for f in repro['files']}
               assert all(hashlib.sha256(dist[f['path']]).hexdigest() == f['sha256'] for f in repro['files'])
               browser = json.loads(z.read('.cache/browser-report/receipt.json'))
               assert browser['build_receipt'] == receipt and browser['passed']
-              assert len(browser['checks']) == 264 and all(c['passed'] for c in browser['checks'])
+              assert len(browser['checks']) == 273 and all(c['passed'] for c in browser['checks'])
               assert not browser['page_errors'] and browser['owned_server_stopped']
               pdf = dist['sources/report/enterprise-2.1/RT0705_CineVault_Mathieu_Kuhnapfel.pdf']
               assert hashlib.sha256(pdf).hexdigest() == '8c70cd4b392e9b79d70ff8a1a4b90f10cb674742faf4c11cfe94e43ea17eed5a'
@@ -162,26 +162,23 @@ jobs:
               assert hashlib.sha256(dist['sources/evidence/public/final-craft-rc2-review-20261203.json']).hexdigest() == 'f43b279d37884784e0ef0aa6b37c3c39dd76eb1c0ff970b3cb2af5b9bfe26f0d'
               assert hashlib.sha256(dist['sources/evidence/public/final-craft-rc2-scanner-review-20261204.json']).hexdigest() == '007945e1a0a3e9ff70cc716944d0f4d5ec9f51ac90f9aabf9b1b7c3214ef3368'
               home = dist['index.html'].decode('utf-8')
-              assert 'Livraison RT0705 RC3' in home and 'Release universitaire RC3' in home and 'cvdemo' in home
-              assert all(commit in home for commit in ('bdb6709', '5208001', '30f4244', 'e2c22dd'))
-              assert 'acceptation artistique reste ouverte' not in home
-              assert 'joignabilité évaluateur' in home
-              assert 'https://github.com/HyMathew/cinevault-infra-report/releases/download/v2.1.0-rt0705.rc3/delivery-manifest.json' in home
+              assert 'Auteur Edition' in home and 'RC4' in home and 'Évaluer le projet RT0705' in home
+              current = dist['guides/livraison/index.html'].decode('utf-8')
+              assert all(commit in current for commit in ('af94160', 'b9f5fe3', '5208001', '30f4244', 'e2c22dd'))
+              assert 'https://github.com/HyMathew/cinevault-infra-report/releases/download/v2.1.0-rt0705.rc4/delivery-manifest.json' in current
               evaluation = dist['guides/evaluation-rt0705/index.html'].decode('utf-8')
-              assert 'RC3 publiée et déployée le 4 décembre' in evaluation
-              assert 'Exécution encore à mener sur RemoteLabz' not in evaluation
-              assert 'v2.1.0-rt0705.rc3' in evaluation
+              assert 'RC4 en service depuis le 5 décembre' in evaluation and 'v2.1.0-rt0705.rc4' in evaluation
               firewall = dist['guides/firewall-remotelabz/index.html'].decode('utf-8')
               assert 'Activation progressive vérifiée' in firewall and 'La persistance au démarrage reste à observer' in firewall
               demo = dist['guides/demonstration-remotelabz/index.html'].decode('utf-8')
-              assert 'RC3 en service depuis le 4 décembre 2026' in demo and '47358448095' in demo
+              assert 'RC4 en service depuis le 5 décembre 2026' in demo and '47453410838' in demo
               target = pathlib.Path('qualified-site')
               target.mkdir(exist_ok=False)
               for name, content in dist.items():
                   dest = target.joinpath(*pathlib.PurePosixPath(name).parts)
                   dest.parent.mkdir(parents=True, exist_ok=True)
                   dest.write_bytes(content)
-          print('Verified qualified RC3 documentation: 599 exact dist files; 77 HTML; 9524 links; 264 retained browser checks.')
+          print('Verified RC4 portal: 619 dist files, 80 HTML pages, 10045 links, 273 browser checks.')
       - name: Package exact public files including linked dot-directory sources
         shell: bash
         run: |
@@ -190,7 +187,7 @@ jobs:
           import os, pathlib, tarfile
           with tarfile.open(pathlib.Path(os.environ['RUNNER_TEMP']) / 'artifact.tar') as t:
               files = [m for m in t.getmembers() if m.isfile()]
-              assert len(files) == 598
+              assert len(files) == 618
               assert all(m.isfile() or m.isdir() for m in t.getmembers())
               assert './sources/.github/workflows/browser-pair.yml' in t.getnames()
               assert './sources/.agents/skills/anti-slop-cinevault/LICENSE' in t.getnames()
