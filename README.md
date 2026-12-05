@@ -4,7 +4,7 @@
 
 **Une vidéothèque collaborative, du navigateur au stockage.** CineVault réunit un frontend Flask/Jinja, une API REST indépendante et des profils de déploiement Docker. Le socle pédagogique RT0705 reste reproductible en JSON ; la démonstration Enterprise ajoute MongoDB, HTTPS privé, segmentation Swarm et contrôles de sécurité.
 
-**Livraison universitaire : RC3 déployée · RC4 en qualification.** [Références et manifeste](docs/livraison.md) · [Évaluation RT0705](docs/evaluation-rt0705.md) · [Portail documentaire](https://hymathew.github.io/cinevault-infra-report/)
+**Livraison universitaire : RC4 · Auteur Edition · déployée le 5 décembre 2026.** [Références et manifeste](docs/livraison.md) · [Évaluation RT0705](docs/evaluation-rt0705.md) · [Portail documentaire](https://hymathew.github.io/cinevault-infra-report/)
 
 ## Le projet en pratique
 

@@ -1,10 +1,10 @@
 # Démonstration durable RemoteLabz (CineVault universitaire)
 
-## RC3 en service depuis le 4 décembre 2026
+## RC4 en service depuis le 5 décembre 2026
 
-Le service Web `cvdemo_web` utilise le [commit attesté bdb6709](https://github.com/HyMathew/cinevault-web/actions/runs/47358448095). Après bascule, les trois nœuds sont prêts, les six services sont disponibles, TLS 1.3 et les accès par rôle sont vérifiés depuis OpenVPN. La spécification Swarm précédente permet de revenir à RC2. La qualification de l’accès du poste évaluateur reste ouverte. [Manifeste RC3](https://github.com/HyMathew/cinevault-infra-report/releases/download/v2.1.0-rt0705.rc3/delivery-manifest.json).
+Le service Web `cvdemo_web` utilise le [commit attesté af94160](https://github.com/HyMathew/cinevault-web/actions/runs/47453410838). Après bascule du seul service Web, les trois nœuds sont prêts, les six services sont disponibles, TLS 1.3 et les accès par rôle sont vérifiés depuis OpenVPN. La spécification Swarm précédente permet de revenir à RC3. La qualification de l’accès du poste évaluateur reste ouverte. [Manifeste RC4](https://github.com/HyMathew/cinevault-infra-report/releases/download/v2.1.0-rt0705.rc4/delivery-manifest.json) · [Historique RC3](https://github.com/HyMathew/cinevault-infra-report/releases/tag/v2.1.0-rt0705.rc3).
 
-Les trois pare-feu hôtes IPv4/IPv6 sont actifs et leurs unités sont activées au démarrage. La vérification a observé cinq overlays applicatifs chiffrés et l’absence de publication directe de l’API et de MongoDB. Le redémarrage de maintenance après activation des règles reste à vérifier. Le repli local Compose a été testé depuis les trois clones propres de RC3. [Guide des pare-feu](firewall-remotelabz.md) · [Démarrage et exercices RT0705](evaluation-rt0705.md).
+Les trois pare-feu hôtes IPv4/IPv6 sont actifs et leurs unités sont activées au démarrage. La vérification post-déploiement du 5 décembre a observé cinq overlays applicatifs chiffrés, l’absence de publication directe de l’API et de MongoDB et la santé de la stack v1. Le redémarrage de maintenance après activation des règles reste à vérifier. Le repli local Compose a été testé avec les trois révisions RC4, dont les arbres ont été comparés à des sources publiques récupérées sans identifiant. [Guide des pare-feu](firewall-remotelabz.md) · [Démarrage et exercices RT0705](evaluation-rt0705.md).
 
 ## Mise en service observée le 3 décembre 2026
 

@@ -1,6 +1,8 @@
 # CineVault Magnum Opus — guide opérationnel
 
-Ce guide permet de rejouer les parcours de la livraison universitaire RC3 et des jalons locaux de Magnum Opus et de retrouver leurs règles. [Contrat REST](api.md) · [Acteurs et droits](actors-use-cases.md) · [Profils de déploiement](deployment-profiles.md) · [Feu amont OpenSSL](quality/OPENSSL_ADVISORY_GATE.md) · [Qualification Enterprise 2.1](quality/ENTERPRISE_21_QUALIFICATION.md) La RC3 publiée est le périmètre universitaire approuvé ; les jalons suivants sont historiques et ne clôturent pas automatiquement Magnum Opus. [Manifeste RC3](https://github.com/HyMathew/cinevault-infra-report/releases/download/v2.1.0-rt0705.rc3/delivery-manifest.json).
+La livraison universitaire courante est [RC4 Auteur](livraison.md). Les travaux Magnum Opus et les jalons datés restent disponibles pour la reprise après le rendu.
+
+Ce guide permet de rejouer les parcours de la livraison universitaire RC3 et des jalons locaux de Magnum Opus et de retrouver leurs règles. [Contrat REST](api.md) · [Acteurs et droits](actors-use-cases.md) · [Profils de déploiement](deployment-profiles.md) · [Feu amont OpenSSL](quality/OPENSSL_ADVISORY_GATE.md) · [Qualification Enterprise 2.1](quality/ENTERPRISE_21_QUALIFICATION.md) RC3 était le périmètre universitaire approuvé du 4 décembre ; les jalons suivants sont historiques et ne clôturent pas automatiquement Magnum Opus. [Manifeste RC3](https://github.com/HyMathew/cinevault-infra-report/releases/download/v2.1.0-rt0705.rc3/delivery-manifest.json).
 
 ## Références datées et provenance historique
 
