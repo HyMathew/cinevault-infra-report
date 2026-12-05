@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 650" width="1120" height="650" role="img">
+<title>Œuvres, exemplaires et circulation</title><desc>Relations entre objets métier, collections privées, prêts, réservations et sessions.</desc>
+<defs><marker id="arr" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto-start-reverse"><path d="M0 0L9 4.5L0 9" fill="#cab7ff"/></marker></defs>
+<rect width="1120" height="650" fill="#100d18"/>
+<text x="48" y="44" font-size="15" font-family="Consolas, monospace" font-weight="400"  text-anchor="start" fill="#cab7ff">CINEVAULT     /     ARCHITECTURE &amp; EXPLOITATION</text>
+<text x="48" y="103" font-size="42" font-family="Georgia, serif" font-weight="400" font-style="italic" text-anchor="start" fill="#f6f1ff">Œuvres, exemplaires et circulation</text>
+<text x="49" y="135" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400"  text-anchor="start" fill="#c7bdd6">Modèle logique Enterprise · une référence représente un lien, pas une jointure SQL.</text>
+<path d="M48 158L1072 158" fill="none" stroke="#625575" stroke-width="2"   />
+<rect x="48" y="195" width="228" height="111" rx="5" fill="#1e182a" stroke="#625575" stroke-width="1.5" />
+<text x="66" y="229" font-size="21" font-family="Arial, Helvetica, sans-serif" font-weight="700"  text-anchor="start" fill="#f6f1ff">Œuvre · movies</text>
+<text x="66" y="258" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400"  text-anchor="start" fill="#c7bdd6">Titre, année, genre</text>
+<text x="66" y="281" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400"  text-anchor="start" fill="#c7bdd6">Métadonnées</text>
+<rect x="449" y="195" width="222" height="111" rx="5" fill="#1e182a" stroke="#625575" stroke-width="1.5" />
+<text x="467" y="229" font-size="21" font-family="Arial, Helvetica, sans-serif" font-weight="700"  text-anchor="start" fill="#f6f1ff">Exemplaire · copies</text>
+<text x="467" y="258" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400"  text-anchor="start" fill="#c7bdd6">Support · état</text>
+<text x="467" y="281" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400"  text-anchor="start" fill="#c7bdd6">Référence œuvre</text>
+<rect x="846" y="195" width="225" height="111" rx="5" fill="#1e182a" stroke="#625575" stroke-width="1.5" />
+<text x="864" y="229" font-size="21" font-family="Arial, Helvetica, sans-serif" font-weight="700"  text-anchor="start" fill="#f6f1ff">Prêt · loans</text>
+<text x="864" y="258" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400"  text-anchor="start" fill="#c7bdd6">Membre · statut</text>
+<text x="864" y="281" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400"  text-anchor="start" fill="#c7bdd6">Copie lors de l’attribution</text>
+<rect x="48" y="430" width="228" height="112" rx="5" fill="#1e182a" stroke="#625575" stroke-width="1.5" />
+<text x="66" y="464" font-size="21" font-family="Arial, Helvetica, sans-serif" font-weight="700"  text-anchor="start" fill="#f6f1ff">Compte · users</text>
+<text x="66" y="493" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400"  text-anchor="start" fill="#c7bdd6">Rôle · statut</text>
+<text x="66" y="516" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400"  text-anchor="start" fill="#c7bdd6">Session opaque</text>
+<rect x="449" y="430" width="222" height="112" rx="5" fill="#1e182a" stroke="#625575" stroke-width="1.5" />
+<text x="467" y="464" font-size="21" font-family="Arial, Helvetica, sans-serif" font-weight="700"  text-anchor="start" fill="#f6f1ff">Collection privée</text>
+<text x="467" y="493" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400"  text-anchor="start" fill="#c7bdd6">Propriétaire · œuvre</text>
+<text x="467" y="516" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400"  text-anchor="start" fill="#c7bdd6">Favori / possédé / vu</text>
+<rect x="846" y="430" width="225" height="112" rx="5" fill="#1e182a" stroke="#625575" stroke-width="1.5" />
+<text x="864" y="464" font-size="21" font-family="Arial, Helvetica, sans-serif" font-weight="700"  text-anchor="start" fill="#f6f1ff">Réservation</text>
+<text x="864" y="493" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400"  text-anchor="start" fill="#c7bdd6">Membre · œuvre</text>
+<text x="864" y="516" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400"  text-anchor="start" fill="#c7bdd6">File FIFO · état</text>
+<path d="M279 250L444 250" fill="none" stroke="#cab7ff" stroke-width="2"  marker-end="url(#arr)" />
+<text x="321" y="238" font-size="16" font-family="Consolas, monospace" font-weight="400"  text-anchor="start" fill="#c7bdd6">1 → n</text>
+<path d="M675 250L841 250" fill="none" stroke="#cab7ff" stroke-width="2"  marker-end="url(#arr)" />
+<text x="715" y="238" font-size="16" font-family="Consolas, monospace" font-weight="400"  text-anchor="start" fill="#c7bdd6">historique</text>
+<path d="M278 485L444 485" fill="none" stroke="#cab7ff" stroke-width="2"  marker-end="url(#arr)" />
+<text x="324" y="471" font-size="16" font-family="Consolas, monospace" font-weight="400"  text-anchor="start" fill="#c7bdd6">1 → n</text>
+<path d="M162 310L162 365" fill="none" stroke="#625575" stroke-width="2"   />
+<path d="M162 365L561 365" fill="none" stroke="#625575" stroke-width="2"   />
+<path d="M561 365L561 425" fill="none" stroke="#cab7ff" stroke-width="2"  marker-end="url(#arr)" />
+<path d="M561 365L950 365" fill="none" stroke="#625575" stroke-width="2"   />
+<path d="M950 365L950 425" fill="none" stroke="#cab7ff" stroke-width="2"  marker-end="url(#arr)" />
+<text x="278" y="390" font-size="16" font-family="Arial, Helvetica, sans-serif" font-weight="400"  text-anchor="start" fill="#c7bdd6">référence œuvre</text>
+<path d="M278 523L438 570" fill="none" stroke="#625575" stroke-width="2"   />
+<path d="M438 570L959 570" fill="none" stroke="#625575" stroke-width="2"   />
+<path d="M959 570L959 546" fill="none" stroke="#cab7ff" stroke-width="2"  marker-end="url(#arr)" />
+<text x="490" y="590" font-size="16" font-family="Consolas, monospace" font-weight="400"  text-anchor="start" fill="#c7bdd6">référence membre</text>
+<path d="M48 596L1072 596" fill="none" stroke="#625575" stroke-width="2"   />
+<text x="48" y="625" font-size="15" font-family="Arial, Helvetica, sans-serif" font-weight="400"  text-anchor="start" fill="#c7bdd6">Schéma de synthèse • Les sessions et reçus idempotents, versions et audit sont détaillés dans le dictionnaire.</text>
+</svg>

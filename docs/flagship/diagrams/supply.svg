@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 605" width="1120" height="605" role="img">
+<title>De Git au conteneur</title><desc>La chaîne passe du commit par les tests Windows Ubuntu, l&#x27;image scannée, GHCR, l&#x27;attestation et le déploiement par digest.</desc>
+<defs><marker id="arr" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto-start-reverse"><path d="M0 0L9 4.5L0 9" fill="#cab7ff"/></marker></defs>
+<rect width="1120" height="605" fill="#100d18"/>
+<text x="48" y="44" font-size="15" font-family="Consolas, monospace" font-weight="400"  text-anchor="start" fill="#cab7ff">CINEVAULT     /     ARCHITECTURE &amp; EXPLOITATION</text>
+<text x="48" y="103" font-size="42" font-family="Georgia, serif" font-weight="400" font-style="italic" text-anchor="start" fill="#f6f1ff">De Git au conteneur</text>
+<text x="49" y="135" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400"  text-anchor="start" fill="#c7bdd6">Lien vérifiable entre une source, une image immuable et son exécution.</text>
+<path d="M48 158L1072 158" fill="none" stroke="#625575" stroke-width="2"   />
+<rect x="48" y="194" width="229" height="118" rx="5" fill="#1e182a" stroke="#625575" stroke-width="1.5" />
+<text x="66" y="228" font-size="21" font-family="Arial, Helvetica, sans-serif" font-weight="700"  text-anchor="start" fill="#f6f1ff">Commit</text>
+<text x="66" y="257" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400"  text-anchor="start" fill="#c7bdd6">Source exacte</text>
+<text x="66" y="280" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400"  text-anchor="start" fill="#c7bdd6">Refs Git</text>
+<path d="M280 253L307 253" fill="none" stroke="#cab7ff" stroke-width="2"  marker-end="url(#arr)" />
+<rect x="313" y="194" width="229" height="118" rx="5" fill="#1e182a" stroke="#625575" stroke-width="1.5" />
+<text x="331" y="228" font-size="21" font-family="Arial, Helvetica, sans-serif" font-weight="700"  text-anchor="start" fill="#f6f1ff">Qualité</text>
+<text x="331" y="257" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400"  text-anchor="start" fill="#c7bdd6">Windows + Ubuntu</text>
+<text x="331" y="280" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400"  text-anchor="start" fill="#c7bdd6">Unitaires · contrats</text>
+<path d="M545 253L572 253" fill="none" stroke="#cab7ff" stroke-width="2"  marker-end="url(#arr)" />
+<rect x="578" y="194" width="229" height="118" rx="5" fill="#1e182a" stroke="#625575" stroke-width="1.5" />
+<text x="596" y="228" font-size="21" font-family="Arial, Helvetica, sans-serif" font-weight="700"  text-anchor="start" fill="#f6f1ff">Image</text>
+<text x="596" y="257" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400"  text-anchor="start" fill="#c7bdd6">Build · non-root</text>
+<text x="596" y="280" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400"  text-anchor="start" fill="#c7bdd6">Scan High/Critical</text>
+<path d="M810 253L837 253" fill="none" stroke="#cab7ff" stroke-width="2"  marker-end="url(#arr)" />
+<rect x="843" y="194" width="229" height="118" rx="5" fill="#1e182a" stroke="#cab7ff" stroke-width="1.5" />
+<text x="861" y="228" font-size="21" font-family="Arial, Helvetica, sans-serif" font-weight="700"  text-anchor="start" fill="#f6f1ff">GHCR</text>
+<text x="861" y="257" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400"  text-anchor="start" fill="#c7bdd6">Image par digest</text>
+<text x="861" y="280" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400"  text-anchor="start" fill="#c7bdd6">Provenance signée</text>
+<path d="M952 315L952 365" fill="none" stroke="#cab7ff" stroke-width="2"  marker-end="url(#arr)" />
+<rect x="578" y="372" width="494" height="128" rx="5" fill="#1e182a" stroke="#cab7ff" stroke-width="1.5" />
+<text x="596" y="406" font-size="21" font-family="Arial, Helvetica, sans-serif" font-weight="700"  text-anchor="start" fill="#f6f1ff">Déployer l’image vérifiée</text>
+<text x="596" y="435" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400"  text-anchor="start" fill="#c7bdd6">Contrôler identité, santé, rôle et accès</text>
+<text x="596" y="458" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400"  text-anchor="start" fill="#c7bdd6">Référence exacte dans le manifeste</text>
+<rect x="48" y="372" width="470" height="128" rx="5" fill="#1e182a" stroke="#625575" stroke-width="1.5" />
+<text x="66" y="406" font-size="21" font-family="Arial, Helvetica, sans-serif" font-weight="700"  text-anchor="start" fill="#f6f1ff">Conserver la spécification précédente</text>
+<text x="66" y="435" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400"  text-anchor="start" fill="#c7bdd6">Le gestionnaire Swarm pilote le retour</text>
+<text x="66" y="458" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400"  text-anchor="start" fill="#c7bdd6">Image antérieure disponible · contrôle de santé</text>
+<path d="M574 435L523 435" fill="none" stroke="#cab7ff" stroke-width="2"  marker-end="url(#arr)" />
+<path d="M48 551L1072 551" fill="none" stroke="#625575" stroke-width="2"   />
+<text x="48" y="580" font-size="15" font-family="Arial, Helvetica, sans-serif" font-weight="400"  text-anchor="start" fill="#c7bdd6">Provenance et scan ont des périmètres distincts • L’attestation relie la source à l’image, sans garantir zéro vulnérabilité.</text>
+</svg>

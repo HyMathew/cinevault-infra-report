@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 655" width="1120" height="655" role="img">
+<title>Le laboratoire distribué</title><desc>Trois VM. VM1 héberge le Web et le proxy, VM2 API et données, VM3 manager en Drain. Deux stacks distinctes et overlays chiffrés.</desc>
+<defs><marker id="arr" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto-start-reverse"><path d="M0 0L9 4.5L0 9" fill="#cab7ff"/></marker></defs>
+<rect width="1120" height="655" fill="#100d18"/>
+<text x="48" y="44" font-size="15" font-family="Consolas, monospace" font-weight="400"  text-anchor="start" fill="#cab7ff">CINEVAULT     /     ARCHITECTURE &amp; EXPLOITATION</text>
+<text x="48" y="103" font-size="42" font-family="Georgia, serif" font-weight="400" font-style="italic" text-anchor="start" fill="#f6f1ff">Le laboratoire distribué</text>
+<text x="49" y="135" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400"  text-anchor="start" fill="#c7bdd6">Placement Swarm observé sur RemoteLabz · zones simplifiées, pas d’adresses publiques.</text>
+<path d="M48 158L1072 158" fill="none" stroke="#625575" stroke-width="2"   />
+<rect x="48" y="188" width="230" height="102" rx="5" fill="#1e182a" stroke="#625575" stroke-width="1.5" />
+<text x="66" y="222" font-size="21" font-family="Arial, Helvetica, sans-serif" font-weight="700"  text-anchor="start" fill="#f6f1ff">OpenVPN</text>
+<text x="66" y="251" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400"  text-anchor="start" fill="#c7bdd6">Client autorisé</text>
+<text x="66" y="274" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400"  text-anchor="start" fill="#c7bdd6">TCP 8443 · HTTPS</text>
+<rect x="436" y="188" width="248" height="102" rx="5" fill="#1e182a" stroke="#cab7ff" stroke-width="1.5" />
+<text x="454" y="222" font-size="21" font-family="Arial, Helvetica, sans-serif" font-weight="700"  text-anchor="start" fill="#f6f1ff">VM3 · manager</text>
+<text x="454" y="251" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400"  text-anchor="start" fill="#c7bdd6">Leader / Drain</text>
+<text x="454" y="274" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400"  text-anchor="start" fill="#c7bdd6">Aucune tâche applicative</text>
+<text x="737" y="218" font-size="16" font-family="Consolas, monospace" font-weight="400"  text-anchor="start" fill="#c7bdd6">Plan de contrôle</text>
+<text x="737" y="246" font-size="16" font-family="Consolas, monospace" font-weight="400"  text-anchor="start" fill="#c7bdd6">2377 TCP → manager</text>
+<rect x="48" y="340" width="470" height="235" rx="2" fill="#100d18" stroke="#625575" stroke-width="1.5" stroke-dasharray="7 5"/>
+<rect x="602" y="340" width="470" height="235" rx="2" fill="#100d18" stroke="#625575" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="67" y="374" font-size="22" font-family="Arial, Helvetica, sans-serif" font-weight="700"  text-anchor="start" fill="#f6f1ff">VM1 · worker Web</text>
+<text x="621" y="374" font-size="22" font-family="Arial, Helvetica, sans-serif" font-weight="700"  text-anchor="start" fill="#f6f1ff">VM2 · worker données</text>
+<rect x="67" y="402" width="205" height="130" rx="5" fill="#1e182a" stroke="#625575" stroke-width="1.5" />
+<text x="85" y="436" font-size="21" font-family="Arial, Helvetica, sans-serif" font-weight="700"  text-anchor="start" fill="#f6f1ff">cvdemo · Caddy</text>
+<text x="85" y="465" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400"  text-anchor="start" fill="#c7bdd6">8443 en mode host</text>
+<text x="85" y="488" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400"  text-anchor="start" fill="#c7bdd6">TLS 1.3</text>
+<rect x="290" y="402" width="210" height="130" rx="5" fill="#1e182a" stroke="#625575" stroke-width="1.5" />
+<text x="308" y="436" font-size="21" font-family="Arial, Helvetica, sans-serif" font-weight="700"  text-anchor="start" fill="#f6f1ff">cvdemo · Web</text>
+<text x="308" y="465" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400"  text-anchor="start" fill="#c7bdd6">5000 · edge/front</text>
+<text x="308" y="488" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400"  text-anchor="start" fill="#c7bdd6">v1 · Web 8080</text>
+<rect x="620" y="402" width="202" height="130" rx="5" fill="#1e182a" stroke="#625575" stroke-width="1.5" />
+<text x="638" y="436" font-size="21" font-family="Arial, Helvetica, sans-serif" font-weight="700"  text-anchor="start" fill="#f6f1ff">cvdemo · API</text>
+<text x="638" y="465" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400"  text-anchor="start" fill="#c7bdd6">8000 · front/data</text>
+<text x="638" y="488" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400"  text-anchor="start" fill="#c7bdd6">v1 · API + JSON</text>
+<rect x="839" y="402" width="214" height="130" rx="5" fill="#1e182a" stroke="#cab7ff" stroke-width="1.5" />
+<text x="857" y="436" font-size="21" font-family="Arial, Helvetica, sans-serif" font-weight="700"  text-anchor="start" fill="#f6f1ff">MongoDB</text>
+<text x="857" y="465" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400"  text-anchor="start" fill="#c7bdd6">27017 · data</text>
+<text x="857" y="488" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400"  text-anchor="start" fill="#c7bdd6">Volume local</text>
+<path d="M163 290L163 334" fill="none" stroke="#cab7ff" stroke-width="2"  marker-end="url(#arr)" />
+<path d="M454 331L514 295" fill="none" stroke="#cab7ff" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#arr)" />
+<path d="M672 331L609 295" fill="none" stroke="#cab7ff" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#arr)" />
+<path d="M274 469L286 469" fill="none" stroke="#cab7ff" stroke-width="2"  marker-end="url(#arr)" />
+<path d="M504 461L616 461" fill="none" stroke="#cab7ff" stroke-width="2"  marker-end="url(#arr)" marker-start="url(#arr)"/>
+<text x="535" y="447" font-size="16" font-family="Consolas, monospace" font-weight="400"  text-anchor="start" fill="#cab7ff">front</text>
+<path d="M824 469L835 469" fill="none" stroke="#cab7ff" stroke-width="2"  marker-end="url(#arr)" />
+<text x="65" y="560" font-size="16" font-family="Arial, Helvetica, sans-serif" font-weight="400"  text-anchor="start" fill="#cab7ff">edge + entry + front + data : overlay chiffré</text>
+<text x="620" y="560" font-size="16" font-family="Arial, Helvetica, sans-serif" font-weight="400"  text-anchor="start" fill="#9ce6c3">API / MongoDB : aucun port hôte</text>
+<path d="M48 601L1072 601" fill="none" stroke="#625575" stroke-width="2"   />
+<text x="48" y="630" font-size="15" font-family="Arial, Helvetica, sans-serif" font-weight="400"  text-anchor="start" fill="#c7bdd6">Deux stacks distinctes • Les pairs Swarm échangent 7946 TCP/UDP, 4789 UDP et ESP. Manager unique.</text>
+</svg>

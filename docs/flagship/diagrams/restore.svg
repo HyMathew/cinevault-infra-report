@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 570" width="1120" height="570" role="img">
+<title>Sauvegarder, puis restaurer</title><desc>Geler les écritures, dumper et chiffrer avec age, conserver une copie hors VM, restaurer dans une cible neuve et vérifier collections et index.</desc>
+<defs><marker id="arr" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto-start-reverse"><path d="M0 0L9 4.5L0 9" fill="#cab7ff"/></marker></defs>
+<rect width="1120" height="570" fill="#100d18"/>
+<text x="48" y="44" font-size="15" font-family="Consolas, monospace" font-weight="400"  text-anchor="start" fill="#cab7ff">CINEVAULT     /     ARCHITECTURE &amp; EXPLOITATION</text>
+<text x="48" y="103" font-size="42" font-family="Georgia, serif" font-weight="400" font-style="italic" text-anchor="start" fill="#f6f1ff">Sauvegarder, puis restaurer</text>
+<text x="49" y="135" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400"  text-anchor="start" fill="#c7bdd6">MongoDB cvdemo · création et restauration logique dans une base indépendante.</text>
+<path d="M48 158L1072 158" fill="none" stroke="#625575" stroke-width="2"   />
+<rect x="48" y="211" width="222" height="138" rx="5" fill="#1e182a" stroke="#625575" stroke-width="1.5" />
+<text x="66" y="245" font-size="21" font-family="Arial, Helvetica, sans-serif" font-weight="700"  text-anchor="start" fill="#f6f1ff">Source</text>
+<text x="66" y="274" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400"  text-anchor="start" fill="#c7bdd6">Primaire MongoDB</text>
+<text x="66" y="297" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400"  text-anchor="start" fill="#c7bdd6">Gel des writers</text>
+<text x="66" y="320" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400"  text-anchor="start" fill="#c7bdd6">Inventaire contrôlé</text>
+<rect x="317" y="211" width="222" height="138" rx="5" fill="#1e182a" stroke="#625575" stroke-width="1.5" />
+<text x="335" y="245" font-size="21" font-family="Arial, Helvetica, sans-serif" font-weight="700"  text-anchor="start" fill="#f6f1ff">Archive age</text>
+<text x="335" y="274" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400"  text-anchor="start" fill="#c7bdd6">Dump logique</text>
+<text x="335" y="297" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400"  text-anchor="start" fill="#c7bdd6">Chiffrement en flux</text>
+<text x="335" y="320" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400"  text-anchor="start" fill="#c7bdd6">Identité et empreinte</text>
+<rect x="587" y="211" width="222" height="138" rx="5" fill="#1e182a" stroke="#625575" stroke-width="1.5" />
+<text x="605" y="245" font-size="21" font-family="Arial, Helvetica, sans-serif" font-weight="700"  text-anchor="start" fill="#f6f1ff">Hors VM</text>
+<text x="605" y="274" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400"  text-anchor="start" fill="#c7bdd6">Copie chiffrée</text>
+<text x="605" y="297" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400"  text-anchor="start" fill="#c7bdd6">Vérifier / conserver</text>
+<text x="605" y="320" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400"  text-anchor="start" fill="#c7bdd6">Clé séparée</text>
+<rect x="850" y="211" width="222" height="138" rx="5" fill="#1e182a" stroke="#625575" stroke-width="1.5" />
+<text x="868" y="245" font-size="21" font-family="Arial, Helvetica, sans-serif" font-weight="700"  text-anchor="start" fill="#f6f1ff">Cible neuve</text>
+<text x="868" y="274" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400"  text-anchor="start" fill="#c7bdd6">Processus distinct</text>
+<text x="868" y="297" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400"  text-anchor="start" fill="#c7bdd6">Base vide + volumes</text>
+<text x="868" y="320" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400"  text-anchor="start" fill="#c7bdd6">Collections et index</text>
+<path d="M273 278L311 278" fill="none" stroke="#cab7ff" stroke-width="2"  marker-end="url(#arr)" />
+<path d="M542 278L581 278" fill="none" stroke="#cab7ff" stroke-width="2"  marker-end="url(#arr)" />
+<path d="M812 278L844 278" fill="none" stroke="#cab7ff" stroke-width="2"  marker-end="url(#arr)" />
+<text x="48" y="414" font-size="22" font-family="Arial, Helvetica, sans-serif" font-weight="700"  text-anchor="start" fill="#f6f1ff">Le volume local persiste lors de la recréation des conteneurs.</text>
+<text x="48" y="447" font-size="18" font-family="Arial, Helvetica, sans-serif" font-weight="400"  text-anchor="start" fill="#c7bdd6">La copie hors VM est une sauvegarde. La restauration vérifie la capacité à la relire.</text>
+<path d="M48 516L1072 516" fill="none" stroke="#625575" stroke-width="2"   />
+<text x="48" y="545" font-size="15" font-family="Arial, Helvetica, sans-serif" font-weight="400"  text-anchor="start" fill="#c7bdd6">Source opérateur • Restauration isolée démontrée ; ni réplication multi-hôte ni objectif RTO/RPO garanti.</text>
+</svg>

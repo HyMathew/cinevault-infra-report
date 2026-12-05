@@ -1,0 +1,120 @@
+---
+import DefaultHero from '@astrojs/starlight/components/Hero.astro';
+const root = import.meta.env.BASE_URL.replace(/\/$/, '');
+const isHome = Astro.url.pathname.replace(/\/$/, '') === root;
+const local = path => root + '/' + path;
+const art = local('sources/docs/flagship/film-desktop.webp');
+const mobile = local('sources/docs/flagship/film-mobile.webp');
+---
+{isHome ? <section class="flagship-hero" aria-labelledby="_top">
+  <div class="flagship-title">
+    <p class="flagship-edition">CineVault · Auteur Edition · Candidat RC4</p>
+    <h1 id="_top" data-page-title>Du cinéma<br/> au système.</h1>
+  </div>
+  <div class="flagship-intro">
+    <p class="flagship-subtitle">Une vidéothèque collaborative, trois tiers applicatifs et un laboratoire distribué.</p>
+    <nav class="flagship-actions" aria-label="Accès principaux">
+      <a class="primary-action" href={local('guides/evaluation-rt0705/')}>Évaluer le projet RT0705 <span aria-hidden="true">→</span></a>
+      <a class="secondary-action" href={local('guides/livraison/')}>Versions et preuves <span aria-hidden="true">→</span></a>
+    </nav>
+  </div>
+  <div class="flagship-scene">
+    <figure class="desktop-frame">
+      <img src={art} alt="Capture réelle de la fiche Charge dans CineVault Auteur Edition." width="1440" height="900" fetchpriority="high" decoding="async" />
+      <figcaption>Interface Auteur · vue desktop</figcaption>
+    </figure>
+    <figure class="mobile-frame">
+      <img src={mobile} alt="La même fiche dans le navigateur à 390 pixels de large." width="390" height="844" decoding="async" />
+      <figcaption>390 px</figcaption>
+    </figure>
+    <a class="scene-credits" href={local('guides/flagship/')}>Captures et crédits · Charge, Blender Studio, CC BY 4.0</a>
+  </div>
+  <div class="flagship-facts">
+    <a href={local('guides/requirements/traceability/')}><strong>28</strong><span>Exigences RT0705</span></a>
+    <a href={local('guides/architecture-flagship/')}><strong>3</strong><span>VM RemoteLabz</span></a>
+    <a href={local('guides/deployment-profiles/')}><strong>2</strong><span>Stockages, JSON / MongoDB</span></a>
+  </div>
+</section> : <DefaultHero />}
+<style>
+.flagship-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  gap: 1.15rem;
+  padding: clamp(1.1rem, 2.9vw, 2.9rem);
+  background: #100d18;
+  color: #f6f1ff;
+  border: 1px solid #625575;
+  border-radius: .45rem;
+  overflow: hidden;
+}
+.flagship-title { position: relative; z-index: 1; }
+.flagship-edition {
+  color: #cab7ff;
+  font: 600 .86rem/1.5 Arial, sans-serif;
+  letter-spacing: .045em;
+  margin-block: 0 .65rem;
+}
+.flagship-title h1 {
+  font: italic 400 clamp(3rem, 4.7vw, 5.1rem)/.99 Georgia, serif;
+  letter-spacing: -.062em;
+  color: #f6f1ff;
+  margin: 0;
+}
+.flagship-subtitle { max-inline-size: 43ch; color: #d5cce4; font-size: 1.05rem; margin-block: 0 .9rem; }
+.flagship-actions { display: flex; flex-direction: column; align-items: flex-start; gap: .5rem; }
+.flagship-actions a {
+  display: inline-flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+  gap: .5rem 1rem; min-block-size: 44px; padding: .65rem .9rem; text-decoration: none; border: 1px solid #8677a0;
+  border-radius: .25rem 1rem 1rem .25rem; font-weight: 700; transition: background-color .18s ease, border-color .18s ease;
+}
+.primary-action { background: #cab7ff; color: #100d18; }
+.primary-action:hover { background: #e5d9ff; }
+.secondary-action { color: #f6f1ff; }
+.secondary-action:hover { background: #332744; border-color: #cab7ff; }
+.flagship-hero a:focus-visible { outline: 3px solid #cab7ff; outline-offset: 3px; }
+.flagship-scene {
+  position: relative; display: grid; grid-template-columns: minmax(0,1fr) 22%;
+  align-items: end; gap: .8rem; padding-block-start: .4rem; grid-column: 1/-1;
+}
+.flagship-scene::before {
+  content: ''; z-index: -1; position: absolute; inset: -6% -3% 4% -5%;
+  background: #332749;
+  clip-path: polygon(0 54%,80% 0,100% 91%);
+  pointer-events: none;
+}
+.flagship-scene figure { margin: 0; min-width: 0; }
+.flagship-scene img { display: block; width: 100%; height: auto; border: 1px solid #817296; border-radius: .25rem; }
+.flagship-scene figcaption { color: #c7bdd6; font-size: .75rem; margin-top: .35rem; }
+.mobile-frame { margin-bottom: .4rem !important; }
+.scene-credits { grid-column: 1/-1; color: #cab7ff; font-size: .75rem; text-underline-offset: .14rem; overflow-wrap: anywhere; }
+.flagship-facts {
+  display: grid; grid-template-columns: repeat(3,minmax(0,1fr));
+  grid-column: 1/-1; border-top: 1px solid #625575; padding-block-start: .7rem;
+}
+.flagship-facts a { color: #f6f1ff; display: flex; flex-direction: column; gap: .2rem; text-decoration: none; padding: .4rem .6rem; overflow-wrap: anywhere; }
+.flagship-facts a + a { border-left: 1px solid #625575; }
+.flagship-facts strong { font-family: Georgia,serif; font-size: clamp(1.9rem,3.4vw,2.7rem); line-height: 1.1; font-weight: 400; font-style: italic; color: #cab7ff; }
+.flagship-facts span { font-size: .82rem; }
+.flagship-facts a:hover span { text-decoration: underline; }
+@media (min-width: 65rem) {
+  .flagship-hero { grid-template-columns: minmax(0,1.07fr) minmax(0,.93fr); align-items: end; }
+  .flagship-intro { padding-bottom: .08rem; }
+  .flagship-actions { flex-direction: row; flex-wrap: wrap; }
+  .flagship-actions a { font-size: .9rem; }
+  .flagship-scene { grid-template-columns: minmax(0,1fr) 22%; gap: .85rem; }
+}
+@media (max-width: 38rem) {
+  .flagship-actions { flex-direction: column; align-items: stretch; }
+  .flagship-actions a { font-size: .92rem; }
+  .flagship-title h1 { font-size: clamp(2.4rem,12vw,3.4rem); }
+  .flagship-facts a { padding-inline: .25rem; }
+  .flagship-facts span { font-size: .75rem; }
+  .flagship-scene { grid-template-columns: minmax(0,1fr); }
+  .mobile-frame { display: none; }
+  .flagship-scene .scene-credits { font-size: .72rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flagship-hero * { transition: none; }
+}
+</style>

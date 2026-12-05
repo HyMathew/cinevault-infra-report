@@ -214,7 +214,25 @@ export async function prepare({ repoRoot, outputRoot, base = '/' }) {
     manifest.tooling_clean = tooling.stdout.length === 0;
   }
   for (const page of pages.values()) {
-    const generated = '---\ntitle: ' + JSON.stringify(page.title) + '\n---\n\n' + parser.stringify(page.tree);
+    const isFlagshipHome = page.source === 'README.md' && assets.has('docs/flagship/film-desktop.webp');
+    let layout = '';
+    if (isFlagshipHome) {
+      // The authored Starlight hero shows these real captures at the opening.
+      // Keep the originals linked and hashed in the source manifest and avoid
+      // repeating the GitHub banner and the desktop capture just below it.
+      const redundant = new Set([
+        base + '/sources/docs/flagship/cover.svg',
+        base + '/sources/docs/flagship/film-desktop.webp',
+      ]);
+      page.tree.children = page.tree.children.filter(node => {
+        if (node.type !== 'paragraph' || node.children?.length !== 1) return true;
+        const child = node.children[0];
+        const image = child.type === 'link' && child.children?.length === 1 ? child.children[0] : child;
+        return image.type !== 'image' || !redundant.has(image.url);
+      });
+      layout = '\nhero: {}\ntableOfContents: false';
+    }
+    const generated = '---\ntitle: ' + JSON.stringify(page.title) + layout + '\n---\n\n' + parser.stringify(page.tree);
     const filename = page.entryPath ? page.entryPath + '.md' : 'index.md';
     const destination = path.join(output, 'src/content/docs', filename);
     await mkdir(path.dirname(destination), { recursive: true });

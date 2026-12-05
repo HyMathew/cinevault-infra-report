@@ -55,6 +55,8 @@ def main():
                 )
                 assert resolved.exists(), f"Missing local link: {target} in {path.name}"
     diagrams = list((ROOT / "docs").glob("*diagrams/*.svg"))
+    diagrams.extend((ROOT / "docs/flagship/diagrams").glob("*.svg"))
+    diagrams.append(ROOT / "docs/flagship/cover.svg")
     diagrams.extend((ROOT / "report/enterprise-2.1/figures").glob("*.svg"))
     for path in diagrams:
         assert ElementTree.parse(path).getroot().tag.endswith("svg"), path.name

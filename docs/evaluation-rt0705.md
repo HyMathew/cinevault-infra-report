@@ -2,6 +2,8 @@
 
 Retrouvez les trois dépôts, les exercices A, B et C et les preuves d’exécution de **CineVault** pour la remise du **10 décembre 2026**. Le [reçu du portail documentaire](https://hymathew.github.io/cinevault-infra-report/build-receipt.json) indique la révision effectivement hébergée.
 
+Consulter d’abord les [références de livraison et le manifeste](livraison.md) pour identifier le tuple à reproduire. L'[atlas technique](architecture-flagship.md) rassemble les schémas actuels ; cette page distingue les jalons et les preuves historiques.
+
 ## Trois dépôts publics et rôle de chacun
 
 | Dépôt | Rôle dans l’architecture trois tiers | Références principales |

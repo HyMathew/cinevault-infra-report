@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" role="img">
+<title>CineVault infrastructure</title><desc>Couverture graphique du projet : trois VM, frontières et flux directionnels.</desc>
+<defs><marker id="arr" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto-start-reverse"><path d="M0 0L9 4.5L0 9" fill="#cab7ff"/></marker></defs>
+<rect width="1280" height="640" fill="#100d18"/>
+<rect x="34" y="34" width="1212" height="572" rx="0" fill="#100d18" stroke="#3c3352" stroke-width="1.5" />
+<text x="68" y="104" font-size="17" font-family="Consolas, monospace" font-weight="400"  text-anchor="start" fill="#cab7ff">CINEVAULT   /   INFRASTRUCTURE</text>
+<path d="M68 128L619 128" fill="none" stroke="#625575" stroke-width="2"   />
+<text x="68" y="256" font-size="75" font-family="Georgia, serif" font-weight="400" font-style="italic" text-anchor="start" fill="#f6f1ff">L’architecture</text>
+<text x="68" y="340" font-size="75" font-family="Georgia, serif" font-weight="400" font-style="italic" text-anchor="start" fill="#f6f1ff">derrière</text>
+<text x="68" y="424" font-size="75" font-family="Georgia, serif" font-weight="400" font-style="italic" text-anchor="start" fill="#f6f1ff">l’écran.</text>
+<text x="70" y="485" font-size="25" font-family="Arial, Helvetica, sans-serif" font-weight="400"  text-anchor="start" fill="#c7bdd6">Systèmes  /  Réseaux  /  Cybersécurité</text>
+<text x="70" y="566" font-size="16" font-family="Consolas, monospace" font-weight="400"  text-anchor="start" fill="#cab7ff">RT0705     ·     DOCKER SWARM     ·     DEVSECOPS</text>
+<rect x="742" y="76" width="445" height="487" rx="10" fill="#15101f" stroke="#625575" stroke-width="1.5" />
+<text x="766" y="111" font-size="19" font-family="Arial, Helvetica, sans-serif" font-weight="700"  text-anchor="start" fill="#f6f1ff">RemoteLabz</text>
+<text x="766" y="138" font-size="16" font-family="Consolas, monospace" font-weight="400"  text-anchor="start" fill="#c7bdd6">3 VM · 2 workers · 1 manager</text>
+<rect x="866" y="175" width="212" height="101" rx="5" fill="#1e182a" stroke="#cab7ff" stroke-width="1.5" />
+<text x="884" y="209" font-size="21" font-family="Arial, Helvetica, sans-serif" font-weight="700"  text-anchor="start" fill="#f6f1ff">VM3</text>
+<text x="884" y="238" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400"  text-anchor="start" fill="#c7bdd6">Manager · Drain</text>
+<path d="M970 278L970 330" fill="none" stroke="#cab7ff" stroke-width="2"   />
+<path d="M815 330L1126 330" fill="none" stroke="#cab7ff" stroke-width="2"   />
+<path d="M815 379L815 330" fill="none" stroke="#cab7ff" stroke-width="2"   />
+<path d="M1126 379L1126 330" fill="none" stroke="#cab7ff" stroke-width="2"   />
+<path d="M970 330L970 282" fill="none" stroke="#cab7ff" stroke-width="2"  marker-end="url(#arr)" />
+<rect x="760" y="385" width="192" height="100" rx="5" fill="#1e182a" stroke="#cab7ff" stroke-width="1.5" />
+<text x="778" y="419" font-size="21" font-family="Arial, Helvetica, sans-serif" font-weight="700"  text-anchor="start" fill="#f6f1ff">VM1</text>
+<text x="778" y="448" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400"  text-anchor="start" fill="#c7bdd6">Web · HTTPS</text>
+<rect x="983" y="385" width="188" height="100" rx="5" fill="#1e182a" stroke="#cab7ff" stroke-width="1.5" />
+<text x="1001" y="419" font-size="21" font-family="Arial, Helvetica, sans-serif" font-weight="700"  text-anchor="start" fill="#f6f1ff">VM2</text>
+<text x="1001" y="448" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400"  text-anchor="start" fill="#c7bdd6">API · MongoDB</text>
+<path d="M955 439L979 439" fill="none" stroke="#cab7ff" stroke-width="2"  marker-end="url(#arr)" marker-start="url(#arr)"/>
+<text x="782" y="528" font-size="16" font-family="Consolas, monospace" font-weight="400"  text-anchor="start" fill="#cab7ff">Contrôle Swarm + overlays privés</text>
+</svg>

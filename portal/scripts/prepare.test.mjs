@@ -51,6 +51,24 @@ test('rewrites encoded spaces, heading fragments and reference-style assets unde
   assert.match(manifest.assets[0].sha256, /^[a-f0-9]{64}$/);
 });
 
+test('flagship home moves duplicate visuals to the authored hero without losing asset provenance', async t => {
+  const root = await fixture(t, {
+    'README.md': '# Accueil\n\n[![Couverture](docs/flagship/cover.svg)](docs/flagship/README.md)\n\n![Fiche](docs/flagship/film-desktop.webp)\n\n[Galerie](docs/flagship/README.md)\n',
+    'docs/flagship/README.md': '# Galerie\n\n![Fiche](film-desktop.webp)\n\n![Mobile](film-mobile.webp)\n',
+    'docs/flagship/cover.svg': '<svg xmlns="http://www.w3.org/2000/svg"/>',
+    'docs/flagship/film-desktop.webp': 'desktop',
+    'docs/flagship/film-mobile.webp': 'mobile',
+  });
+  const manifest = await prepare({ repoRoot: root, base: '/cinevault/' });
+  const home = await readFile(path.join(root, 'portal/.generated/src/content/docs/index.md'), 'utf8');
+  const gallery = await readFile(path.join(root, 'portal/.generated/src/content/docs/guides/flagship.md'), 'utf8');
+  assert.match(home, /hero: \{\}\ntableOfContents: false/);
+  assert.doesNotMatch(home, /\/sources\/docs\/flagship\/(cover.svg|film-desktop.webp)/);
+  assert.match(home, /\/cinevault\/guides\/flagship\//);
+  assert.match(gallery, /\/sources\/docs\/flagship\/film-desktop.webp/);
+  assert.equal(manifest.assets.length, 3);
+});
+
 test('refuses route collisions and missing or untracked local files', async t => {
   const root = await fixture(t, { 'README.md': '# Home', 'docs/A.md': '# A', 'docs/a.md': '# a' });
   if (process.platform !== 'win32') {
