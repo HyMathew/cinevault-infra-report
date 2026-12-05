@@ -6,7 +6,7 @@
 
 CineVault réunit deux applications Flask indépendantes, un socle pédagogique JSON et un laboratoire Docker Swarm distribué. L'interface Auteur Edition relie les œuvres, le catalogue et la gestion de circulation. L'infrastructure relie les responsabilités de présentation, de métier et de persistance dans un environnement à accès contrôlé.
 
-**RC3 déployée · RC4 en qualification finale.** [Manifeste RC3](https://github.com/HyMathew/cinevault-infra-report/releases/download/v2.1.0-rt0705.rc3/delivery-manifest.json) · [Portail et références de livraison](https://hymathew.github.io/cinevault-infra-report/guides/livraison/).
+**RC4 Auteur, déployée le 5 décembre 2026.** [Manifeste RC4](https://github.com/HyMathew/cinevault-infra-report/releases/download/v2.1.0-rt0705.rc4/delivery-manifest.json) · [Portail et références de livraison](https://hymathew.github.io/cinevault-infra-report/guides/livraison/).
 
 [![Capture réelle de la fiche film Charge, Auteur Edition](docs/flagship/film-desktop.webp)](https://hymathew.github.io/cinevault-infra-report/guides/flagship/)
 
@@ -41,9 +41,9 @@ Le laboratoire conserve les stacks v1 et cvdemo distinctes. OpenVPN puis HTTPS p
 
 ## Releases et reproduction
 
-La release universitaire publiée actuellement est [RC3](https://github.com/HyMathew/cinevault-infra-report/releases/tag/v2.1.0-rt0705.rc3) ; les qualifications suivantes se poursuivent sur une référence candidate distincte. Les trois tags compatibles de la release retenue permettent de cloner le Web, l'API et l'infrastructure à leurs révisions exactes. Les fichiers de cette branche par défaut conservent le socle historique v1.
+La release universitaire publiée actuellement est [RC4 Auteur](https://github.com/HyMathew/cinevault-infra-report/releases/tag/v2.1.0-rt0705.rc4). Les trois tags compatibles de la release retenue permettent de cloner le Web, l'API et l'infrastructure à leurs révisions exactes. Les fichiers de cette branche par défaut conservent le socle historique v1.
 
-[Web RC3](https://github.com/HyMathew/cinevault-web/releases/tag/v2.1.0-rt0705.rc3) · [API RC3](https://github.com/HyMathew/cinevault-api/releases/tag/v2.1.0-rt0705.rc3) · [Infrastructure RC3](https://github.com/HyMathew/cinevault-infra-report/releases/tag/v2.1.0-rt0705.rc3)
+[Web RC3](https://github.com/HyMathew/cinevault-web/releases/tag/v2.1.0-rt0705.rc4) · [API RC3](https://github.com/HyMathew/cinevault-api/releases/tag/v2.1.0-rt0705.rc4) · [Infrastructure RC3](https://github.com/HyMathew/cinevault-infra-report/releases/tag/v2.1.0-rt0705.rc4)
 
 Le repli Compose local évite de dépendre de l'accès du professeur au réseau du laboratoire. La supervision dépend du poste opérateur ; aucun redémarrage de maintenance du filtrage ou basculement multi-hôte automatique n'est revendiqué.
 
