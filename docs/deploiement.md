@@ -1,8 +1,8 @@
 # Déploiement et exploitation
 
-## État actuel
+## Démarrer avec v2.1.0
 
-Le socle Compose a été testé localement ; une stack Enterprise distincte a été déployée et contrôlée sur trois VM le 8 novembre2026. Voir la [procédure Enterprise et ses limites](deploiement-swarm-enterprise.md). Les paragraphes qui suivent conservent la procédure pédagogique initiale ; leurs modèles de secrets et d'images ne décrivent pas la stack Enterprise réellement utilisée.
+Le parcours d’évaluation fournit les commandes pour cloner les trois dépôts au tag `v2.1.0`, générer la clé du profil JSON et exécuter les exercices A, B et C. Les sections Compose ci-dessous détaillent le stockage et la configuration Enterprise. La démonstration RemoteLabz est documentée avec ses digests, ses accès et son repli. [Démarrage local v2.1.0](evaluation-rt0705.md#démonstration-locale-reproductible) · [Démonstration RemoteLabz](demonstration-remotelabz.md) · [Profils et jalons de déploiement](deployment-profiles.md).
 
 ## Préconditions de la procédure pédagogique initiale
 

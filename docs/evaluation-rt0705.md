@@ -1,8 +1,8 @@
 # Évaluation RT0705 — guide d’entrée CineVault
 
-Retrouvez les trois dépôts, les exercices A, B et C et les preuves d’exécution de **CineVault** pour la remise du **10 décembre 2026**. Le [reçu du portail documentaire](https://hymathew.github.io/cinevault-infra-report/build-receipt.json) indique la révision effectivement hébergée.
+La livraison **CineVault Auteur v2.1.0** est la référence pour la remise RT0705 du **10 décembre 2026**. Les trois tags v2.1.0 pointent sur les révisions qualifiées en RC4. Le parcours ci-dessous réunit le [démarrage local](#démonstration-locale-reproductible), les [exercices A, B et C](#rendus-académiques-a-b-et-c) et la [traçabilité des 28 exigences](requirements/TRACEABILITY.md).
 
-Consulter d’abord les [références de livraison et le manifeste](livraison.md) pour identifier le tuple à reproduire. L'[atlas technique](architecture-flagship.md) rassemble les schémas actuels ; cette page distingue les jalons et les preuves historiques.
+Les [références de livraison et le manifeste](livraison.md) identifient les trois commits et les images attestées. L’[atlas technique](architecture-flagship.md) rassemble les schémas actuels. Le [reçu du portail](https://hymathew.github.io/cinevault-infra-report/build-receipt.json) indique la révision documentaire hébergée.
 
 ## Trois dépôts publics et rôle de chacun
 
@@ -14,7 +14,7 @@ Consulter d’abord les [références de livraison et le manifeste](livraison.md
 
 ## Accès de démonstration RemoteLabz (conditionnel)
 
-**RC4 en service depuis le 5 décembre.** la démonstration durable signée cvdemo fonctionne via OpenVPN sur HTTPS 8443, distinctement de v1. Les 62 œuvres et 70 exemplaires proviennent du fonds de démonstration ; la sauvegarde chiffrée a été restaurée sur une instance indépendante. L'adresse privée, la CA et les comptes sont transmis hors Git à l'évaluateur autorisé. [Guide de démonstration](demonstration-remotelabz.md) · [preuve initiale du 3 décembre](../evidence/public/university-persistent-demo-20261203.json) · [manifeste RC4](https://github.com/HyMathew/cinevault-infra-report/releases/download/v2.1.0-rt0705.rc4/delivery-manifest.json).
+**Démonstration v2.1.0.** La stack cvdemo sert les digests qualifiés avec RC4 et déployés le 5 décembre. L’accès se fait via OpenVPN et HTTPS sur le port 8443. Le fonds de démonstration contient 62 œuvres et 70 exemplaires. La sauvegarde chiffrée a été restaurée sur une instance indépendante. L’adresse privée, la CA et les comptes sont transmis hors Git à l’évaluateur autorisé. [Guide de démonstration](demonstration-remotelabz.md) · [Preuve initiale du 3 décembre](../evidence/public/university-persistent-demo-20261203.json) · [Manifeste v2.1.0](https://github.com/HyMathew/cinevault-infra-report/releases/download/v2.1.0/delivery-manifest.json).
 
 
 La stack stable Enterprise v1 publie l’interface Web en HTTP sur le port `8080` du nœud qui héberge le service. Depuis un poste raccordé au laboratoire par OpenVPN, `/health`, l’accueil et le catalogue ont répondu HTTP 200 sur VM1 le 1er décembre. Le port du second worker n’a pas répondu. L’API et le stockage restent sur le réseau interne. [Manifest Swarm](../stack.enterprise.yaml) · [Sonde de consultation via OpenVPN](../evidence/public/remotelabz-openvpn-web-20261201.json)
@@ -35,20 +35,24 @@ L’accès depuis le poste évaluateur dépend de ses droits et de son routage O
 - **Jalon historique qualifié en staging isolé (2 décembre)** : Web `049fae6` et API `e2c22dd` publiés par digest et attestés par Sigstore ; RT0705 A/B/C réussi sur leurs images. Le [reçu public](../evidence/public/university-delivery-qualification-20261202.json) lie les preuves au tuple infra `8803d57`, y compris MongoDB + HTTPS sur les trois VM, nettoyage confirmé. Cet essai était temporaire ; la [démonstration durable ultérieure](demonstration-remotelabz.md) a été vérifiée depuis le poste opérateur. Ce reçu demeure propre au tuple du 2 décembre.
 - **RC3 publiée et déployée le 4 décembre** : Le tuple de sources RC3 est Web `bdb6709`, API `5208001` (image signée issue de `e2c22dd`, écart documentaire seulement), infrastructure `30f4244`. Le [manifeste de livraison](https://github.com/HyMathew/cinevault-infra-report/releases/download/v2.1.0-rt0705.rc3/delivery-manifest.json) fixe les commits complets, les digests, la provenance et les contrôles du périmètre universitaire. Le manifeste rapporte les exercices A/B/C réussis, les images signées, la vérification de restauration hors ligne, les deux profils Compose reconstruits depuis les clones exacts et les six services à une réplique, TLS 1.3, les contrôles par rôle et la conservation de la spécification RC2 pour le retour arrière. La revue artistique personnelle de RC3 est acquise. [Revue du scanner avant RC3](../evidence/public/final-craft-rc2-scanner-review-20261204.json). Les [trois pare-feu hôtes](firewall-remotelabz.md) sont actifs, avec refus mesurés et persistance idempotente ; leur démarrage après maintenance et l'accès évaluateur restent à vérifier. La supervision dépend du poste opérateur.
 
-- **RC4 Auteur, en service depuis le 5 décembre.** [Manifeste, révisions et contrôles](livraison.md). Le déploiement par digest a conservé RC3 comme cible de retour arrière.
+- **RC4 Auteur, déployée le 5 décembre.** Le déploiement par digest a conservé RC3 comme cible de retour arrière. Les tags v2.1.0 reprennent les révisions de RC4. [Manifeste, révisions et contrôles](livraison.md).
 
 ## Démonstration locale reproductible
 
-Placer des clones publics propres de `cinevault-api` et `cinevault-web` à côté de `cinevault-infra-report`. Pour reproduire la livraison universitaire exacte, utiliser le tag `v2.1.0-rt0705.rc4` dans chacun des trois clones (et non les branches par défaut, qui conservent v1). Releases RC4 : [Web](https://github.com/HyMathew/cinevault-web/releases/tag/v2.1.0-rt0705.rc4) · [API](https://github.com/HyMathew/cinevault-api/releases/tag/v2.1.0-rt0705.rc4) · [Infrastructure](https://github.com/HyMathew/cinevault-infra-report/releases/tag/v2.1.0-rt0705.rc4). Pour le profil pédagogique JSON legacy ([compose.yaml](../compose.yaml)), définir `SECRET_KEY` (valeur aléatoire d’au moins 32 octets, hors dépôt) dans l’environnement du processus :
+Préparer Git, Docker avec Compose v2 et Python 3 dans un terminal compatible POSIX. Depuis un répertoire vide, cloner les trois dépôts voisins au tag `v2.1.0`. La clé de session générée localement reste hors du dépôt. [Web v2.1.0](https://github.com/HyMathew/cinevault-web/releases/tag/v2.1.0) · [API v2.1.0](https://github.com/HyMathew/cinevault-api/releases/tag/v2.1.0) · [Infrastructure v2.1.0](https://github.com/HyMathew/cinevault-infra-report/releases/tag/v2.1.0).
 
 ```sh
+git clone --branch v2.1.0 --depth 1 https://github.com/HyMathew/cinevault-web.git
+git clone --branch v2.1.0 --depth 1 https://github.com/HyMathew/cinevault-api.git
+git clone --branch v2.1.0 --depth 1 https://github.com/HyMathew/cinevault-infra-report.git
+cd cinevault-infra-report
+export SECRET_KEY="$(python3 -c 'import secrets; print(secrets.token_urlsafe(48))')"
 docker compose -f compose.yaml config --quiet
 docker compose -f compose.yaml up --build --wait --wait-timeout 90
 docker compose -f compose.yaml ps
-docker compose -f compose.yaml logs --tail 100
 ```
 
-Le Web écoute sur `http://127.0.0.1:8080` (API non publiée), le code applicatif est monté en lecture seule (`app:ro`) et `/data/films.json` persiste dans le volume nommé `cinevault-data` après `down` sans `--volumes`.
+Ouvrir `http://127.0.0.1:8080/page-simple` pour commencer l’exercice A. En cas d’échec au démarrage, consulter `docker compose -f compose.yaml logs --tail 100`. Pour arrêter les services en conservant le volume `cinevault-data`, utiliser `docker compose -f compose.yaml down`. Le code applicatif est monté en lecture seule et l’API reste sur le réseau interne.
 
 Pour le profil local Enterprise JSON v2 ([compose.yaml](../compose.yaml) + [compose.enterprise.yaml](../compose.enterprise.yaml)), arrêter le profil pédagogique avant de réutiliser le port `8080`, utiliser un projet Compose distinct (`-p cinevault-local-v2`) et trois fichiers privés de clés distincts (au moins 32 octets chacun, lisibles par UID `10001`) via `CINEVAULT_AUTH_KEY_FILE`, `CINEVAULT_WEB_KEY_FILE` et `CINEVAULT_CLIENT_CONTEXT_KEY_FILE`, puis initialiser `/data/enterprise.json` et créer le premier administrateur ([procédure complète](deploiement.md)) :
 

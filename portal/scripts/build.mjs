@@ -21,7 +21,20 @@ await mkdir(path.join(generated, 'src/content/i18n'), { recursive: true });
 await copyFile(path.join(project, 'src/i18n/fr.json'), path.join(generated, 'src/content/i18n/fr.json'));
 await copyFile(path.join(project, 'src/favicon.svg'), path.join(generated, 'public/favicon.svg'));
 // This page is generated metadata, not a second editorial copy of a source document.
-await writeFile(path.join(generated, 'src/content/docs/404.md'), '---\ntitle: Page introuvable\n---\n\nCette page n’existe pas. Revenez à l’accueil ou utilisez la recherche.\n');
+const notFoundPage = `---
+title: Page introuvable
+head:
+  - tag: meta
+    attrs:
+      name: robots
+      content: noindex
+---
+
+Cette page n’existe pas. Vous pouvez revenir à l’accueil ou utiliser la recherche du portail.
+
+[Revenir à l’accueil](${base}/)
+`;
+await writeFile(path.join(generated, 'src/content/docs/404.md'), notFoundPage);
 let result;
 try {
   result = spawnSync(process.execPath, ['node_modules/astro/bin/astro.mjs', 'build'], {

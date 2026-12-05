@@ -298,6 +298,12 @@ def main():
                     "heading", name="Page introuvable", exact=True
                 ).is_visible(),
             )
+            check(
+                "French404 excluded from indexing",
+                page.locator('meta[name="robots"]').get_attribute("content") == "noindex",
+            )
+            page.get_by_role("link", name="Revenir à l’accueil", exact=True).click()
+            check("French404 returns to portal homepage", page.url == home)
             check("no script errors", not report["page_errors"])
             check(
                 "no external requests needed", not report["blocked_external_requests"]

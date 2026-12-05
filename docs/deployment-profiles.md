@@ -4,7 +4,7 @@ Ce guide recense les profils Compose et Docker Swarm effectivement déclarés da
 
 Trois jalons structurent la qualification ; les anciens reçus ne sont pas réattribués à des révisions ultérieures.
 
-- **RC4 Auteur en service.** Le profil de livraison courant, ses révisions et le repli Compose sont décrits dans [la livraison universitaire](livraison.md). Les lignes datées ci-dessous documentent les jalons précédents.
+- **v2.1.0 Auteur.** Les trois tags stables et les digests issus de RC4 sont réunis dans [la livraison universitaire](livraison.md). Le [guide évaluateur](evaluation-rt0705.md#démonstration-locale-reproductible) décrit le repli Compose. Les lignes datées ci-dessous documentent les jalons précédents.
 
 - **RC3 universitaire (4 décembre 2026, publiée et déployée)** : Le tuple de sources RC3 est Web `bdb6709`, API `5208001` (image signée issue de `e2c22dd`, écart documentaire seulement), infrastructure `30f4244`. Le [manifeste de livraison](https://github.com/HyMathew/cinevault-infra-report/releases/download/v2.1.0-rt0705.rc3/delivery-manifest.json) fixe les commits complets, les digests, la provenance et les contrôles du périmètre universitaire. La [démonstration cvdemo](demonstration-remotelabz.md) sert HTTPS 8443 via OpenVPN ; la stack v1 reste intacte. Les [trois pare-feu hôtes](firewall-remotelabz.md) sont actifs ; les six services, TLS 1.3 et les accès par rôle ont été contrôlés. La sauvegarde et la restauration ont été répétées, la spécification précédente RC2 est disponible pour le retour arrière et la revue personnelle a approuvé Web `bdb6709`. L’accès évaluateur demeure distinct.
 
